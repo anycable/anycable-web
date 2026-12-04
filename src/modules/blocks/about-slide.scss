@@ -12,7 +12,7 @@ $className: 'about-slide';
     flex-direction: column;
   }
 
-  // Every band of the block (Why, the table, Stack, Managed) is one split:
+  // Every band of the block (Why, What happens when, Stack) is one split:
   // grey half, hairline, white half, painted once on the band. Each band
   // closes with its own full-width hairline and draws nothing on top.
   &__rows,
@@ -104,7 +104,7 @@ $className: 'about-slide';
     font-weight: 700;
     align-self: flex-start;
     margin-bottom: 8px;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   &__text {
@@ -128,35 +128,35 @@ $className: 'about-slide';
     }
   }
 
-  // Calm inline code: smaller, faint background, never breaks the rhythm
-  // of the surrounding sans-serif text.
-  &__text code,
-  &__subtitle code,
-  &__content li code {
-    font-size: 0.85em;
-    font-weight: 500;
-    background: rgba(0, 0, 0, 0.05);
-    padding: 1px 6px;
-    border-radius: 4px;
-    vertical-align: 1px;
-    white-space: nowrap;
-
-    // On narrow viewports, a long `io.to(room).emit(event, payload)`
-    // chunk overflows the line. Allow breaking inside the code token
-    // rather than letting it push past the viewport edge.
-    @include mediaMax($mobile) {
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
-  }
-
   // The code examples: text tabs, left-aligned with the code below them.
   &__tabs {
     @include text-tab-row;
+
+    // Phones: the five tabs fit one line without the label.
+    @include mediaMax($mobile) {
+      column-gap: 16px;
+    }
   }
 
   &__tabs-label {
     @include text-tab-label;
+
+    @include mediaMax($mobile) {
+      display: none;
+    }
+  }
+
+  // The section label above "Why AnyCable?", like the other blocks'.
+  &__pretitle {
+    margin-bottom: 14px;
+    font-size: 20px;
+    line-height: 1.6;
+    color: $accentPrimaryColor;
+
+    @include mediaMax($mobile) {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
   }
 
   &__tab {
@@ -164,15 +164,6 @@ $className: 'about-slide';
 
     &.active-tab {
       @include text-tab-selected;
-    }
-  }
-
-  // A paragraph that continues the one before it, rather than ending a block.
-  &__text_lead {
-    margin-bottom: 20px;
-
-    @include mediaMax($mobile) {
-      margin-bottom: 16px;
     }
   }
 
@@ -282,12 +273,6 @@ $className: 'about-slide';
     min-width: 0;
     @include gutter;
 
-    @include mediaMax($tablet) {
-      &:empty {
-        display: none;
-      }
-    }
-
     // Beside the title: the benchmark link, its baseline on the title's.
     &_head {
       display: flex;
@@ -330,6 +315,7 @@ $className: 'about-slide';
   &__more {
     font-size: 17px;
     line-height: 1.5;
+    text-wrap: balance;
     font-weight: 700;
     color: $accentPrimaryColor;
     text-decoration: none;
@@ -494,7 +480,7 @@ $className: 'about-slide';
     white-space: nowrap;
   }
 
-  // "Pro" as a superscript after the word, the way the hero once marked "v1.6".
+  // "Pro" as a small grey superscript after the claim it qualifies.
   &__pro {
     font-size: 12px;
     line-height: 0;
@@ -503,15 +489,4 @@ $className: 'about-slide';
     vertical-align: super;
   }
 
-  &__visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-  }
 }

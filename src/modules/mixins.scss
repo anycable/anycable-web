@@ -114,7 +114,7 @@
   }
 }
 
-// The row the tabs sit in, with an optional grey label ("Server:", "Try:").
+// The row the tabs sit in, with an optional grey label ("Server", "Try").
 @mixin text-tab-row {
   display: flex;
   flex-wrap: wrap;

@@ -169,23 +169,9 @@ $className: 'plans-slide';
     font-size: 24px;
     line-height: 1.2;
 
-    a {
-      color: inherit;
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
-    }
-
     @include mediaMax($mobile) {
       font-size: 22px;
     }
-  }
-
-  &__price-unit {
-    font-size: 17px;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: $fontSecondaryColor;
   }
 
   &__price-note {
@@ -196,7 +182,7 @@ $className: 'plans-slide';
   }
 
   // .button sets its own padding later in the cascade.
-  // Sized like the Pro tier buttons, so every trial button on the path matches.
+  // Sized like the Pro tier buttons, so every button on the path matches.
   &__offer-button.button {
     width: 160px;
     height: 40px;
@@ -326,6 +312,7 @@ $className: 'plans-slide';
     tbody th {
       font-weight: 400;
       padding-left: 0;
+      text-wrap: pretty;
     }
 
     // Value columns shrink to their content; the feature name takes the rest.
@@ -436,7 +423,7 @@ $className: 'plans-slide';
       &::after {
         content: '+';
         flex-shrink: 0;
-        color: $accentPrimaryColor;
+        color: $fontSecondaryColor;
       }
     }
 
@@ -453,9 +440,6 @@ $className: 'plans-slide';
     }
   }
 
-  &__highlighted-text {
-    font-weight: 700;
-  }
 }
 
 .splide {

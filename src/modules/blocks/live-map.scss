@@ -60,11 +60,27 @@ $className: 'live-map';
     &__options {
       column-gap: 12px;
     }
+
+    &__keys {
+      display: none;
+    }
   }
 
   &__switch-label {
     @include text-tab-label;
     flex: 0 0 44px;
+  }
+
+  // The arrow keys step through the scenarios (index.js). The hint shows
+  // where there is a keyboard and room for it at the end of the Try row.
+  &__keys {
+    @include text-tab-label;
+    margin-left: auto;
+    letter-spacing: 0.1em;
+
+    @media (hover: none) {
+      display: none;
+    }
   }
 
   &__switch-btn,
@@ -85,15 +101,9 @@ $className: 'live-map';
       bottom: 0;
       height: 2px;
       width: calc(var(--p, 0) * 100%);
-      background-color: $fontPrimaryColor;
+      // Grey, so progress never reads as the selected server's underline.
+      background-color: $fontSecondaryColor;
       opacity: 0;
-    }
-
-    // Waiting for the running scenario to finish: plain grey, still legible.
-    &:disabled {
-      color: $fontSecondaryColor;
-      cursor: default;
-      pointer-events: none;
     }
 
     &[data-running] {
@@ -143,15 +153,15 @@ $className: 'live-map';
   // One line of narration; the min-height holds room for the longest
   // message so the page below never jumps.
   &__log {
-    min-height: 52px;
-    margin-top: 0;
+    min-height: 48px;
+    margin-bottom: 8px;
     font-size: 15px;
     line-height: 1.6;
     color: $fontSecondaryColor;
     text-wrap: pretty;
 
     @include mediaMax($smallMobile) {
-      min-height: 76px;
+      min-height: 72px;
     }
   }
 
@@ -167,13 +177,13 @@ $className: 'live-map';
 
   // The running count: three fixed columns, the label first and the number
   // after it in monospace, so a growing number never moves anything else.
-  // Delivered and replayed are green, like the messages on the map; "Lost"
-  // turns red once it's above 0.
+  // Delivered is green, like the messages on the map; replayed turns green
+  // and "Lost" red once each is above 0 (index.js).
   &__tally {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 16px;
-    margin: 0 0 6px;
+    margin: 0 0 12px;
     font-size: 15px;
     line-height: 1.5;
   }

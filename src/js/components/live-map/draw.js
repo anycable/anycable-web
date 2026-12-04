@@ -86,7 +86,9 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     return {
       x: f.x - 10,
       y: f.y + f.h * TUNNEL_TOP - 6,
-      w: f.w + 20,
+      // Side by side, the right edge stops at the content edge, level with
+      // the readout under the drawing.
+      w: f.w + (sim.geo.stacked ? 20 : 10),
       h: f.h * (1 - TUNNEL_TOP) + 16,
     };
   }

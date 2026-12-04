@@ -18,25 +18,26 @@
 
     <figure class='main-slide__stage live-map' data-controller='live-map'>
       <canvas class='live-map__canvas' data-live-map-target='canvas' role='img' aria-label='Simulated map of connections: your app broadcasts through the AnyCable server to 10,000 client connections. Network drops, deploys and a reconnect storm show missed messages replaying from stream history. With in-process WebSockets the AnyCable plug comes out, the same events lose messages, and the reconnect storm crashes the app twice before it recovers.'></canvas>
+      <div class='live-map__log' data-live-map-target='log' aria-live='off'></div>
       <dl class='live-map__tally' aria-label='Messages in this simulation'>
         <div class='live-map__tally-item live-map__tally-item_ok'><dt>Delivered</dt><dd data-live-map-target='delivered'>0</dd></div>
-        <div class='live-map__tally-item live-map__tally-item_ok'><dt>Replayed</dt><dd data-live-map-target='replayed'>0</dd></div>
+        <div class='live-map__tally-item'><dt>Replayed</dt><dd data-live-map-target='replayed'>0</dd></div>
         <div class='live-map__tally-item'><dt>Lost</dt><dd data-live-map-target='lost'>0</dd></div>
       </dl>
-      <div class='live-map__log' data-live-map-target='log' aria-live='off'></div>
       <div class='live-map__controls'>
         <div class='live-map__switch' role='group' aria-label='Realtime server to simulate'>
           <span class='live-map__switch-label'>Server</span>
           <button type='button' class='live-map__switch-btn plausible-event-name=Demo plausible-event-action=mode-anycable' data-live-map-target='mode-any' aria-pressed='true'>AnyCable</button>
           <button type='button' class='live-map__switch-btn plausible-event-name=Demo plausible-event-action=mode-in-process' data-live-map-target='mode-ws' aria-pressed='false'>In-process WebSockets</button>
         </div>
-        <div class='live-map__actions'>
+        <div class='live-map__actions' aria-keyshortcuts='ArrowLeft ArrowRight'>
           <span class='live-map__switch-label'>Try</span>
           <span class='live-map__options'>
             <button type='button' class='live-map__action plausible-event-name=Demo plausible-event-action=tunnel' data-live-map-target='tunnel'>Unreliable network</button>
             <button type='button' class='live-map__action plausible-event-name=Demo plausible-event-action=deploy' data-live-map-target='deploy'>Deploy</button>
             <button type='button' class='live-map__action plausible-event-name=Demo plausible-event-action=storm' data-live-map-target='storm'>Reconnect storm</button>
           </span>
+          <span class='live-map__keys' aria-hidden='true'>←&nbsp;→</span>
         </div>
       </div>
     </figure>

@@ -60,7 +60,9 @@ $className: 'plan-hero';
     padding: 16px 0;
     border-top: 1px solid $borderPrimaryColor;
 
-    @include mediaMax($desktop) {
+    // Stacked only on phones: from 1024 up the offer column still fits
+    // the limit and the button side by side.
+    @include mediaMax($mobile) {
       grid-template-areas:
         'name price'
         'limit limit'
@@ -75,8 +77,10 @@ $className: 'plan-hero';
     line-height: 1.2;
   }
 
+  // Top-aligned, so a taller action (call + email) doesn't push it down.
   &__tier-limit {
     grid-area: limit;
+    align-self: start;
     font-size: 15px;
     line-height: 1.4;
     color: $fontSecondaryColor;
@@ -117,22 +121,28 @@ $className: 'plan-hero';
     grid-area: action;
     justify-self: end;
 
-    @include mediaMax($desktop) {
+    @include mediaMax($mobile) {
       justify-self: start;
       margin-top: 4px;
     }
   }
 
-  // Sales tiers: book a call, with email as the quieter alternative.
+  // The sales tier: book a call, with email as the quieter alternative.
   &__tier-contact {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
+
+    @include mediaMax($mobile) {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 16px;
+    }
   }
 
   &__tier-email {
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.4;
     color: $fontSecondaryColor;
     text-decoration: underline;

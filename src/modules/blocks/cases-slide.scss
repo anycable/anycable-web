@@ -143,19 +143,21 @@ $className: 'cases-slide';
     }
   }
 
-  // The industry filters close the head, on the grey half, above the stories:
-  // two even rows of three, so no single filter wraps onto a line of its own.
+  // The industry filters close the head, on the grey half, above the stories.
+  // Wide, they flow as one wrapping row; on phones, two even columns keep
+  // any one filter from sitting alone on a line.
   &__filters {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    justify-content: start;
-    justify-items: start;
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 6px 28px;
     margin-top: 32px;
 
     @include mediaMax($mobile) {
+      display: grid;
       grid-template-columns: repeat(2, max-content);
+      justify-items: start;
+      column-gap: 28px;
       margin-top: 24px;
     }
   }
@@ -184,6 +186,17 @@ $className: 'cases-slide';
     grid-template-columns: repeat(3, minmax(0, 1fr));
     border: 1px solid $borderPrimaryColor;
     overflow: hidden;
+    // Cells no tile fills show the page grey, so a short last row reads as
+    // unused space rather than a logo that failed to load.
+    background-color: $backgroundSecondaryColor;
+
+    // A filtered wall is short: it stays in view beside the stories.
+    @include mediaMin($tablet) {
+      &:has(> [hidden]) {
+        position: sticky;
+        top: 120px;
+      }
+    }
 
     @media (min-width: calc($tablet + 1px)) and (max-width: calc($desktop - 1px)) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -200,14 +213,25 @@ $className: 'cases-slide';
     justify-content: center;
     gap: 10px;
     min-width: 0;
+    position: relative;
     height: 80px;
     margin: 0 -1px -1px 0;
     padding: 8px 12px;
     border: 0;
-    border-right: 1px solid $borderPrimaryColor;
-    border-bottom: 1px solid $borderPrimaryColor;
     border-radius: 0;
-    background-color: transparent;
+    background-color: $backgroundPrimaryColor;
+
+    // The cell lines sit above the white fill, so no tile covers the line
+    // its neighbour draws.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-right: 1px solid $borderPrimaryColor;
+      border-bottom: 1px solid $borderPrimaryColor;
+      pointer-events: none;
+    }
     font-family: inherit;
     color: inherit;
     text-align: center;
@@ -304,10 +328,6 @@ $className: 'cases-slide';
     color: inherit;
     text-decoration: none;
 
-    &:first-child {
-      border-top: none;
-    }
-
     &:hover .#{$className}__story-link {
       text-decoration: underline;
     }
@@ -327,10 +347,6 @@ $className: 'cases-slide';
       padding-left: $gutterTablet;
       padding-right: $gutterTablet;
 
-      &:first-child {
-        border-top: 1px solid $borderPrimaryColor;
-      }
-
       &:focus-visible {
         outline-offset: -2px;
       }
@@ -343,15 +359,12 @@ $className: 'cases-slide';
   }
 
   &__story-figure {
-    font-size: 40px;
+    font-size: 32px;
     line-height: 1.1;
     font-weight: 700;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 
-    @include mediaMax($tablet) {
-      font-size: 32px;
-    }
   }
 
   &__story-caption {

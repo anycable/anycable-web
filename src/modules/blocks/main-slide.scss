@@ -21,7 +21,7 @@ $className: 'main-slide';
     width: 100%;
   }
 
-  // Both panes start at the same top line: the eyebrow and "Server:".
+  // Both panes share the same top and bottom padding.
   &__copy,
   &__stage {
     box-sizing: border-box;
@@ -60,7 +60,7 @@ $className: 'main-slide';
     }
   }
 
-  // A quiet credit line above the title, set like the map's "Server:" label.
+  // A quiet credit line above the title, set like the map's "Server" label.
   // Section labels further down are the red ones.
   &__eyebrow {
     margin-bottom: 20px;
@@ -93,7 +93,7 @@ $className: 'main-slide';
     margin-top: 24px;
     font-size: 20px;
     line-height: 1.55;
-    text-wrap: pretty;
+    text-wrap: balance;
 
     @include mediaMax($mobile) {
       font-size: 18px;

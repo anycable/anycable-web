@@ -3,12 +3,7 @@ $className: 'resources-slide';
 // The bands and their type live in cases-slide.scss (shared classes). The
 // footer follows this block, so it draws no bottom border.
 .#{$className} {
-  padding: 0;
   border-bottom: none;
-
-  @include mediaMax($tablet) {
-    padding: 0;
-  }
 }
 
 // Resource Icon Cards (Docs)
@@ -66,6 +61,20 @@ $className: 'resource-card';
     opacity: 1;
   }
 
+  // "All docs": a red link at the foot of its card, level with the titles
+  // beside it, styled like the other "see all" links.
+  &_all {
+    justify-content: flex-end;
+  }
+
+  &_all &__title {
+    color: $accentPrimaryColor;
+
+    &::after {
+      content: ' →';
+    }
+  }
+
   &__title {
     font-size: 17px;
     line-height: 1.4;
@@ -97,6 +106,12 @@ $className: 'video-cards';
   > .video-card:first-child {
     padding-top: 0;
     border-top: 0;
+  }
+
+  // Side by side, the rows start level with the featured thumbnail across
+  // the hairline: below the heading's line and its margin.
+  @include mediaMin($tablet) {
+    margin-top: calc(46px * 1.2 + 32px);
   }
 
   &__all {
@@ -146,6 +161,11 @@ $className: 'video-card';
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+
+    // This video carries its own black frame; zoom past it.
+    &_boxed {
+      transform: scale(1.12);
+    }
   }
 
   &__play {

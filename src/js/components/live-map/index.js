@@ -10,6 +10,10 @@
 // server, where messages are lost and the storm crashes the app until clients
 // back off far enough for it to recover.
 //
+// The visitor can run a scenario with its button, or step through them with
+// the left and right arrow keys while the map is on screen; either one ends
+// the scenario that is running and starts the new one.
+//
 // The traffic is simulated (sim.js) and drawn on a canvas (draw.js). A short
 // script loops on its own until the visitor reaches for the map, and starts
 // again from the top once the map has sat idle for RESUME_AFTER_S. Rendering
@@ -94,7 +98,7 @@ function initLiveMap(root) {
     while (autoIdx < SCRIPT.length && autoT >= SCRIPT[autoIdx][0]) {
       const step = SCRIPT[autoIdx][1];
       if (step.mode) setMode(step.mode);
-      else sim.start(step);
+      else if (sim.start(step)) current = SCENARIOS.indexOf(step);
       autoIdx++;
     }
     if (autoT < LOOP_S) return;
@@ -127,8 +131,7 @@ function initLiveMap(root) {
     q('log').setAttribute('aria-live', 'off');
   }
 
-  // The tally, and the running scenario's progress on its button. One
-  // scenario runs at a time: the other buttons wait until it ends.
+  // The tally, and the running scenario's progress on its button.
   const tally = {
     delivered: q('delivered'),
     replayed: q('replayed'),
@@ -140,7 +143,6 @@ function initLiveMap(root) {
     for (const name of SCENARIOS) {
       const button = q(name);
       const mine = run?.name === name;
-      button.disabled = Boolean(run) && !mine;
       button.toggleAttribute('data-running', mine);
       if (mine) button.style.setProperty('--p', (run.t / run.duration).toFixed(3));
     }
@@ -149,6 +151,12 @@ function initLiveMap(root) {
     tallyT = 0;
     for (const key of Object.keys(tally))
       tally[key].textContent = fmt(sim.stats[key]);
+    // Replayed turns green only once something was replayed: in-process,
+    // a zero there is the failure.
+    tally.replayed.parentNode.classList.toggle(
+      'live-map__tally-item_ok',
+      sim.stats.replayed > 0
+    );
     tally.lost.parentNode.classList.toggle(
       'live-map__tally-item_bad',
       sim.stats.lost > 0
@@ -161,9 +169,27 @@ function initLiveMap(root) {
       takeOver();
       action();
     });
-  for (const name of SCENARIOS) on(name, () => sim.start(name));
-  // Reaching for a button ends autoplay, so the one running finishes and
-  // the visitor's choice comes next (a disabled button gets no click).
+  // One scenario runs at a time: choosing another ends the running one.
+  let current = -1; // index of the scenario started most recently
+  function run(name) {
+    sim.stop();
+    if (sim.start(name)) current = SCENARIOS.indexOf(name);
+  }
+  for (const name of SCENARIOS) on(name, () => run(name));
+  // Left and right arrows step through the scenarios while the map is on
+  // screen and focus is outside a text field. Up and down keep scrolling.
+  document.addEventListener('keydown', event => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step || !visible || event.altKey || event.ctrlKey || event.metaKey)
+      return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable]'))
+      return;
+    event.preventDefault();
+    takeOver();
+    const from = current < 0 ? (step > 0 ? -1 : 0) : current;
+    run(SCENARIOS[(from + step + SCENARIOS.length) % SCENARIOS.length]);
+  });
+  // Reaching for a button ends autoplay, so the visitor's choice comes next.
   const actions = q(SCENARIOS[0]).closest('.live-map__actions');
   actions.addEventListener('pointerenter', takeOver);
   root.addEventListener('focusin', takeOver);
