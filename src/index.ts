@@ -5,6 +5,7 @@ import './js/components/live-map/index.js';
 import './js/components/what-happens';
 import './js/components/customer-filter';
 import './js/components/tabs';
+import './js/components/faq-tracking';
 import './js/components/cursors';
 import './js/components/github-button';
 import './js/components/header-menu';
