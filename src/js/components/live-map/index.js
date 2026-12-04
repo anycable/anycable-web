@@ -28,8 +28,15 @@ import { logoForLightPanel } from './logo.js';
 import { computeLayout } from './layout.js';
 import { createSim, PER, fmt } from './sim.js';
 import { createRenderer } from './draw.js';
+import { trackOnce } from '../../utils/track';
 
 const SCENARIOS = ['tunnel', 'deploy', 'storm'];
+// The scenarios as the buttons name them, for analytics.
+const TRACK_NAMES = {
+  tunnel: 'unreliable-network',
+  deploy: 'deploy',
+  storm: 'reconnect-storm',
+};
 const MODES = ['any', 'ws'];
 // The arrow keys' order: every scenario on AnyCable, then in-process.
 const STEPS = MODES.flatMap(mode => SCENARIOS.map(name => ({ mode, name })));
@@ -118,12 +125,16 @@ function initLiveMap(root) {
   }
   // The visitor's choice: announced, and autoplay goes on from the step
   // after it (after the server's first, if they only switched servers).
-  function visitorActs(action) {
+  // Each choice is counted once per page view; autoplay never is.
+  function visitorActs(action, via = 'click') {
     q('log').setAttribute('aria-live', 'polite');
     action();
     const at = MODES.indexOf(sim.mode) * SCENARIOS.length + current;
     nextStep = (at + 1 + STEPS.length) % STEPS.length;
     wait = sim.running ? pauseAfter() : SWITCH_S;
+    const scenario = current >= 0 ? TRACK_NAMES[SCENARIOS[current]] : 'server-switch';
+    const server = sim.mode === 'any' ? 'anycable' : 'in-process';
+    trackOnce('Live map', `${server}/${scenario}`, { server, scenario, via });
   }
 
   // The tally, and the running scenario's progress on its button.
@@ -186,7 +197,7 @@ function initLiveMap(root) {
     visitorActs(() => {
       setMode(next.mode); // resets the simulation when the server changes
       run(next.name);
-    });
+    }, 'keys');
   });
   on('mode-any', () => setMode('any'));
   on('mode-ws', () => setMode('ws'));

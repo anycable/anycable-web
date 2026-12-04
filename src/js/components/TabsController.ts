@@ -1,3 +1,5 @@
+import { trackOnce } from '../utils/track';
+
 export default class TabsController {
   private readonly el: HTMLElement;
 
@@ -43,7 +45,7 @@ export default class TabsController {
       const next = buttons[
         (current + step + buttons.length) % buttons.length
       ] as HTMLElement;
-      if (next.dataset.tabsTarget) this._showTab(next.dataset.tabsTarget);
+      if (next.dataset.tabsTarget) this._showTab(next.dataset.tabsTarget, 'keys');
     });
   }
 
@@ -55,10 +57,21 @@ export default class TabsController {
       return;
     }
 
-    this._showTab(tabId);
+    this._showTab(tabId, 'click');
   };
 
-  private _showTab(tabId: string) {
+  // With data-tabs-event, each tab a visitor opens is counted once per page
+  // view under that event name.
+  private _track(tabId: string, via: string) {
+    const name = this.el.dataset.tabsEvent;
+    if (!name) return;
+    const button = this.el.querySelector(`button[data-tabs-target="${tabId}"]`);
+    const tab = button?.textContent?.trim() || tabId;
+    trackOnce(name, tabId, { tab, via });
+  }
+
+  private _showTab(tabId: string, via?: string) {
+    if (via) this._track(tabId, via);
     const tabs = Array.from(this.el.querySelectorAll('[data-tabs-id]'));
     const buttons = Array.from(
       this.el.querySelectorAll('button[data-tabs-target]')
