@@ -1,87 +1,104 @@
 <section class='slide about-slide' id="features">
   <div class='about-slide__wrapper'>
-    <div class='about-slide__section'>
-      <div class='about-slide__content about-slide__content-full'>
-        <h2 class='about-slide__title'>
-          Instant, scalable, dependable. And&nbsp;yours.
-        </h2>
-        <div class='about-slide__pillars'>
-          <article class='about-slide__pillar'>
-            <p class='about-slide__pillar-label'>Instant</p>
-            <p class='about-slide__pillar-figure'>11 ms<small>p99</small></p>
-            <p class='about-slide__pillar-caption'>roundtrip at 10K connections on Pro, 3&nbsp;ms at&nbsp;p50</p>
-            <p class='about-slide__pillar-text'>
-              A Go server holds the sockets and fans out every broadcast. Your app publishes over HTTP, Redis or the embedded NATS, then goes back to its own work.
-            </p>
-          </article>
-          <article class='about-slide__pillar'>
-            <p class='about-slide__pillar-label'>Scalable</p>
-            <p class='about-slide__pillar-figure'>822K</p>
-            <p class='about-slide__pillar-caption'>idle connections on one Pro server, where Socket.io stopped at&nbsp;120K</p>
-            <p class='about-slide__pillar-text'>
-              Connections live outside your app processes, so a launch-day spike lands on AnyCable, and you scale it by adding instances. Pro adapts its concurrency to load.
-            </p>
-          </article>
-          <article class='about-slide__pillar'>
-            <p class='about-slide__pillar-label'>Dependable</p>
-            <p class='about-slide__pillar-figure'>100%</p>
-            <p class='about-slide__pillar-caption'>delivered through Wi&#8209;Fi drops, against 85% to 87% for default Socket.io and&nbsp;uWebSockets.js</p>
-            <p class='about-slide__pillar-text'>
-              Each stream keeps its recent history, 100 messages for 5 minutes by default and configurable, so a client that reconnects gets what it missed, in order.
-            </p>
-          </article>
-          <article class='about-slide__pillar'>
-            <p class='about-slide__pillar-label'>Yours</p>
-            <p class='about-slide__pillar-figure'>No caps</p>
-            <p class='about-slide__pillar-caption'>on connections or messages when you self&#8209;host</p>
-            <p class='about-slide__pillar-text'>
-              Run it in your cluster under the MIT license, or self-host Pro, priced by production instance, with unlimited connections from $1,490 a year. Messages never leave your infrastructure.
-            </p>
-          </article>
+    {{!-- The split, row by row: each promise on the grey half, its measured
+         figure beside it on the white half. --}}
+    <div class='about-slide__rows'>
+      <div class='about-slide__row about-slide__row_head'>
+        <div class='about-slide__row-text'>
+          <p class='about-slide__pretitle'>Features</p>
+          <h2 class='about-slide__title'>Why AnyCable?</h2>
         </div>
-        <a class='about-slide__more plausible-event-name=Navigation plausible-event-link=features-benchmark' href='/compare/nodejs-websocket' data-ph-capture-attribute-link-id='features-benchmark'>
-          How we measured: the 2026 benchmark and its open-source repo →
-        </a>
+        <div class='about-slide__row-media about-slide__row-media_head'>
+          <a class='about-slide__more plausible-event-name=Navigation plausible-event-link=features-benchmark' href='/compare/nodejs-websocket' data-ph-capture-attribute-link-id='features-benchmark'>
+            How we measured: the 2026 benchmark and its open-source repo →
+          </a>
+        </div>
+      </div>
+      <div class='about-slide__row'>
+        <div class='about-slide__row-text'>
+          <h3 class='about-slide__subtitle'>Instant</h3>
+          <p class='about-slide__text'>
+            A Go server holds the sockets and fans out every broadcast. Your app publishes over HTTP, Redis or the embedded NATS, then goes back to its own work.
+          </p>
+        </div>
+        <div class='about-slide__row-media'>
+          <p class='about-slide__figure'>11 ms<small>p99</small></p>
+          <p class='about-slide__figure-caption'>roundtrip at 10K connections on Pro, 3&nbsp;ms at&nbsp;p50</p>
+        </div>
+      </div>
+      <div class='about-slide__row'>
+        <div class='about-slide__row-text'>
+          <h3 class='about-slide__subtitle'>Scalable</h3>
+          <p class='about-slide__text'>
+            Connections live outside your app processes, so you scale AnyCable by adding instances. Pro adapts its concurrency to load.
+          </p>
+        </div>
+        <div class='about-slide__row-media'>
+          <p class='about-slide__figure'>822K</p>
+          <p class='about-slide__figure-caption'>idle connections on one Pro server, where Socket.io stopped at&nbsp;120K</p>
+        </div>
+      </div>
+      <div class='about-slide__row'>
+        <div class='about-slide__row-text'>
+          <h3 class='about-slide__subtitle'>Dependable</h3>
+          <p class='about-slide__text'>
+            Each stream keeps its recent history, 100 messages for 5 minutes by default and configurable, so a client that reconnects gets what it missed, in order.
+          </p>
+        </div>
+        <div class='about-slide__row-media'>
+          <p class='about-slide__figure'>100%</p>
+          <p class='about-slide__figure-caption'>delivered through Wi&#8209;Fi drops, against 85% to 87% for default Socket.io and&nbsp;uWebSockets.js</p>
+        </div>
+      </div>
+      <div class='about-slide__row'>
+        <div class='about-slide__row-text'>
+          <h3 class='about-slide__subtitle'>Yours</h3>
+          <p class='about-slide__text'>
+            Run it in your cluster under the MIT license, or self-host Pro. Messages never leave your infrastructure. Nothing goes to a third party, which is why healthcare teams run AnyCable for HIPAA-covered data.
+          </p>
+        </div>
+        <div class='about-slide__row-media'>
+          <p class='about-slide__figure'>No caps</p>
+          <p class='about-slide__figure-caption'>on connections or messages when you self&#8209;host</p>
+        </div>
       </div>
     </div>
 
-    <div class='about-slide__section'>
-      <div class='about-slide__content about-slide__content-full'>
-        <h3 class='about-slide__heading'>What happens when…</h3>
-        <div class='about-slide__table-wrap'>
-          <table class='about-slide__table'>
-            <thead>
-              <tr>
-                <th scope='col'>When</th>
-                <th scope='col'>WebSockets inside your app (Action Cable, Socket.io)</th>
-                <th scope='col'>AnyCable</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>You deploy your app</td>
-                <td data-label='WebSockets in your app'>Every connection drops, and every client reconnects at once</td>
-                <td data-label='AnyCable'>Connections stay open: the Go server runs apart from your app</td>
-              </tr>
-              <tr>
-                <td>A phone loses signal for 30 seconds</td>
-                <td data-label='WebSockets in your app'>Messages sent in that window are gone</td>
-                <td data-label='AnyCable'>The client reconnects, restores its session and receives what it missed from stream history</td>
-              </tr>
-              <tr>
-                <td>A WebSocket server restarts</td>
-                <td data-label='WebSockets in your app'>Its clients reconnect into an empty state</td>
-                <td data-label='AnyCable'>Slow drain spreads the reconnects out, and clients resume from stream history shared across the <span class='about-slide__nowrap'>cluster <span class='about-slide__pro'>Pro</span></span></td>
-              </tr>
-              <tr>
-                <td>Launch-day traffic arrives</td>
-                <td data-label='WebSockets in your app'>App processes hold the connections and run short of memory</td>
-                <td data-label='AnyCable'>Add AnyCable instances; your app's memory stays flat</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+    {{!-- What happens when: the split is the comparison. The grey half is
+         WebSockets inside your app, the white half is AnyCable; each
+         situation sits above its two outcomes, each a small diagram in the
+         hero map's colours over a sentence that opens with the result.
+         All six diagrams (what-happens/) share one frame: a message line
+         over time with the event as a dashed zone. Narrow screens label
+         each outcome. --}}
+    <div class='about-slide__compare'>
+      <h3 class='about-slide__heading about-slide__compare-heading'>What happens when…</h3>
+      <p class='about-slide__side' aria-hidden='true'>WebSockets inside your app <span>Action Cable, Socket.io</span></p>
+      <p class='about-slide__side about-slide__side_ours' aria-hidden='true'>AnyCable <span class='about-slide__legend'>Each dot is a message: <i class='about-slide__legend-ok'>delivered</i> <i class='about-slide__legend-held'>held in history</i> <i class='about-slide__legend-lost'>lost</i></span></p>
+      <p class='about-slide__legend about-slide__legend_stacked' aria-hidden='true'>Each dot is a message: <i class='about-slide__legend-ok'>delivered</i> <i class='about-slide__legend-held'>held in history</i> <i class='about-slide__legend-lost'>lost</i></p>
+      <ol class='about-slide__cases'>
+        <li class='about-slide__case'>
+          <h4 class='about-slide__case-title'>You deploy your app</h4>
+          <div class='about-slide__case-scheme about-slide__case-scheme_before'>{{> slides/what-happens/deploy-before}}</div>
+          <p class='about-slide__case-before'><span class='about-slide__case-label'>WebSockets inside your app</span><b>Every connection drops.</b> Every client reconnects at once.</p>
+          <div class='about-slide__case-scheme about-slide__case-scheme_after'>{{> slides/what-happens/deploy-after}}</div>
+          <p class='about-slide__case-after'><span class='about-slide__case-label'>AnyCable</span><b>Connections stay open.</b> The Go server runs apart from your app.</p>
+        </li>
+        <li class='about-slide__case'>
+          <h4 class='about-slide__case-title'>A phone loses signal for 30 seconds</h4>
+          <div class='about-slide__case-scheme about-slide__case-scheme_before'>{{> slides/what-happens/phone-before}}</div>
+          <p class='about-slide__case-before'><span class='about-slide__case-label'>WebSockets inside your app</span><b>Messages sent in that window are gone.</b></p>
+          <div class='about-slide__case-scheme about-slide__case-scheme_after'>{{> slides/what-happens/phone-after}}</div>
+          <p class='about-slide__case-after'><span class='about-slide__case-label'>AnyCable</span><b>The client gets what it missed.</b> It reconnects, restores its session and receives the missed messages from stream history, in order.</p>
+        </li>
+        <li class='about-slide__case'>
+          <h4 class='about-slide__case-title'>A WebSocket server restarts</h4>
+          <div class='about-slide__case-scheme about-slide__case-scheme_before'>{{> slides/what-happens/restart-before}}</div>
+          <p class='about-slide__case-before'><span class='about-slide__case-label'>WebSockets inside your app</span><b>Clients reconnect into an empty state.</b></p>
+          <div class='about-slide__case-scheme about-slide__case-scheme_after'>{{> slides/what-happens/restart-after}}</div>
+          <p class='about-slide__case-after'><span class='about-slide__case-label'>AnyCable</span><b>Clients resume where they left off.</b> Slow drain spreads the reconnects out, and stream history is shared across the <span class='about-slide__nowrap'>cluster.&nbsp;<span class='about-slide__pro'>Pro</span></span></p>
+        </li>
+      </ol>
     </div>
 
     {{!-- TODO(fastapi): link a FastAPI package and example app here and from
@@ -90,26 +107,24 @@
     <div class='about-slide__section' id='stack'>
       <div class='about-slide__content'>
         <h3 class='about-slide__heading'>Works with your stack</h3>
-        <p class='about-slide__text about-slide__text_lead'>
-          AnyCable runs next to your application. Rails, Laravel and Node.js get native SDKs, and any other backend that can send an HTTP request can broadcast. Hotwire, Turbo Streams and every JavaScript framework work out of the box, and if you already run Redis or NATS, AnyCable can use them. Coming from Pusher or Laravel Reverb? AnyCable speaks the Pusher protocol, so your Echo or pusher-js client stays as it is.
-        </p>
-        <h4 class='about-slide__subtitle'>Delivery guarantees, out of the box</h4>
         <p class='about-slide__text'>
-          Chat messages, edits in a shared document and notifications reach every user in order, including the one whose phone just switched from Wi&#8209;Fi to cellular.
+          AnyCable runs next to your application. Rails, Laravel and Node.js get native SDKs, and any other backend that can send an HTTP request can broadcast. Hotwire, Turbo Streams and every JavaScript framework work out of the box, and if you already run Redis or NATS, AnyCable can use them. Coming from Pusher or Laravel Reverb? AnyCable speaks the Pusher protocol, so your Echo or pusher-js client stays as it is.
         </p>
         <h4 class='about-slide__subtitle'>Streamed LLM answers resume after a dropped connection</h4>
         <p class='about-slide__text'>
           A tab switch or a network blip cuts off a streamed LLM answer. With AnyCable, your backend broadcasts tokens to a stream, and the Go server holds the connection, keeps the history and replays from where the client left off.
-          <a href='https://docs.anycable.io/guides/python' target='_blank' class='plausible-event-name=Navigation plausible-event-link=fastapi-guide' data-ph-capture-attribute-link-id='fastapi-guide'>Read the Python and FastAPI guide →</a>
+          <a href='https://docs.anycable.io/guides/python' target='_blank' class='plausible-event-name=Navigation plausible-event-link=fastapi-guide' data-ph-capture-attribute-link-id='fastapi-guide'>Read the Python and FastAPI guide&nbsp;→</a>
         </p>
       </div>
-      <div class='about-slide__media about-slide__media-align-top about-slide__media-code' data-controller="tabs">
-        <div class='about-slide__tabs'>
-          <button data-tabs-target="code-pubsub" class='button button_variant_outlined about-slide__tab active-tab'>Browser</button>
-          <button data-tabs-target="code-js" class='button button_variant_outlined about-slide__tab'>Node.js</button>
-          <button data-tabs-target="code-rb" class='button button_variant_outlined about-slide__tab'>Rails</button>
-          <button data-tabs-target="code-py" class='button button_variant_outlined about-slide__tab'>FastAPI</button>
-          <button data-tabs-target="code-php" class='button button_variant_outlined about-slide__tab'>Laravel</button>
+      <div class='about-slide__media about-slide__media-sticky about-slide__media-code' data-controller="tabs" data-tabs-keys>
+        <div class='about-slide__tabs' role='group' aria-labelledby='stack-example-label' aria-keyshortcuts='ArrowLeft ArrowRight'>
+          <span class='about-slide__tabs-label' id='stack-example-label'>Example:</span>
+          <button type='button' data-tabs-target="code-pubsub" class='about-slide__tab active-tab' aria-pressed='true'>Browser</button>
+          <button type='button' data-tabs-target="code-js" class='about-slide__tab' aria-pressed='false'>Node.js</button>
+          <button type='button' data-tabs-target="code-rb" class='about-slide__tab' aria-pressed='false'>Rails</button>
+          <button type='button' data-tabs-target="code-py" class='about-slide__tab' aria-pressed='false'>FastAPI</button>
+          <button type='button' data-tabs-target="code-php" class='about-slide__tab' aria-pressed='false'>Laravel</button>
+          <span class='about-slide__keys' aria-hidden='true'>←&nbsp;→</span>
         </div>
         <div class='slide-show__frame' id="codes">
           <div data-tabs-id="code-pubsub" class='slide-show__code-wrapper'>
@@ -128,24 +143,6 @@
 {{> slides/code-snippets/laravel}}
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class='about-slide__section'>
-      <div class='about-slide__content'>
-        <h3 class='about-slide__heading'>Managed AnyCable, Pro, or open source</h3>
-        <p class='about-slide__text'>
-          Start on Managed AnyCable with two free cables. Move to self-hosted Pro when you want it on your own infrastructure, or run open source for free. All three speak the same protocol, so moving between them takes no code changes.
-        </p>
-        <h4 class='about-slide__subtitle'>Your messages stay on your servers</h4>
-        <p class='about-slide__text'>
-          Self-hosted Pro and open source keep every realtime message, chat history included, inside your infrastructure. Nothing goes to a third party, which is why healthcare teams run AnyCable for HIPAA-covered data.
-        </p>
-      </div>
-      <div class='about-slide__media'>
-        <div class='slide-show__frame'>{{inline
-          'images/illustration.svg'
-        }}</div>
       </div>
     </div>
   </div>

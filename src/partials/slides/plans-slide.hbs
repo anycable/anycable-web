@@ -1,87 +1,88 @@
 <section class='slide plans-slide' id="pricing">
-  <div class='slide__title-wrapper'>
-    <p class='plans-slide__pretitle'>Pricing</p>
-    <h2 class='slide__title plans-slide__title'>Start free, pay when you scale</h2>
-    <p class='plans-slide__lead'>
-      Start on Managed AnyCable with two free cables. Move to self-hosted
-      Pro when you want it on your own infrastructure.
+  {{!-- Pricing as a path: each step is a row on the split, what it is on
+       the white half and the offer on the grey half. --}}
+  <div class='plans-slide__band plans-slide__band_type_path'>
+    <div class='plans-slide__intro'>
+      <p class='plans-slide__pretitle'>Pricing</p>
+      <h2 class='slide__title plans-slide__title'>Start free, pay when you scale</h2>
+    </div>
+    <p class='plans-slide__intro-note'>
+      Managed, Pro and open source speak the same protocol, so moving between
+      them takes no code changes.
     </p>
-  </div>
 
-  <div class='plans-slide__content'>
-    <div class='plans-slide__main'>
-      <section class='plan-card plan-card_highlighted'>
-        <div class='plan-card__icon plan-card__icon_type_pro-standard'></div>
-        <p class='plan-card__tag'>Start here</p>
-        <h3 class='plan-card__title plan-card__title_inverted'>Managed AnyCable</h3>
-        <p class='plan-card__text plan-card__text_inverted'>
-          We run, upgrade, and support AnyCable for you. Nothing to deploy. Formerly AnyCable+, at plus.anycable.io.
+    <div class='plans-slide__step' id='managed'>
+      <div class='plans-slide__step-text'>
+        <p class='plans-slide__step-label'>Step 1</p>
+        <h3 class='plans-slide__step-title'>Start free on Managed AnyCable</h3>
+        <p class='plans-slide__step-desc'>
+          We run, upgrade and support AnyCable for you. Nothing to deploy.
+          Formerly AnyCable+, at plus.anycable.io.
         </p>
-        <p class='plan-card__price'>
-          Free
-          <span class='plan-card__price-note'>for 2 cables, up to 2,000 connections each, no&nbsp;SLA</span>
-        </p>
+        <ul class='plans-slide__step-list'>
+          <li>A cable is one hosted AnyCable server with its own WebSocket URL</li>
+          <li>Built on the AnyCable Pro server</li>
+          <li>Delivery guarantees, presence, JWT auth and signed streams</li>
+        </ul>
+      </div>
+      <div class='plans-slide__step-offer'>
+        <p class='plans-slide__price'>Free</p>
+        <p class='plans-slide__price-note'>for 2 cables, up to 2,000 connections each, no&nbsp;SLA.</p>
         <a
-          class='link button button_inverted plausible-event-name=Signup plausible-event-location=pricing-managed plausible-event-plan=managed'
+          class='button plans-slide__offer-button plausible-event-name=Signup plausible-event-location=pricing-managed plausible-event-plan=managed'
           href='https://plus.anycable.io'
           target='_blank'
           data-ph-capture-attribute-link-id='plan-plus'
-        >
-          Start for free
-        </a>
-        <ul class='plan-card__list plan-card__text_inverted'>
-          <li>A cable is one hosted AnyCable server with its own WebSocket URL</li>
-          <li>Up and running in minutes</li>
-          <li>Built on the AnyCable Pro server</li>
-          <li>Delivery guarantees, presence, JWT auth and signed streams</li>
-          <li>Moves to self-hosted Pro with no code changes</li>
-        </ul>
-        <p class='plan-card__footnote'>
-          Need more than two cables?
-          <a class='plan-card__footnote-link plausible-event-name=Navigation plausible-event-link=pricing-self-host-pro' href='#pro'>Self-host Pro</a>
-          or <a class='plan-card__footnote-link plausible-event-name=Contact plausible-event-location=managed-quota' href='mailto:anycable@evilmartians.com?subject=Managed%20AnyCable%20quota'>ask us for a larger quota</a>
+        >Start for free</a>
+      </div>
+    </div>
+
+    <section class='plan-hero plans-slide__step' id='pro'>
+      <input
+        class='plan-hero__billing-input plausible-event-name=Pricing plausible-event-period=yearly'
+        type='radio'
+        name='pro-billing'
+        id='pro-billing-yearly'
+        checked
+      />
+      <input
+        class='plan-hero__billing-input plan-hero__billing-input_period_monthly plausible-event-name=Pricing plausible-event-period=monthly'
+        type='radio'
+        name='pro-billing'
+        id='pro-billing-monthly'
+      />
+
+      <div class='plans-slide__step-text'>
+        <p class='plans-slide__step-label'>Step 2a, on your servers</p>
+        <h3 class='plans-slide__step-title'>Upgrade to on-premise Pro</h3>
+        <p class='plans-slide__step-desc'>
+          Self-hosted on your infrastructure, with <b>half the memory per
+          connection</b> of open source.
         </p>
-      </section>
+        <ul class='plans-slide__step-list'>
+          <li>Free 2-month trial, no card needed</li>
+          <li>Staging and dev instances are free</li>
+          <li>No metering or connection caps</li>
+        </ul>
+        <p class='plan-hero__features'>
+          Everything in open source, plus stream history and presence shared across a Redis cluster, adaptive
+          scaling, slow drain, binary formats, long-polling, Apollo GraphQL, and
+          dedicated Slack support.
+          <a class='link plan-hero__compare-link plausible-event-name=Navigation plausible-event-link=pricing-compare-oss' href='#pricing-compare'>Compare with open source</a>
+        </p>
+      </div>
 
-      <section class='plan-hero' id='pro'>
-        <input
-          class='plan-hero__billing-input plausible-event-name=Pricing plausible-event-period=yearly'
-          type='radio'
-          name='pro-billing'
-          id='pro-billing-yearly'
-          checked
-        />
-        <input
-          class='plan-hero__billing-input plan-hero__billing-input_period_monthly plausible-event-name=Pricing plausible-event-period=monthly'
-          type='radio'
-          name='pro-billing'
-          id='pro-billing-monthly'
-        />
-
-        <div class='plan-hero__header'>
-          <div class='plan-hero__identity'>
-            <div class='plan-hero__icon'></div>
-            <div>
-              <h3 class='plan-hero__title'>Pro</h3>
-              <p class='plan-hero__tagline'>
-                Self-hosted on your infrastructure, with
-                <b>half the memory per connection</b> of open source.
-              </p>
-            </div>
-          </div>
-
-          <div class='plan-hero__billing'>
-            <label
-              class='plan-hero__billing-label plan-hero__billing-label_period_yearly'
-              for='pro-billing-yearly'
-            >Yearly <span class='plan-hero__billing-badge'>2 months free</span></label>
-            <label
-              class='plan-hero__billing-label plan-hero__billing-label_period_monthly'
-              for='pro-billing-monthly'
-            >Monthly</label>
-          </div>
+      <div class='plans-slide__step-offer plan-hero__offer'>
+        <div class='plan-hero__billing'>
+          <label
+            class='plan-hero__billing-label plan-hero__billing-label_period_yearly'
+            for='pro-billing-yearly'
+          >Yearly <span class='plan-hero__billing-badge'>2 months free</span></label>
+          <label
+            class='plan-hero__billing-label plan-hero__billing-label_period_monthly'
+            for='pro-billing-monthly'
+          >Monthly</label>
         </div>
-
         <ul class='plan-hero__tiers'>
           <li class='plan-hero__tier'>
             <span class='plan-hero__tier-name'>Startup</span>
@@ -117,19 +118,12 @@
             <span class='plan-hero__tier-price'>
               <span class='plan-hero__tier-amount'><span class='plan-hero__tier-from'>from</span> $9,000<span class='plan-hero__tier-unit'>/yr</span></span>
             </span>
-            <span class='plan-hero__tier-contact'>
-              <a
-                href='https://cal.com/team/evilmartians/exploration?notes=We%27re%20interested%20in%20AnyCable%20Pro%20Scale.%20'
-                target='_blank'
-                class='button button_variant_outlined plan-hero__tier-button plausible-event-name=Contact plausible-event-location=pro-scale plausible-event-method=call'
-                data-ph-capture-attribute-link-id='plan-pro-scale'
-              >Book a call</a>
-              <a
-                href='mailto:anycable@evilmartians.com?subject=AnyCable%20Pro%20Scale'
-                class='plan-hero__tier-email plausible-event-name=Contact plausible-event-location=pro-scale plausible-event-method=email'
-                data-ph-capture-attribute-link-id='plan-pro-scale-email'
-              >or email us</a>
-            </span>
+            <a
+              href='https://plus.anycable.io/pro'
+              target='_blank'
+              class='button plan-hero__tier-action plausible-event-name=Signup plausible-event-location=pricing-pro-scale plausible-event-plan=pro'
+              data-ph-capture-attribute-link-id='plan-pro-scale'
+            >Start free trial</a>
           </li>
           <li class='plan-hero__tier'>
             <span class='plan-hero__tier-name'>Enterprise</span>
@@ -152,207 +146,221 @@
             </span>
           </li>
         </ul>
+      </div>
+    </section>
 
-        <ul class='plan-hero__terms'>
-          <li>Free 2-month trial, no card needed</li>
-          <li>Staging and dev instances are free</li>
-          <li>No metering or connection caps</li>
-        </ul>
-
-        <p class='plan-hero__features'>
-          Everything in open source, plus stream history and presence shared across a Redis cluster, adaptive
-          scaling, slow drain, binary formats, long-polling, Apollo GraphQL, and
-          dedicated Slack support.
-          <a class='link plan-hero__compare-link plausible-event-name=Navigation plausible-event-link=pricing-compare-oss' href='#pricing-compare'>Compare with open source</a>
+    <div class='plans-slide__step plans-slide__step_alt' id='managed-paid'>
+      <div class='plans-slide__step-text'>
+        <p class='plans-slide__step-label'>Step 2b, or stay managed</p>
+        <h3 class='plans-slide__step-title'>Upgrade to paid Managed tiers</h3>
+        <p class='plans-slide__step-desc'>
+          The alternative to Pro: more cables on Managed AnyCable, and still
+          nothing to deploy.
         </p>
-      </section>
+      </div>
+      <div class='plans-slide__step-offer'>
+        <p class='plans-slide__price plans-slide__price_soon'>Coming soon</p>
+        <p class='plans-slide__price-note'>Need more cables today?</p>
+        <a
+          class='link plans-slide__offer-link plausible-event-name=Contact plausible-event-location=managed-quota'
+          href='mailto:anycable@evilmartians.com?subject=Managed%20AnyCable%20quota'
+        >Ask us for a larger quota</a>
+      </div>
     </div>
 
-    <ul class='plans-slide__more'>
-      <li class='plans-slide__more-item'>
-        <div class='plans-slide__more-icon plans-slide__more-icon_type_open-source'></div>
-        <div class='plans-slide__more-body'>
-          <h3 class='plans-slide__more-title'>Open-source <span class='plans-slide__more-price'>Free</span></h3>
-          <p class='plans-slide__more-text'>
-            Run it yourself on Render, Railway, Heroku, Fly, AWS, GCP, or
-            anywhere with Docker or K8s.
-          </p>
-        </div>
-        <a
-          class='link plans-slide__more-link plausible-event-name=Navigation plausible-event-link=pricing-oss-docs'
-          href='https://docs.anycable.io'
-          target='_blank'
-          data-ph-capture-attribute-link-id='plan-free'
-        >Read the docs</a>
-      </li>
-      <li class='plans-slide__more-item' id="custom-solutions">
-        <div class='plans-slide__more-icon plans-slide__more-icon_type_custom'></div>
-        <div class='plans-slide__more-body'>
-          <h3 class='plans-slide__more-title'>Consulting <span class='plans-slide__more-price'>$200/hour</span></h3>
-          <p class='plans-slide__more-text'>
-            Setup, deploy, and load testing with the team behind AnyCable.
-          </p>
-        </div>
-        <p class='plans-slide__more-actions'>
+    <div class='plans-slide__step' id='custom-solutions'>
+      <div class='plans-slide__step-text'>
+        <p class='plans-slide__step-label'>Step 3</p>
+        <h3 class='plans-slide__step-title'>Bring us in to build your realtime core</h3>
+        <p class='plans-slide__step-desc'>
+          The team behind AnyCable builds the custom realtime part of your
+          product with you, from setup and deploys to load testing.
+        </p>
+      </div>
+      <div class='plans-slide__step-offer'>
+        <p class='plans-slide__price plans-slide__price_text'>Part of Evil Martians</p>
+        <p class='plans-slide__price-note'>We build things from voice agents to multiplayer UI, and more.</p>
+        <p class='plans-slide__offer-actions'>
           <a
-            class='link plans-slide__more-link plausible-event-name=Contact plausible-event-location=consulting plausible-event-method=call'
+            class='link plans-slide__offer-link plausible-event-name=Contact plausible-event-location=consulting plausible-event-method=call'
             href='https://cal.com/team/evilmartians/exploration?notes=We%27re%20interested%20in%20AnyCable%20consulting.%20'
             target='_blank'
             data-ph-capture-attribute-link-id='plan-custom'
           >Book a call</a>
           <a
-            class='plans-slide__more-email plausible-event-name=Contact plausible-event-location=consulting plausible-event-method=email'
+            class='plans-slide__offer-email plausible-event-name=Contact plausible-event-location=consulting plausible-event-method=email'
             href='mailto:anycable@evilmartians.com?subject=AnyCable%20consulting'
             data-ph-capture-attribute-link-id='plan-custom-email'
           >or email us</a>
         </p>
-      </li>
-    </ul>
-
-    <div class='plans-slide__details'>
-      <section class='plans-slide__compare' id='pricing-compare'>
-        <h3 class='plans-slide__subtitle'>Open source vs. Pro</h3>
-        <div class='plans-slide__table-wrapper'>
-          <table class='plans-slide__table'>
-            <thead>
-              <tr>
-                <th scope='col'></th>
-                <th scope='col'>Open-source</th>
-                <th scope='col'>Pro</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope='row'>Delivery guarantees, presence, JWT auth, signed streams</th>
-                <td>Yes</td>
-                <td>Yes</td>
-              </tr>
-              <tr>
-                <th scope='row'>Memory per connection</th>
-                <td>~34&nbsp;KB</td>
-                <td>~18&nbsp;KB</td>
-              </tr>
-              <tr>
-                <th scope='row'>History and presence across a Redis cluster <span class='plans-slide__table-note'>open source shares history through NATS</span></th>
-                <td class='plans-slide__table-no'>No</td>
-                <td>Yes</td>
-              </tr>
-              <tr>
-                <th scope='row'>Adaptive scaling <span class='plans-slide__table-note'>RPC concurrency adjusts to load</span></th>
-                <td class='plans-slide__table-no'>No</td>
-                <td>Yes</td>
-              </tr>
-              <tr>
-                <th scope='row'>Slow drain on shutdown</th>
-                <td class='plans-slide__table-no'>No</td>
-                <td>Yes</td>
-              </tr>
-              <tr>
-                <th scope='row'>Binary message formats</th>
-                <td class='plans-slide__table-no'>No</td>
-                <td>Yes</td>
-              </tr>
-              <tr>
-                <th scope='row'>Long-polling fallback</th>
-                <td class='plans-slide__table-no'>No</td>
-                <td>Yes</td>
-              </tr>
-              <tr>
-                <th scope='row'>Apollo GraphQL protocol</th>
-                <td class='plans-slide__table-no'>No</td>
-                <td>Yes</td>
-              </tr>
-              <tr>
-                <th scope='row'>OCPP for EV chargers</th>
-                <td class='plans-slide__table-no'>No</td>
-                <td>Yes</td>
-              </tr>
-              <tr>
-                <th scope='row'>Support</th>
-                <td>GitHub issues</td>
-                <td>Dedicated Slack</td>
-              </tr>
-              <tr>
-                <th scope='row'>License</th>
-                <td>MIT</td>
-                <td><a class='link plausible-event-name=Navigation plausible-event-link=pricing-eula' href='/eula'>Commercial EULA</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class='plans-slide__compare-note'>
-          Full list in the <a class='link plausible-event-name=Navigation plausible-event-link=pricing-pro-docs' href='https://docs.anycable.io/pro' target='_blank'>Pro docs</a>.
-        </p>
-      </section>
-
-      <section class='plans-slide__faq'>
-        <h3 class='plans-slide__subtitle'>Pricing questions</h3>
-
-        <details class='plans-slide__faq-item'>
-          <summary>What counts as an instance?</summary>
-          <p>
-            One running AnyCable Pro server process in production. Each replica,
-            container, pod, or VM is a separate instance. Your application, web,
-            and RPC processes don't count.
-          </p>
-        </details>
-
-        <details class='plans-slide__faq-item'>
-          <summary>Do staging and development count?</summary>
-          <p>
-            No. Only environments serving live traffic count. Run as many
-            development, testing, staging, CI, and preview instances as you like.
-          </p>
-        </details>
-
-        <details class='plans-slide__faq-item'>
-          <summary>What if autoscaling takes us past our tier?</summary>
-          <p>
-            Short spikes from autoscaling, rolling deploys, failover, or load
-            tests don't count; tiers follow the peak you run steadily. The server
-            never slows down or shuts off when you go over. If your steady peak
-            grows, move up a tier in the billing portal, prorated for the rest of
-            the period.
-          </p>
-        </details>
-
-        <details class='plans-slide__faq-item'>
-          <summary>What happens when the trial ends?</summary>
-          <p>
-            The 2-month trial needs no card and doesn't turn into a paid
-            subscription on its own. Buy a plan to keep your access; otherwise
-            the license ends with the trial.
-          </p>
-        </details>
-
-        <details class='plans-slide__faq-item'>
-          <summary>Can I cancel Startup or Business?</summary>
-          <p>
-            Yes, any time in the billing portal. The plan runs to the end of the
-            month or year you've paid for and doesn't renew.
-          </p>
-        </details>
-
-        <details class='plans-slide__faq-item'>
-          <summary>How are Scale and Enterprise billed?</summary>
-          <p>
-            By invoice, yearly in advance, under an order form we sign together.
-            They renew automatically each year unless you opt out in the order
-            form, or email us any time before the year ends. An Enterprise
-            source license can also be added on top of any tier.
-          </p>
-        </details>
-
-        <details class='plans-slide__faq-item'>
-          <summary>What are the limits on Managed AnyCable?</summary>
-          <p>
-            Managed AnyCable is free for two cables, each taking up to 2,000
-            concurrent connections, with no SLA. When you need more, move to self-hosted
-            Pro; its Scale and Enterprise tiers include a 48h response on
-            critical issues.
-          </p>
-        </details>
-      </section>
+      </div>
     </div>
+    <div class='plans-slide__step' id='open-source'>
+      <div class='plans-slide__step-text'>
+        <p class='plans-slide__step-label'>At any time</p>
+        <h3 class='plans-slide__step-title'>Downgrade to open source</h3>
+        <p class='plans-slide__step-desc'>
+          Run it yourself on Render, Railway, Heroku, Fly, AWS, GCP, or
+          anywhere with Docker or K8s.
+        </p>
+      </div>
+      <div class='plans-slide__step-offer'>
+        <p class='plans-slide__price'>Free</p>
+        <p class='plans-slide__price-note'>MIT license</p>
+        <a
+          class='link plans-slide__offer-link plausible-event-name=Navigation plausible-event-link=pricing-oss-docs'
+          href='https://docs.anycable.io'
+          target='_blank'
+          data-ph-capture-attribute-link-id='plan-free'
+        >Read the docs</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class='plans-slide__band plans-slide__band_type_details'>
+    <section class='plans-slide__pane plans-slide__compare' id='pricing-compare'>
+      <h3 class='plans-slide__subtitle'>Open source vs. Pro</h3>
+      <div class='plans-slide__table-wrapper'>
+        <table class='plans-slide__table'>
+          <thead>
+            <tr>
+              <th scope='col'></th>
+              <th scope='col'>Open source</th>
+              <th scope='col'>Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope='row'>Delivery guarantees, presence, JWT auth, signed streams</th>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope='row'>Memory per connection</th>
+              <td>~34&nbsp;KB</td>
+              <td>~18&nbsp;KB</td>
+            </tr>
+            <tr>
+              <th scope='row'>History and presence across a Redis cluster <span class='plans-slide__table-note'>open source shares history through NATS</span></th>
+              <td class='plans-slide__table-no'>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope='row'>Adaptive scaling <span class='plans-slide__table-note'>RPC concurrency adjusts to load</span></th>
+              <td class='plans-slide__table-no'>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope='row'>Slow drain on shutdown</th>
+              <td class='plans-slide__table-no'>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope='row'>Binary message formats</th>
+              <td class='plans-slide__table-no'>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope='row'>Long-polling fallback</th>
+              <td class='plans-slide__table-no'>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope='row'>Apollo GraphQL protocol</th>
+              <td class='plans-slide__table-no'>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope='row'>OCPP for EV chargers</th>
+              <td class='plans-slide__table-no'>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope='row'>Support</th>
+              <td>GitHub issues</td>
+              <td>Dedicated Slack</td>
+            </tr>
+            <tr>
+              <th scope='row'>License</th>
+              <td>MIT</td>
+              <td><a class='link plausible-event-name=Navigation plausible-event-link=pricing-eula' href='/eula'>Commercial EULA</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class='plans-slide__compare-note'>
+        Full list in the <a class='link plausible-event-name=Navigation plausible-event-link=pricing-pro-docs' href='https://docs.anycable.io/pro' target='_blank'>Pro docs</a>.
+      </p>
+    </section>
+
+    <section class='plans-slide__pane plans-slide__faq'>
+      <h3 class='plans-slide__subtitle'>Pricing questions</h3>
+
+      <details class='plans-slide__faq-item' open>
+        <summary>What counts as an instance?</summary>
+        <p>
+          One running AnyCable Pro server process in production. Each replica,
+          container, pod, or VM is a separate instance. Your application, web,
+          and RPC processes don't count.
+        </p>
+      </details>
+
+      <details class='plans-slide__faq-item'>
+        <summary>Do staging and development count?</summary>
+        <p>
+          No. Only environments serving live traffic count. Run as many
+          development, testing, staging, CI, and preview instances as you like.
+        </p>
+      </details>
+
+      <details class='plans-slide__faq-item' open>
+        <summary>What if autoscaling takes us past our tier?</summary>
+        <p>
+          Short spikes from autoscaling, rolling deploys, failover, or load
+          tests don't count; tiers follow the peak you run steadily. The server
+          never slows down or shuts off when you go over. If your steady peak
+          grows, move up a tier in the billing portal, prorated for the rest of
+          the period.
+        </p>
+      </details>
+
+      <details class='plans-slide__faq-item'>
+        <summary>What happens when the trial ends?</summary>
+        <p>
+          The 2-month trial needs no card and doesn't turn into a paid
+          subscription on its own. Buy a plan to keep your access; otherwise
+          the license ends with the trial.
+        </p>
+      </details>
+
+      <details class='plans-slide__faq-item'>
+        <summary>Can I cancel Startup or Business?</summary>
+        <p>
+          Yes, any time in the billing portal. The plan runs to the end of the
+          month or year you've paid for and doesn't renew.
+        </p>
+      </details>
+
+      <details class='plans-slide__faq-item'>
+        <summary>How are Scale and Enterprise billed?</summary>
+        <p>
+          By invoice, yearly in advance, under an order form we sign together.
+          They renew automatically each year unless you opt out in the order
+          form, or email us any time before the year ends. An Enterprise
+          source license can also be added on top of any tier.
+        </p>
+      </details>
+
+      <details class='plans-slide__faq-item'>
+        <summary>What are the limits on Managed AnyCable?</summary>
+        <p>
+          Managed AnyCable is free for two cables, each taking up to 2,000
+          concurrent connections, with no SLA. When you need more, move to self-hosted
+          Pro; its Scale and Enterprise tiers include a 48h response on
+          critical issues.
+        </p>
+      </details>
+    </section>
   </div>
 </section>

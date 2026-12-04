@@ -18,40 +18,55 @@ $className: 'slide-show';
     justify-content: center;
     align-items: center;
     height: fit-content;
-    padding-top: 38px;
     transition: opacity 2s, transform 1s ease;
   }
 
+  // Code examples on the light page: no box, the code sits on the pane
+  // between two hairlines, in three tones (black, bold black keywords,
+  // green strings, grey comments). The snippets carry those colours inline.
   &__code-wrapper {
     font-size: 12px;
-    line-height: 1.4;
+    line-height: 1.6;
     width: 100%;
 
     & pre {
-      border-radius: 6px;
       display: flex;
       align-items: stretch;
       justify-content: stretch;
       width: 100%;
       min-height: 100%;
       margin: 0 !important;
+      border-top: 1px solid $borderPrimaryColor;
+      border-bottom: 1px solid $borderPrimaryColor;
+      border-radius: 0;
+      background-color: transparent !important;
       // Show code as typed: the "--" in a signed stream is two characters.
       font-variant-ligatures: none;
     }
 
-    // A sample wider than its frame scrolls sideways: a soft light edge
-    // shows on whichever side has more code. The two "local" layers move
-    // with the code and cover each edge once it is scrolled all the way.
+    // A sample wider than its pane scrolls sideways: a soft shadow shows on
+    // whichever side has more code. The two "local" layers, in the pane's
+    // own colour, move with the code and cover each edge once it is
+    // scrolled all the way.
     & pre > code {
       flex: 1 1 auto;
       min-width: 0;
+      padding: 16px 0;
+      font-size: 12px;
+      line-height: 1.6;
       background:
-        linear-gradient(to right, #0a0c10 40%, rgb(10 12 16 / 0)) 0 0 / 40px 100%,
-        linear-gradient(to left, #0a0c10 40%, rgb(10 12 16 / 0)) 100% 0 / 40px 100%,
-        linear-gradient(to right, rgb(240 243 246 / 0.16), rgb(240 243 246 / 0)) 0 0 / 14px 100%,
-        linear-gradient(to left, rgb(240 243 246 / 0.16), rgb(240 243 246 / 0)) 100% 0 / 14px 100%;
+        linear-gradient(to right, var(--code-bg, #fff) 40%, rgb(255 255 255 / 0)) 0 0 / 40px 100%,
+        linear-gradient(to left, var(--code-bg, #fff) 40%, rgb(255 255 255 / 0)) 100% 0 / 40px 100%,
+        linear-gradient(to right, rgb(0 0 0 / 0.08), rgb(0 0 0 / 0)) 0 0 / 14px 100%,
+        linear-gradient(to left, rgb(0 0 0 / 0.08), rgb(0 0 0 / 0)) 100% 0 / 14px 100%;
       background-repeat: no-repeat;
       background-attachment: local, local, scroll, scroll;
+
+      // Martian Mono is variable in width (75% to 150%): narrower columns
+      // keep the default sample whole in a narrower pane.
+      @include mediaMax($desktop) {
+        font-stretch: 87.5%;
+      }
     }
   }
 

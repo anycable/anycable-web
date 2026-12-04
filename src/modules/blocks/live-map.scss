@@ -1,121 +1,209 @@
 $className: 'live-map';
-$liveMapLine: #2c292f;
 
-// The hero's live connection map. Always dark: it reads as an instrument
-// panel on the light page. Three stacked rows, none overlapping the drawing:
-// controls and tally on top, the canvas, then scenarios and the event log.
+// The hero's live connection map, drawn straight onto the white pane where
+// the floating logo used to sit: no window frame, no dark panel. Controls are
+// text tabs, the page-wide control style, set under the picture they drive.
 // Drawing happens in src/js/components/live-map/. The canvas reads the
 // colour and font tokens below, so both sides share one palette; colours are
 // "R G B" triplets for rgb(var(--x)) and rgb(var(--x) / alpha).
 .#{$className} {
-  --live-map-ink: 238 235 239;
-  --live-map-mute: 154 148 159;
-  --live-map-bg: 14 13 16;
-  --live-map-panel: 27 25 30;
-  --live-map-panel-down: 42 21 23;
+  --live-map-ink: 0 0 0;
+  --live-map-mute: 99 99 99;
+  --live-map-bg: 255 255 255;
+  --live-map-panel: 255 255 255;
+  --live-map-panel-down: 255 236 236;
   --live-map-red: 246 67 67;
-  --live-map-ok: 74 210 138;
-  --live-map-amber: 236 170 60;
-  --live-map-ok-text: 111 211 156;
-  --live-map-bad-text: 255 122 112;
+  --live-map-ok: 26 158 88;
+  --live-map-amber: 214 136 18;
+  --live-map-ok-text: 26 158 88;
+  --live-map-bad-text: 230 48 48;
   --live-map-mono: 'Martian Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --live-map-sans: 'Stem', Arial, sans-serif;
 
-  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  overflow: hidden;
-  border-radius: 16px;
-  background-color: rgb(var(--live-map-bg));
   color: rgb(var(--live-map-ink));
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.06),
-    0 40px 80px -40px rgba(140, 10, 10, 0.5);
   container-type: inline-size;
 
-  &__top {
+  // "Server  AnyCable  In-process WebSockets" and "Try  …" rows, in the
+  // page's text-tab style. The pressed server is black and underlined.
+  &__switch,
+  &__actions {
+    @include text-tab-row;
+  }
+
+  // Server and Try rows sit together under the drawing and its caption,
+  // their labels one fixed width so both rows' options start on one line.
+  &__controls {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px 16px;
-    padding: 12px;
-    border-bottom: 1px solid $liveMapLine;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid $borderPrimaryColor;
   }
 
-  &__switch {
-    display: inline-flex;
-    gap: 2px;
-    padding: 3px;
-    border: 1px solid #353138;
-    border-radius: 10px;
-    background-color: #17151a;
+  // The Try options wrap as one group, so a second line starts under the
+  // first option, past the label.
+  &__options {
+    flex: 1 1 0;
+    min-width: 0;
+    @include text-tab-row;
   }
 
-  &__switch-btn {
-    padding: 8px 12px;
-    border: 0;
-    border-radius: 7px;
-    background: transparent;
-    font: 400 13px/1.1 var(--live-map-sans);
-    color: rgb(var(--live-map-mute));
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 200ms, color 200ms;
-
-    &:hover {
-      color: rgb(var(--live-map-ink));
+  // A narrow pane tightens both rows alike, so the options still start on
+  // one line and the three Try options fit on one row where they can.
+  @container (max-width: 499.98px) {
+    &__switch,
+    &__actions,
+    &__options {
+      column-gap: 12px;
     }
 
-    &[aria-pressed='true'] {
-      background-color: $accentPrimaryColor;
-      color: #fff;
-    }
-
-    &_ws[aria-pressed='true'] {
-      background-color: #4a454e;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $accentPrimaryColor;
-      outline-offset: 1px;
-    }
-
-    @include mediaMax($extremeMinimumWidth) {
-      padding: 8px 9px;
-      font-size: 12px;
+    &__keys {
+      display: none;
     }
   }
 
-  &__tally {
-    display: flex;
+  &__switch-label {
+    @include text-tab-label;
+    flex: 0 0 44px;
+  }
+
+  // The arrow keys step through the scenarios (index.js). The hint shows
+  // where there is a keyboard and room for it at the end of the Try row.
+  &__keys {
+    @include text-tab-label;
+    margin-left: auto;
+    letter-spacing: 0.1em;
+
+    @media (hover: none) {
+      display: none;
+    }
+  }
+
+  &__switch-btn,
+  &__action {
+    @include text-tab;
+  }
+
+  &__switch-btn[aria-pressed='true'] {
+    @include text-tab-selected;
+  }
+
+  // While a scenario runs, a line under it fills with progress (--p).
+  &__action {
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: calc(var(--p, 0) * 100%);
+      // Grey, so progress never reads as the selected server's underline.
+      background-color: $fontSecondaryColor;
+      opacity: 0;
+    }
+
+    &[data-running] {
+      color: $fontPrimaryColor;
+      cursor: default;
+
+      &:hover {
+        opacity: 1;
+      }
+
+      &::after {
+        opacity: 1;
+      }
+    }
+  }
+
+  // Side by side, the drawing reaches 20px past the pane's gutter on each
+  // side (16px on phones, the whole gutter), so the app box, set 20px in from
+  // the canvas edge (layout.js), lines up with the caption below.
+  &__canvas {
+    display: block;
+    width: calc(100% + 40px);
+    margin: 0 -20px 12px;
+    height: clamp(380px, 30vw, 480px);
+
+    @include mediaMax($tablet) {
+      height: clamp(360px, 42vw, 440px);
+    }
+
+    @include mediaMax($mobile) {
+      width: calc(100% + 32px);
+      margin: 0 -16px 12px;
+    }
+
+    // Narrow, side by side squeezes the field into a tall strip, so the
+    // drawing stacks the app, the hub and the field, which needs more height.
+    // The stacked field spans the pane's content width, with no bleed.
+    // The script reads --live-map-layout, so this is the only breakpoint.
+    @container (max-width: 499.98px) {
+      --live-map-layout: stacked;
+      width: 100%;
+      margin: 0 0 12px;
+      height: 460px;
+    }
+  }
+
+  // One line of narration; the min-height holds room for the longest
+  // message so the page below never jumps.
+  &__log {
+    min-height: 48px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: $fontSecondaryColor;
+    text-wrap: pretty;
+
+    @include mediaMax($smallMobile) {
+      min-height: 72px;
+    }
+  }
+
+  // Lines about a replay or a loss are set in black, the rest in grey.
+  &__log-line {
     margin: 0;
+
+    &_ok,
+    &_bad {
+      color: $fontPrimaryColor;
+    }
+  }
+
+  // The running count: three fixed columns, the label first and the number
+  // after it in monospace, so a growing number never moves anything else.
+  // Delivered is green, like the messages on the map; replayed turns green
+  // and "Lost" red once each is above 0 (index.js).
+  &__tally {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 16px;
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1.5;
   }
 
   &__tally-item {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    min-width: 76px;
-    padding: 0 12px;
-
-    & + & {
-      border-left: 1px solid $liveMapLine;
-    }
-
-    &:last-child {
-      padding-right: 4px;
-    }
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
 
     dt {
-      font: 10.5px/1.3 var(--live-map-mono);
-      color: rgb(var(--live-map-mute));
+      color: $fontSecondaryColor;
     }
 
     dd {
       margin: 0;
-      font: 700 15px/1.35 var(--live-map-mono);
-      font-variant-numeric: tabular-nums;
+      font-family: var(--live-map-mono);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     &_ok dd {
@@ -125,182 +213,13 @@ $liveMapLine: #2c292f;
     &_bad dd {
       color: rgb(var(--live-map-bad-text));
     }
-
-    @include mediaMax($smallMobile) {
-      align-items: flex-start;
-      min-width: 0;
-      flex: 1;
-
-      &:first-child {
-        padding-left: 4px;
-      }
-    }
   }
 
-  @include mediaMax($smallMobile) {
-    &__tally {
-      flex: 1 1 100%;
-    }
-  }
-
-  // The canvas and a tag that says the traffic is simulated.
-  &__field {
-    position: relative;
-  }
-
-  // Top left is empty in the side-by-side drawing; the stacked one puts
-  // the app there, so the tag moves to the right.
-  &__sim-tag {
-    position: absolute;
-    top: 10px;
-    left: 12px;
-    padding: 3px 7px;
-    border: 1px solid #3a363d;
-    border-radius: 5px;
-    font: 10.5px/1.2 var(--live-map-mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: rgb(var(--live-map-mute));
-    pointer-events: none;
-
-    @container (max-width: 719.98px) {
-      left: auto;
-      right: 12px;
-    }
-  }
-
-  &__canvas {
-    display: block;
-    width: 100%;
-    height: clamp(380px, 31vw, 460px);
-
-    @include mediaMax($desktop) {
-      height: clamp(360px, 42vw, 440px);
-    }
-
-    // Under 720px side by side squeezes the field into a tall strip, so the
-    // drawing stacks the app, the hub and the field, which needs more height.
-    // The script reads --live-map-layout, so this is the only breakpoint.
-    @container (max-width: 719.98px) {
-      --live-map-layout: stacked;
-      height: 500px;
-    }
-  }
-
-  &__bar {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 12px 12px 14px;
-    border-top: 1px solid $liveMapLine;
-    background-color: #131115;
-  }
-
-  // Three scenario buttons share one row at every width; on narrow panels
-  // each icon sits above its label.
-  &__actions {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  // While a scenario runs, its button fills with progress (--p, 0 to 1).
-  &__action {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    overflow: hidden;
-    padding: 10px 8px;
-    border: 1px solid #3a363d;
-    border-radius: 9px;
-    background: transparent;
-    font: 400 14px/1.1 var(--live-map-sans);
-    color: rgb(var(--live-map-ink));
-    white-space: nowrap;
-    cursor: pointer;
-    transition: border-color 200ms, background-color 200ms;
-
-    &::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 2px;
-      width: calc(var(--p, 0) * 100%);
-      background-color: $accentPrimaryColor;
-      opacity: 0;
-    }
-
-    &:hover {
-      border-color: #6a646e;
-      background-color: #1d1b20;
-    }
-
-    &:disabled {
-      opacity: 0.4;
-      cursor: default;
-      pointer-events: none; // no hover state on a waiting button
-    }
-
-    &[data-running] {
-      border-color: rgb(var(--live-map-red) / 0.7);
-      background-color: rgb(var(--live-map-red) / 0.12);
-
-      &::after {
-        opacity: 1;
-      }
-    }
-
-    &:focus-visible {
-      outline: 2px solid $accentPrimaryColor;
-      outline-offset: 2px;
-    }
-
-    @container (max-width: 559.98px) {
+  // Narrow, each label sits above its number.
+  @container (max-width: 499.98px) {
+    &__tally-item {
       flex-direction: column;
-      gap: 4px;
-      padding: 8px 6px;
-      font-size: 13px;
-      white-space: normal;
-      text-align: center;
+      gap: 0;
     }
-  }
-
-  &__action-icon {
-    font-size: 15px;
-    line-height: 1;
-  }
-
-  // One line of narration: the timestamp in its own column, the message
-  // wrapping beside it; the min-height holds the
-  // room for the longest message so the page below never jumps.
-  &__log {
-    min-height: 40px;
-    font: 12px/1.65 var(--live-map-mono);
-    color: #b3adb7;
-
-    @include mediaMax($smallMobile) {
-      min-height: 60px;
-    }
-  }
-
-  &__log-line {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 1ch;
-
-    &_ok {
-      color: rgb(var(--live-map-ok-text));
-    }
-
-    &_bad {
-      color: rgb(var(--live-map-bad-text));
-    }
-  }
-
-  &__log-time {
-    color: rgb(var(--live-map-mute));
   }
 }

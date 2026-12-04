@@ -35,3 +35,96 @@
     @content;
   }
 }
+
+// Horizontal gutter for a pane or band, matching the header at each width.
+@mixin gutter($prop: padding) {
+  #{$prop}-left: $gutter;
+  #{$prop}-right: $gutter;
+
+  @include mediaMax($tablet) {
+    #{$prop}-left: $gutterTablet;
+    #{$prop}-right: $gutterTablet;
+  }
+
+  @include mediaMax($mobile) {
+    #{$prop}-left: $gutterMobile;
+    #{$prop}-right: $gutterMobile;
+  }
+}
+
+// A two-pane split band: grey/white panes and the 1px hairline painted once
+// on the container, so every block puts the line at the same x with no
+// subpixel seams. Children are the panes. Collapses to one column at $tablet,
+// where each pane keeps its own background (set it on the pane) or the band's.
+@mixin split($left: $backgroundSecondaryColor, $right: $backgroundPrimaryColor) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: linear-gradient(
+    90deg,
+    $left calc(50% - 1px),
+    $borderPrimaryColor calc(50% - 1px) 50%,
+    $right 50%
+  );
+
+  @include mediaMax($tablet) {
+    grid-template-columns: minmax(0, 1fr);
+    background: $left;
+  }
+}
+
+// Text tabs: the one control style on the page (hero server switch, code
+// examples, customer filters, pricing billing). Options are red bold links;
+// the selected one is black and underlined. Put it on the button/label.
+@mixin text-tab {
+  position: relative;
+  height: auto;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: 'Stem', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: $accentPrimaryColor;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: $opacityPrimaryTransition;
+
+  &:hover {
+    opacity: $opacityPrimaryValue;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accentPrimaryColor;
+    outline-offset: 2px;
+  }
+}
+
+@mixin text-tab-selected {
+  color: $fontPrimaryColor;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  cursor: default;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+// The row the tabs sit in, with an optional grey label ("Server", "Try").
+@mixin text-tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+}
+
+@mixin text-tab-label {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: $fontSecondaryColor;
+}

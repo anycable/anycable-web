@@ -447,6 +447,15 @@ export function createSim({ log, reducedMotion }) {
     scenario.start(sim.running);
     return true;
   }
+  // Ends the running scenario early, the way it ends on its own, so another
+  // can start: clients come back, and a crashed app is up again.
+  function stop() {
+    const run = sim.running;
+    if (!run) return;
+    scenarios[run.name].end(run);
+    sim.running = null;
+    sim.appDown = -1;
+  }
   function setMode(mode) {
     if (mode === sim.mode) return false;
     Object.assign(sim, {
@@ -570,6 +579,7 @@ export function createSim({ log, reducedMotion }) {
 
   return Object.assign(sim, {
     start,
+    stop,
     setMode,
     setLayout,
     update,

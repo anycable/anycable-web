@@ -13,10 +13,42 @@ export default class TabsController {
     buttons.forEach(button => {
       button.addEventListener('click', this._handleButtonClick);
     });
+
+    if (this.el.hasAttribute('data-tabs-keys')) this._bindArrowKeys(buttons);
+  }
+
+  // With data-tabs-keys, the left and right arrow keys step through the
+  // tabs, wrapping around, as they step through the hero map's scenarios.
+  // Only while at least half the block is on screen, so the keys reach one
+  // block at a time.
+  private _bindArrowKeys(buttons: Element[]) {
+    let visible = false;
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+      },
+      { threshold: 0.5 }
+    ).observe(this.el);
+
+    document.addEventListener('keydown', e => {
+      const step = ({ ArrowLeft: -1, ArrowRight: 1 } as Record<string, number>)[
+        e.key
+      ];
+      if (!step || !visible || e.altKey || e.ctrlKey || e.metaKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.('input, textarea, select, [contenteditable]'))
+        return;
+      e.preventDefault();
+      const current = buttons.findIndex(b => b.classList.contains('active-tab'));
+      const next = buttons[
+        (current + step + buttons.length) % buttons.length
+      ] as HTMLElement;
+      if (next.dataset.tabsTarget) this._showTab(next.dataset.tabsTarget);
+    });
   }
 
   private _handleButtonClick = (e: Event) => {
-    const target = e.target as HTMLElement;
+    const target = e.currentTarget as HTMLElement;
     const tabId = target.dataset.tabsTarget;
 
     if (!tabId) {
@@ -43,11 +75,9 @@ export default class TabsController {
 
     buttons.forEach(button => {
       const buttonEl = button as HTMLElement;
-      if (buttonEl.dataset.tabsTarget === tabId) {
-        buttonEl.classList.add('active-tab');
-      } else {
-        buttonEl.classList.remove('active-tab');
-      }
+      const selected = buttonEl.dataset.tabsTarget === tabId;
+      buttonEl.classList.toggle('active-tab', selected);
+      buttonEl.setAttribute('aria-pressed', String(selected));
     });
   }
 }

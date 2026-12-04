@@ -12,86 +12,58 @@ $className: 'about-slide';
     flex-direction: column;
   }
 
+  // Every band of the block (Why, What happens when, Stack) is one split:
+  // grey half, hairline, white half, painted once on the band. Each band
+  // closes with its own full-width hairline and draws nothing on top.
+  &__rows,
+  &__compare,
   &__section {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    align-items: stretch;
+    @include split;
     position: relative;
+    width: 100%;
+    border-bottom: 1px solid $borderPrimaryColor;
+  }
 
-    &:last-of-type {
-      margin-bottom: 0;
-      border-bottom: 1px solid $borderPrimaryColor;
-    }
+  &__compare,
+  &__section {
+    padding-top: $spaceSection;
+    padding-bottom: $spaceSection;
 
     @include mediaMax($tablet) {
-      flex-direction: column;
-      padding: 0 24px;
-      background-color: $backgroundSecondaryColor;
+      padding-top: $spaceSectionTablet;
+      padding-bottom: $spaceSectionTablet;
     }
 
     @include mediaMax($mobile) {
-      padding: 0 16px;
+      padding-top: $spaceSectionMobile;
+      padding-bottom: $spaceSectionMobile;
     }
   }
 
   &__content {
-    width: 50%;
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    height: auto;
-    background-color: $backgroundSecondaryColor;
-    border-right: 1px solid $borderPrimaryColor;
-    padding: 0px 64px;
-    z-index: 2;
-    position: relative;
+    min-width: 0;
+    @include gutter;
 
-    @include mediaMax($tablet) {
-      width: 100%;
-      border-right: none;
-      padding: 0;
-
-      &:first-child {
-        padding-top: 48px;
-      }
-    }
-
-    // Use when the section has no media partner (e.g. FAQ).
-    &-full {
-      width: 100%;
-      border-right: none;
+    > :last-child {
+      margin-bottom: 0;
     }
   }
 
   &__media {
-    width: 50%;
-    padding: 0 64px;
-    background-color: $backgroundPrimaryColor;
-    z-index: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: stretch;
+    justify-content: flex-start;
+    align-self: start;
+    min-width: 0;
+    @include gutter;
 
-    &-top {
-      margin-top: 120px;
-
-      @include mediaMax($tablet) {
-        margin-top: 24px;
-      }
-    }
-
-    &-align-top {
-      align-self: flex-start;
-      margin-bottom: 48px;
-    }
-
-    // Keeps the illustrating column visible while the reader scrolls through
-    // long left-column explanations. Pins from the top of the viewport
-    // (with header offset) and releases when its section ends.
+    // Keeps the illustrating pane in view while the reader scrolls through
+    // the longer text beside it, and releases it when the band ends.
     &-sticky {
-      align-self: flex-start;
       position: sticky;
       top: 80px; // 60px page header + 20px breathing room
       max-height: calc(100vh - 100px);
@@ -110,17 +82,19 @@ $className: 'about-slide';
   }
 
   &__title {
+    margin: 0 0 56px;
     font-size: 46px;
     line-height: 1.2;
     font-weight: 700;
-    margin-top: 120px;
-    margin-bottom: 56px;
+
+    // Stacked, the rows' own 48px gap follows the title, as between items.
+    @include mediaMax($tablet) {
+      margin-bottom: 0;
+    }
 
     @include mediaMax($mobile) {
       font-size: 40px;
       line-height: 1.3;
-      margin-bottom: 24px;
-      margin-top: 24px;
     }
   }
 
@@ -129,10 +103,12 @@ $className: 'about-slide';
     line-height: 1.6;
     font-weight: 700;
     align-self: flex-start;
-    margin-bottom: 24px;
+    margin-bottom: 8px;
+    text-wrap: balance;
   }
 
   &__text {
+    text-wrap: pretty;
     font-size: 20px;
     line-height: 1.6;
     align-self: flex-start;
@@ -152,96 +128,58 @@ $className: 'about-slide';
     }
   }
 
-  // Calm inline code: smaller, faint background, never breaks the rhythm
-  // of the surrounding sans-serif text.
-  &__text code,
-  &__subtitle code,
-  &__content li code {
-    font-size: 0.85em;
-    font-weight: 500;
-    background: rgba(0, 0, 0, 0.05);
-    padding: 1px 6px;
-    border-radius: 4px;
-    vertical-align: 1px;
-    white-space: nowrap;
+  // The code examples: text tabs, left-aligned with the code below them.
+  &__tabs {
+    @include text-tab-row;
 
-    // On narrow viewports, a long `io.to(room).emit(event, payload)`
-    // chunk overflows the line. Allow breaking inside the code token
-    // rather than letting it push past the viewport edge.
+    // Phones: the five tabs fit one line without the label.
     @include mediaMax($mobile) {
-      white-space: normal;
-      overflow-wrap: anywhere;
+      column-gap: 16px;
     }
   }
 
-  &__tabs {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
+  &__tabs-label {
+    @include text-tab-label;
 
-    @include mediaMax($smallMobile) {
-      gap: 8px;
+    @include mediaMax($mobile) {
+      display: none;
+    }
+  }
+
+  // The section label above "Why AnyCable?", like the other blocks'.
+  &__pretitle {
+    margin-bottom: 14px;
+    font-size: 20px;
+    line-height: 1.6;
+    color: $accentPrimaryColor;
+
+    @include mediaMax($mobile) {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+  }
+
+  // The arrow keys step through the examples (TabsController). The hint
+  // matches the hero map's and shows only where there is a keyboard.
+  &__keys {
+    @include text-tab-label;
+    margin-left: auto;
+    letter-spacing: 0.1em;
+
+    @media (hover: none) {
+      display: none;
     }
 
-    // Five stack tabs: tighter in a narrow code column, then an even 3 + 2
-    // grid, so Laravel never wraps onto a line of its own.
-    @container (max-width: 479.98px) {
-      gap: 6px;
-    }
-
-    @container (max-width: 379.98px) {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+    @include mediaMax($mobile) {
+      display: none;
     }
   }
 
   &__tab {
-    padding: 0 12px;
-    box-shadow: none;
-
-    @include mediaMax($smallMobile) {
-      height: 40px;
-      padding: 0 10px;
-      font-size: 15px;
-    }
-
-    @container (max-width: 479.98px) {
-      padding: 0 8px;
-      font-size: 15px;
-    }
+    @include text-tab;
 
     &.active-tab {
-      background-color: $accentPrimaryColor;
-      color: $fontPrimaryInvertedColor;
-      border-color: $accentPrimaryColor;
-    }
-  }
-
-  &__section-image {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-
-    @include mediaMin($tablet) {
-      visibility: hidden;
-      width: 0;
-      height: 0;
-    }
-  }
-
-  &__video-tip {
-    margin-bottom: 24px;
-  }
-
-  // A paragraph that continues the one before it, rather than ending a block.
-  &__text_lead {
-    margin-bottom: 20px;
-
-    @include mediaMax($mobile) {
-      margin-bottom: 16px;
+      @include text-tab-selected;
     }
   }
 
@@ -252,87 +190,148 @@ $className: 'about-slide';
   }
 
   &__heading {
-    margin-top: 96px;
-    margin-bottom: 32px;
+    margin: 0 0 32px;
     font-size: 34px;
     line-height: 1.2;
     font-weight: 700;
     text-wrap: balance;
 
     @include mediaMax($mobile) {
-      margin-top: 56px;
       margin-bottom: 20px;
       font-size: 28px;
     }
   }
 
-  // Instant / Scalable / Dependable / Yours: one measured figure per promise.
-  &__pillars {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+  // Why AnyCable: the split row by row, each promise on the grey half and
+  // its measured figure beside it on the white half.
+  &__rows {
+    padding-top: $spaceBlock;
+    padding-bottom: $spaceSection;
 
-    @include mediaMax($desktop) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    @include mediaMax($tablet) {
+      padding-top: $spaceBlockTablet;
+      padding-bottom: $spaceSectionTablet;
     }
 
     @include mediaMax($mobile) {
-      grid-template-columns: minmax(0, 1fr);
+      padding-top: 72px;
+      padding-bottom: $spaceSectionMobile;
     }
   }
 
-  &__pillar {
+  // One promise: its two cells join the grid above on wide screens. On
+  // narrow ones it stacks as subtitle, figure, then the explanation.
+  &__row {
+    display: contents;
+
+    &:last-child .#{$className}__text {
+      margin-bottom: 0;
+    }
+
+    @include mediaMax($tablet) {
+      display: flex;
+      flex-direction: column;
+      @include gutter;
+
+      & + & {
+        margin-top: 48px;
+      }
+
+      .#{$className}__row-text {
+        display: contents;
+      }
+
+      .#{$className}__subtitle {
+        order: 1;
+        margin-bottom: 8px;
+      }
+
+      .#{$className}__row-media {
+        order: 2;
+        padding: 0 0 16px;
+      }
+
+      .#{$className}__text {
+        order: 3;
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // The title row. Narrow screens move its benchmark link below the last
+  // promise, so the title leads straight into the first one.
+  &__row_head {
+    @include mediaMax($tablet) {
+      display: contents;
+
+      .#{$className}__row-text {
+        display: block;
+        @include gutter;
+      }
+
+      .#{$className}__row-media {
+        order: 1;
+        margin-top: 32px;
+        padding-bottom: 0;
+        @include gutter;
+      }
+    }
+  }
+
+  &__row-text {
     display: flex;
     flex-direction: column;
-    gap: 8px;
     min-width: 0;
-    padding: 24px;
-    border: 1px solid $borderPrimaryColor;
-    border-radius: 12px;
-    background-color: $backgroundPrimaryColor;
+    @include gutter;
   }
 
-  &__pillar-label {
-    font-size: 14px;
-    line-height: 1.4;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $accentPrimaryColor;
+  &__row-media {
+    min-width: 0;
+    @include gutter;
+
+    // Beside the title: the benchmark link, its baseline on the title's.
+    &_head {
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 61px;
+    }
   }
 
-  &__pillar-figure {
-    font-size: 44px;
-    line-height: 1.05;
+  // A promise's measured figure, its top level with the subtitle's beside it.
+  &__figure {
+    margin-top: 0;
+    font-size: 64px;
+    line-height: 1;
     font-weight: 700;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 
     small {
-      margin-left: 6px;
-      font-size: 18px;
+      margin-left: 8px;
+      font-size: 22px;
       font-weight: 400;
+      letter-spacing: 0;
       color: $fontSecondaryColor;
+    }
+
+    @include mediaMax($tablet) {
+      font-size: 44px;
     }
   }
 
-  &__pillar-caption {
-    font-size: 15px;
-    line-height: 1.4;
-    color: $fontSecondaryColor;
-  }
-
-  &__pillar-text {
-    margin-top: 8px;
+  &__figure-caption {
+    max-width: 22em;
+    margin-top: 12px;
     font-size: 17px;
-    line-height: 1.55;
+    line-height: 1.5;
+    color: $fontSecondaryColor;
+    text-wrap: pretty;
   }
 
   &__more {
-    align-self: flex-start;
-    margin-top: 24px;
-    margin-bottom: 24px;
     font-size: 17px;
     line-height: 1.5;
+    text-wrap: balance;
     font-weight: 700;
     color: $accentPrimaryColor;
     text-decoration: none;
@@ -343,119 +342,347 @@ $className: 'about-slide';
     }
   }
 
-  &__table-wrap {
-    overflow-x: auto;
-    margin-bottom: 96px;
-    border: 1px solid $borderPrimaryColor;
-    border-radius: 12px;
-    background-color: $backgroundPrimaryColor;
-
-    @include mediaMax($mobile) {
-      margin-bottom: 56px;
-    }
+  // What happens when: the grey half is WebSockets inside your app, the white
+  // half is AnyCable. Each situation spans the band under a full-width rule,
+  // its text on the grey half; its two outcomes sit beside each other below,
+  // each opening with the result in bold.
+  &__compare-heading {
+    grid-row: 1;
+    grid-column: 1;
+    @include gutter;
   }
 
-  &__table {
-    width: 100%;
-    min-width: 640px;
-    border-collapse: collapse;
-    font-size: 17px;
-    line-height: 1.5;
+  &__side {
+    grid-row: 2;
+    grid-column: 1;
+    @include gutter;
+    padding-bottom: 24px;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: $fontSecondaryColor;
 
-    th,
-    td {
-      padding: 16px 20px;
-      border-bottom: 1px solid $borderPrimaryColor;
-      text-align: left;
-      vertical-align: top;
+    span {
+      display: block;
+      margin-top: 4px;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 400;
     }
-
-    th {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: $fontSecondaryColor;
-    }
-
-    tr:last-child td {
-      border-bottom: 0;
-    }
-
-    td:first-child {
-      width: 24%;
-      font-weight: 700;
-    }
-
-    td:nth-child(2) {
-      color: $fontSecondaryColor;
-    }
-
-    // Phones: each row becomes a card, with the column name above each cell.
-    @include mediaMax($mobile) {
-      min-width: 0;
-      font-size: 16px;
-
-      thead {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-      }
-
-      tr {
-        display: block;
-        padding: 16px 18px;
-        border-bottom: 1px solid $borderPrimaryColor;
-      }
-
-      tr:last-child {
-        border-bottom: 0;
-      }
-
-      td,
-      td:first-child {
-        display: block;
-        width: auto;
-        padding: 0;
-        border: 0;
-      }
-
-      td + td {
-        margin-top: 10px;
-      }
-
-      td[data-label]::before {
-        content: attr(data-label);
-        display: block;
-        margin-bottom: 2px;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: $fontSecondaryColor;
-      }
-
-      td:last-child::before {
-        color: $accentPrimaryColor;
-      }
-    }
-  }
-
-  // Lines the code tabs up with the section heading beside them. The code is
-  // the argument for FastAPI teams, so phones show it too, under the text.
-  &__media-code {
-    margin-top: 96px;
-    container-type: inline-size;
 
     @include mediaMax($tablet) {
+      display: none;
+    }
+  }
+
+  &__side_ours {
+    grid-column: 2;
+    color: $fontPrimaryColor;
+  }
+
+  &__cases {
+    grid-row: 3;
+    grid-column: 1 / -1;
+
+    @include mediaMax($tablet) {
+      grid-row: auto;
+    }
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__case {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 28px 0 32px;
+    border-top: 1px solid $borderPrimaryColor;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    @include mediaMax($tablet) {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 24px 0 28px;
+    }
+  }
+
+  &__case-title {
+    grid-column: 1;
+    @include gutter;
+    margin: 0 0 12px;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: $fontPrimaryColor;
+  }
+
+  &__case-before,
+  &__case-after {
+    @include gutter;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    text-wrap: pretty;
+
+    b {
+      font-weight: 700;
+    }
+  }
+
+  &__case-before {
+    grid-column: 1;
+    grid-row: 3;
+    color: $fontSecondaryColor;
+  }
+
+  &__case-after {
+    grid-column: 2;
+    grid-row: 3;
+    color: $fontPrimaryColor;
+  }
+
+  // Each outcome's diagram sits above its sentence, both halves on one line.
+  &__case-scheme {
+    grid-row: 2;
+    @include gutter;
+    margin-bottom: 16px;
+
+    &_before {
+      grid-column: 1;
+    }
+
+    &_after {
+      grid-column: 2;
+    }
+  }
+
+  // Stacked: situation, then each outcome's label and sentence over its
+  // diagram.
+  @include mediaMax($tablet) {
+    &__case {
       display: flex;
-      width: 100%;
-      margin-top: 0;
-      padding: 0 0 56px;
-      background-color: transparent;
-      align-items: stretch;
+      flex-direction: column;
+    }
+
+    &__case-before {
+      order: 1;
+    }
+
+    &__case-scheme_before {
+      order: 2;
+      margin: 12px 0 0;
+    }
+
+    &__case-after {
+      order: 3;
+      margin-top: 24px;
+    }
+
+    &__case-scheme_after {
+      order: 4;
+      margin: 12px 0 0;
+    }
+  }
+
+  // The diagrams: line art in the hero map's colours. Green is a message
+  // delivered, amber one held in history, a red cross one lost.
+  &__scheme {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    overflow: visible;
+    font-family: 'Stem', Arial, sans-serif;
+
+    .s-axis {
+      fill: none;
+      stroke: $borderPrimaryColor;
+      stroke-width: 1;
+    }
+
+    .s-zone {
+      fill: rgba(0, 0, 0, 0.025);
+      stroke: #bdbdbd;
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+
+    .s-label {
+      font-size: 13px;
+
+      // Phones draw the diagram at about three quarters of its size; the
+      // labels grow to stay readable (about 12px on screen).
+      @include mediaMax($mobile) {
+        font-size: 16px;
+      }
+
+      fill: $fontSecondaryColor;
+    }
+
+    .s-label_bad {
+      fill: rgb(246 67 67);
+    }
+
+    .s-ok {
+      fill: rgb(26 158 88);
+    }
+
+    .s-held {
+      fill: rgb(214 136 18);
+    }
+
+    .s-empty {
+      fill: $backgroundPrimaryColor;
+      stroke: #bdbdbd;
+      stroke-width: 1;
+    }
+
+    .s-lost {
+      fill: none;
+      stroke: rgb(246 67 67);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+    }
+
+    // Animation states (what-happens.js). Off: not reached by the clock.
+    // A held message turns green when it is replayed.
+    .s-step {
+      transition: opacity 180ms ease-out, fill 220ms ease-out;
+    }
+
+    circle.s-step {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 180ms ease-out, transform 180ms ease-out, fill 220ms ease-out;
+    }
+
+    .is-off {
+      opacity: 0;
+    }
+
+    circle.is-off {
+      transform: scale(0.4);
+    }
+
+    // Replayed: delivered, with an amber ring that marks it came from history.
+    .s-held.is-replayed {
+      fill: rgb(26 158 88);
+      stroke: rgb(214 136 18);
+      stroke-width: 1.5;
+    }
+
+    // The clock's position: a hairline that sweeps along while it plays.
+    .s-now {
+      stroke: #bdbdbd;
+      stroke-width: 1;
+      opacity: 0;
+    }
+
+    .s-now.is-on {
+      opacity: 1;
+    }
+
+
+
+
+  }
+
+  // How to read the diagrams: under "AnyCable", where the left half names
+  // Action Cable and Socket.io. Stacked, the side labels hide, so a copy
+  // sits under the heading instead.
+  &__legend {
+    color: $fontSecondaryColor;
+
+    i {
+      font-style: normal;
+      white-space: nowrap;
+      margin-left: 10px;
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 6px;
+        border-radius: 50%;
+        vertical-align: 1px;
+      }
+    }
+
+    &-ok::before {
+      background: rgb(26 158 88);
+    }
+
+    &-held::before {
+      background: rgb(214 136 18);
+    }
+
+    .#{$className}__legend-lost::before {
+      content: '×';
+      width: auto;
+      height: auto;
+      border-radius: 0;
+      color: rgb(246 67 67);
+      font-weight: 700;
+      vertical-align: 0;
+    }
+
+    &_stacked {
+      display: none;
+
+      @include mediaMax($tablet) {
+        display: block;
+        @include gutter;
+        margin-top: 16px;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+    }
+  }
+
+
+  // Shown only when the two halves stack, to say which outcome is which.
+  &__case-label {
+    display: none;
+
+    @include mediaMax($tablet) {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 400;
+      color: $fontSecondaryColor;
+    }
+  }
+
+  &__case-after &__case-label {
+    font-weight: 700;
+    color: $fontPrimaryColor;
+  }
+
+  // The code examples sit on the white pane, level with the heading beside
+  // them. The code is the argument for FastAPI teams, so narrow screens
+  // show it too, under the text.
+  &__media-code {
+    --code-bg: #{$backgroundPrimaryColor};
+
+    @include mediaMax($desktop) {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+
+    @include mediaMax($tablet) {
+      --code-bg: #{$backgroundSecondaryColor};
+      display: flex;
+      margin-top: 40px;
+      @include gutter;
+    }
+
+    .slide-show__frame {
+      margin-top: 24px;
     }
   }
 
@@ -464,16 +691,13 @@ $className: 'about-slide';
     white-space: nowrap;
   }
 
+  // "Pro" as a small grey superscript after the claim it qualifies.
   &__pro {
-    display: inline-block;
-    margin-left: 4px;
-    padding: 0 6px;
-    border: 1px solid $accentPrimaryColor;
-    border-radius: 4px;
     font-size: 12px;
-    line-height: 1.5;
+    line-height: 0;
     font-weight: 700;
-    color: $accentPrimaryColor;
-    vertical-align: 2px;
+    color: $fontSecondaryColor;
+    vertical-align: super;
   }
+
 }

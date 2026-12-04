@@ -1,18 +1,18 @@
-<pre class="shiki github-dark-high-contrast" style="background-color:#0a0c10;color:#f0f3f6" tabindex="0"><code style="padding:1em;overflow-x: auto;"><span class="line"><span style="color:#FF9492">import</span><span style="color:#F0F3F6"> { createCable } </span><span style="color:#FF9492">from</span><span style="color:#ADDCFF"> "@anycable/web"</span><span style="color:#F0F3F6">;</span></span>
+<pre class="shiki github-dark-high-contrast" style="background-color:transparent;color:#000" tabindex="0"><code style="overflow-x:auto"><span class="line"><span style="color:#000;font-weight:700">import</span><span style="color:#000"> { createCable } </span><span style="color:#000;font-weight:700">from</span><span style="color:#0f6e40"> "@anycable/web"</span><span style="color:#000">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#FF9492">const</span><span style="color:#91CBFF"> cable</span><span style="color:#FF9492"> =</span><span style="color:#DBB7FF"> createCable</span><span style="color:#F0F3F6">();</span></span>
+<span class="line"><span style="color:#000;font-weight:700">const</span><span style="color:#000"> cable</span><span style="color:#000;font-weight:700"> =</span><span style="color:#000"> createCable</span><span style="color:#000">();</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#BDC4CC">// Basic pub/sub interface</span></span>
-<span class="line"><span style="color:#FF9492">let</span><span style="color:#F0F3F6"> channel </span><span style="color:#FF9492">=</span><span style="color:#F0F3F6"> cable.</span><span style="color:#DBB7FF">streamFrom</span><span style="color:#F0F3F6">(</span><span style="color:#ADDCFF">"chatty/2025"</span><span style="color:#F0F3F6">);</span></span>
+<span class="line"><span style="color:#636363">// Basic pub/sub interface</span></span>
+<span class="line"><span style="color:#000;font-weight:700">let</span><span style="color:#000"> channel </span><span style="color:#000;font-weight:700">=</span><span style="color:#000"> cable.</span><span style="color:#000">streamFrom</span><span style="color:#000">(</span><span style="color:#0f6e40">"chatty/2025"</span><span style="color:#000">);</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F0F3F6">channel.</span><span style="color:#DBB7FF">on</span><span style="color:#F0F3F6">(</span><span style="color:#ADDCFF">"message"</span><span style="color:#F0F3F6">, (</span><span style="color:#FFB757">msg</span><span style="color:#F0F3F6">) </span><span style="color:#FF9492">=&gt;</span><span style="color:#F0F3F6"> {</span></span>
-<span class="line"><span style="color:#BDC4CC">  // handle notification</span></span>
-<span class="line"><span style="color:#F0F3F6">});</span></span>
+<span class="line"><span style="color:#000">channel.</span><span style="color:#000">on</span><span style="color:#000">(</span><span style="color:#0f6e40">"message"</span><span style="color:#000">, (</span><span style="color:#000">msg</span><span style="color:#000">) </span><span style="color:#000;font-weight:700">=&gt;</span><span style="color:#000"> {</span></span>
+<span class="line"><span style="color:#636363">  // handle notification</span></span>
+<span class="line"><span style="color:#000">});</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#BDC4CC">// join the channel's presence set</span></span>
-<span class="line"><span style="color:#F0F3F6">channel.presence.</span><span style="color:#DBB7FF">join</span><span style="color:#F0F3F6">(user.id, { name: user.name })</span></span>
+<span class="line"><span style="color:#636363">// join the channel's presence set</span></span>
+<span class="line"><span style="color:#000">channel.presence.</span><span style="color:#000">join</span><span style="color:#000">(user.id, { name: user.name })</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F0F3F6">channel.</span><span style="color:#DBB7FF">on</span><span style="color:#F0F3F6">(</span><span style="color:#ADDCFF">"presence"</span><span style="color:#F0F3F6">, (</span><span style="color:#FFB757">event</span><span style="color:#F0F3F6">) </span><span style="color:#FF9492">=&gt;</span><span style="color:#F0F3F6"> {</span></span>
-<span class="line"><span style="color:#BDC4CC">  // handle presence updates</span></span>
-<span class="line"><span style="color:#F0F3F6">})</span></span>
+<span class="line"><span style="color:#000">channel.</span><span style="color:#000">on</span><span style="color:#000">(</span><span style="color:#0f6e40">"presence"</span><span style="color:#000">, (</span><span style="color:#000">event</span><span style="color:#000">) </span><span style="color:#000;font-weight:700">=&gt;</span><span style="color:#000"> {</span></span>
+<span class="line"><span style="color:#636363">  // handle presence updates</span></span>
+<span class="line"><span style="color:#000">})</span></span>
 <span class="line"></span></code></pre>

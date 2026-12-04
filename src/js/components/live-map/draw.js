@@ -5,7 +5,6 @@ import { LOGO, PILL, logoBelowCenter, appOut } from './layout.js';
 import { PER, TUNNEL_TOP, RATE_WINDOW_S, fmt, pointOnPulse } from './sim.js';
 
 const TAU = Math.PI * 2;
-const GRID_STEP = 24;
 // The field label: its baseline sits this far above the field, on a backing
 // box of this height.
 const FIELD_LABEL = { baseline: 16, boxTop: 29, boxH: 18 };
@@ -14,32 +13,24 @@ const DEVICE = { phone: { w: 7, h: 11 }, laptop: { w: 12, h: 8 } };
 export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
   let W = 0;
   let H = 0;
-  let grid = null;
+  // Green is a message that gets through: broadcast, delivered or replayed.
+  // Red is a message that fails. Amber is waiting: a message held in history
+  // or a session being restored.
   const tone = { ok: T.ok, amber: T.amber };
   const pulseColor = {
+    up: T.ok,
+    out: T.ok,
     replay: T.ok,
     doomed: T.red,
     rc: T.amber,
-    up: T.ink,
-    out: T.ink,
   };
   // Motion that reduced-motion visitors don't get: shakes, bobbing, dashes.
   const wobble = (freq, amp) =>
     reducedMotion ? 0 : Math.sin(sim.clock * freq) * amp;
 
-  function resize(width, height, dpr) {
+  function resize(width, height) {
     W = width;
     H = height;
-    grid = document.createElement('canvas');
-    grid.width = Math.round(W * dpr);
-    grid.height = Math.round(H * dpr);
-    const g = grid.getContext('2d');
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = rgba(T.ink, 0.06);
-    const half = GRID_STEP / 2;
-    for (let y = half; y < H; y += GRID_STEP)
-      for (let x = half; x < W; x += GRID_STEP)
-        g.fillRect(x - 0.6, y - 0.6, 1.2, 1.2);
   }
 
   // Primitives
@@ -48,15 +39,6 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(x, y, w, h, radius);
     else ctx.rect(x, y, w, h);
-  }
-  function pill(x, y, w, h, fill, stroke) {
-    rr(x, y, w, h, h / 2);
-    ctx.fillStyle = fill;
-    ctx.fill();
-    if (!stroke) return;
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
   }
   function circle(x, y, r, fill) {
     ctx.fillStyle = fill;
@@ -104,7 +86,9 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     return {
       x: f.x - 10,
       y: f.y + f.h * TUNNEL_TOP - 6,
-      w: f.w + 20,
+      // Side by side, the right edge stops at the content edge, level with
+      // the readout under the drawing.
+      w: f.w + (sim.geo.stacked ? 20 : 10),
       h: f.h * (1 - TUNNEL_TOP) + 16,
     };
   }
@@ -112,12 +96,10 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     const z = tunnelZone();
     ctx.save();
     ctx.globalAlpha = sim.tunnelFade;
-    rr(z.x, z.y, z.w, z.h, 10);
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fill();
+    rr(z.x, z.y, z.w, z.h, 0);
     ctx.save();
     ctx.clip();
-    ctx.strokeStyle = rgba(T.ink, 0.045);
+    ctx.strokeStyle = rgba(T.ink, 0.08);
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let i = -z.h; i < z.w; i += 12) {
@@ -126,9 +108,10 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     }
     ctx.stroke();
     ctx.restore();
-    rr(z.x + 0.5, z.y + 0.5, z.w - 1, z.h - 1, 10);
+    rr(z.x + 0.5, z.y + 0.5, z.w - 1, z.h - 1, 0);
     ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = rgba(T.red, 0.55);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = rgba(T.ink, 0.3);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.restore();
@@ -139,12 +122,13 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     const left = run ? Math.max(0, run.duration - run.t) : 0;
     ctx.save();
     ctx.globalAlpha = sim.tunnelFade;
-    const label = fit(`No signal · subway · ${left.toFixed(1)} s`, z.w - 40, 500, 10.5, T.mono);
+    const label = fit(`No signal · subway · ${left.toFixed(1)} s`, z.w - 40, 700, 13, T.sans);
     const tw = ctx.measureText(label).width;
-    pill(z.x + 10, z.y + z.h - 30, tw + 20, 20, rgba(T.bg, 0.94), rgba(T.red, 0.5));
-    ctx.fillStyle = rgba(T.red, 1);
+    ctx.fillStyle = rgba(T.bg, 1);
+    ctx.fillRect(z.x + 10, z.y + z.h - 30, tw + 16, 20);
+    ctx.fillStyle = rgba(T.ink, 1);
     ctx.textBaseline = 'middle';
-    ctx.fillText(label, z.x + 20, z.y + z.h - 20);
+    ctx.fillText(label, z.x + 18, z.y + z.h - 20);
     ctx.textBaseline = 'alphabetic';
     ctx.restore();
   }
@@ -154,68 +138,81 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     const { w, h } = DEVICE[c.kind];
     const x = c.x - w / 2;
     const y = c.y - h / 2;
-    if (c.flash > 0.02)
-      circle(c.x, c.y, 8 + 7 * (1 - c.flash), rgba(tone[c.tone], 0.26 * c.flash));
     if (c.on) drawOnline(c, x, y, w, h);
     else {
-      rr(x + 0.5, y + 0.5, w - 1, h - 1, 2);
-      ctx.strokeStyle = rgba(T.mute, 0.6);
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      ctx.setLineDash([2, 2]);
+      outline(c, x, y, w, h, rgba(T.mute, 0.45));
+      ctx.setLineDash([]);
       if (c.rx > 0.01) cross(c.x, c.y, 3.5, c.rx); // a refused reconnect
     }
-    if (c.queue > 0) circle(x + w, y, 2.4, rgba(T.red, 1)); // waiting in history
+    if (c.queue > 0) circle(x + w, y, 2.4, rgba(T.amber, 1)); // waiting in history
     if (c.gap > 0.02) ring(c.x, c.y, 8 + 10 * (1 - c.gap), rgba(T.red, c.gap), 1.2);
   }
-  function drawOnline(c, x, y, w, h) {
-    rr(x, y, w, h, 2);
-    ctx.fillStyle = rgba(T.ink, 0.38 + 0.5 * c.flash);
+  // A device in line art: a white screen with a black outline, the way the
+  // site's illustrations are drawn. A laptop gets its keyboard deck.
+  function outline(c, x, y, w, h, stroke) {
+    rr(x + 0.5, y + 0.5, w - 1, h - 1, 1.5);
+    ctx.fillStyle = rgba(T.bg, 1);
     ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+    if (c.kind !== 'laptop') return;
+    ctx.beginPath();
+    ctx.moveTo(x - 1.5, y + h + 1.5);
+    ctx.lineTo(x + w + 1.5, y + h + 1.5);
+    ctx.stroke();
+  }
+  function drawOnline(c, x, y, w, h) {
+    outline(c, x, y, w, h, rgba(T.ink, 0.7 + 0.3 * c.flash));
     if (c.flash > 0.25) {
-      rr(x + 1.5, y + 1.5, w - 3, h - 3, 1);
+      rr(x + 2, y + 2, w - 4, h - 4, 1);
       ctx.fillStyle = rgba(tone[c.tone], c.flash);
       ctx.fill();
-    }
-    if (c.kind === 'laptop') {
-      ctx.fillStyle = rgba(T.ink, 0.32);
-      ctx.fillRect(x - 1.5, y + h + 1, w + 3, 1.5);
     }
   }
 
   // The app box
   function appStatus(ws) {
     if (ws && sim.appDown >= 0) return { text: 'out of memory', color: T.red };
-    if (running('deploy')) return { text: `deploying v${sim.ver}…`, color: T.amber };
+    if (running('deploy')) return { text: `deploying v${sim.ver}…`, color: T.ink };
     const storm = running('storm');
     if (storm && ws)
       return {
         text: `connect × ${fmt(storm.calls * PER)}`,
         color: sim.appLoad > 0.8 ? T.red : T.amber,
       };
-    if (storm) return { text: '0 connect calls', color: T.ok };
+    if (storm) return { text: '0 connect calls', color: T.ink };
     return { text: ws ? '+ websocket server' : 'any backend', color: T.mute };
   }
   function appBorder(down, strain, blink) {
     if (down) return rgba(T.red, 0.5 + 0.5 * blink);
     if (strain > 0) return rgba(T.red, 0.5 + 0.4 * strain);
-    if (running('deploy')) return rgba(T.amber, 0.9);
-    return rgba(T.ink, 0.16);
+    return rgba(T.ink, 0.85);
   }
-  // Four instance bars; a deploy restarts them one at a time.
+  // Four instance bars in line art, filled black while the instance is up.
+  // A deploy restarts them one at a time: the one restarting blinks empty.
+  // A crashed app leaves them all empty, outlined in red.
   function drawInstances(x, y, inner, down, blink) {
     const n = 4;
     const gap = 4;
     const bw = (inner - gap * (n - 1)) / n;
     const deploy = running('deploy');
     const current = deploy ? Math.floor((deploy.t / deploy.duration) * n) : -1;
+    ctx.lineWidth = 1;
     for (let i = 0; i < n; i++) {
-      let color = rgba(T.ink, 0.22);
-      if (down) color = rgba(T.red, 0.3 + 0.5 * blink);
-      else if (i === current) color = rgba(T.amber, 0.5 + 0.5 * blink);
-      else if (i < current) color = rgba(T.ok, 0.75);
-      rr(x + i * (bw + gap), y, bw, 5, 2);
-      ctx.fillStyle = color;
-      ctx.fill();
+      const bx = Math.round(x + i * (bw + gap)) + 0.5;
+      const w = Math.round(bw) - 1;
+      ctx.beginPath();
+      ctx.rect(bx, y + 0.5, w, 5);
+      if (!down && i !== current) {
+        ctx.fillStyle = rgba(T.ink, 1);
+        ctx.fill();
+      }
+      if (down) ctx.strokeStyle = rgba(T.red, 0.5 + 0.5 * blink);
+      else if (i === current) ctx.strokeStyle = rgba(T.ink, 0.3 + 0.7 * blink);
+      else ctx.strokeStyle = rgba(T.ink, 1);
+      ctx.stroke();
     }
   }
   function drawApp() {
@@ -231,45 +228,97 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     else if (ws) strain = overload;
     const x = app.x + wobble(53, 1.8 * strain);
     const y = app.y + wobble(41, 0.9 * strain);
-    rr(x, y, app.w, app.h, 10);
+    rr(x, y, app.w, app.h, 2);
     ctx.fillStyle = rgba(down ? T.panelDown : T.panel, 1);
     ctx.fill();
-    ctx.lineWidth = down ? 1.5 : 1;
+    ctx.lineWidth = down ? 2 : 1.5;
     ctx.strokeStyle = appBorder(down, strain, blink);
     ctx.stroke();
     ctx.fillStyle = rgba(T.ink, down ? 0.55 : 1);
-    ctx.fillText(fit('Your app', inner, 400, 14, T.sans), x + 14, y + 24);
+    ctx.fillText(fit('Your app', inner, 700, 15, T.sans), x + 14, y + 24);
     const status = appStatus(ws);
     ctx.fillStyle = rgba(status.color, 1);
-    ctx.fillText(fit(status.text, inner, 400, 10.5, T.mono), x + 14, y + 41);
-    drawInstances(x + 14, y + 52, inner, down, blink);
+    ctx.fillText(fit(status.text, inner, 400, 12.5, T.sans), x + 14, y + 41);
+    drawInstances(Math.round(x) + 14, Math.round(y) + 52, inner, down, blink);
   }
 
   // The AnyCable hub: logo, name pill, history pill
+  // The AnyCable logo is a plug, and here it works as one. With AnyCable in
+  // the path it stands plugged into an outlet; switch to in-process
+  // WebSockets and it lifts out, tilts and floats over the empty outlet.
   function drawHubLogo() {
     const { hub } = sim.geo;
     const hh = hub.h;
     const hw = hh * (LOGO.w / LOGO.h);
+    const s = hh / LOGO.h; // logo units to pixels
     const scale = 1 + 0.06 * sim.kick;
+    const out = 1 - sim.hubMix; // 0 plugged in, 1 unplugged
     // Under a reconnect storm the logo trembles and a load ring fills.
     const strain = Math.max(0, (sim.hubLoad - 0.55) / 0.45);
     const cx = hub.x;
-    const cy = hub.y + wobble(1.6, 2.5);
+    const cy = hub.y;
     const shown = sim.hubMix > 0.5;
+    drawOutlet(cx - hw / 2, cy - hh * (LOGO.centerY / LOGO.h), s);
+    const lift = out * (hh * 0.3) - wobble(1.6, 2.5) * out;
     ctx.save();
-    ctx.globalAlpha = 0.12 + 0.88 * sim.hubMix;
+    ctx.globalAlpha = 0.4 + 0.6 * sim.hubMix;
     if (shown && sim.hubLoad > 0.02) drawLoadRing(cx, cy, hh * 0.66);
-    if (shown && sim.kick > 0.02)
-      ring(cx, cy, hh * 0.62 + (1 - sim.kick) * 26, rgba(T.ink, 0.35 * sim.kick), 1.5);
+    ctx.translate(cx + wobble(57, 1.4 * strain), cy - lift);
+    ctx.rotate(-0.22 * out);
     if (logo.complete && logo.naturalWidth)
       ctx.drawImage(
         logo,
-        cx + wobble(57, 1.4 * strain) - (hw * scale) / 2,
-        cy - hh * scale * (LOGO.centerY / LOGO.h),
+        -(hw * scale) / 2,
+        -hh * scale * (LOGO.centerY / LOGO.h),
         hw * scale,
         hh * scale
       );
     ctx.restore();
+  }
+  // An outlet under the plug: an isometric plate, in logo units, with a slot
+  // under each prong. A prong (logo.svg, the two "Leg" groups) is a flat
+  // blade: a front face 8 wide running down the (2, 1) axis, and a back face
+  // offset by (2, -1). Seen from above, its tip is the parallelogram those two
+  // vectors make, so each slot is that shape, a little larger, exactly where
+  // the tip stands when the plug is in.
+  const PRONG_TIPS = [
+    [26, 96], // left leg: translate(26, 69) plus the blade's tip at (0, 27)
+    [42, 88], // right leg: translate(42, 61) plus (0, 27)
+  ];
+  const BLADE = [8, 4]; // along the blade's face
+  const THICK = [2, -1]; // front face to back face
+  const SLOT_GROW = 1.3;
+  function slot([x, y]) {
+    const cx = x + (BLADE[0] + THICK[0]) / 2;
+    const cy = y + (BLADE[1] + THICK[1]) / 2;
+    const corner = (b, t) => [
+      cx + (b * BLADE[0] + t * THICK[0]) * (SLOT_GROW / 2),
+      cy + (b * BLADE[1] + t * THICK[1]) * (SLOT_GROW / 2),
+    ];
+    return [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
+  }
+  function drawOutlet(ox, oy, s) {
+    const P = (x, y) => [ox + x * s, oy + y * s];
+    const poly = (pts, fill, stroke) => {
+      ctx.beginPath();
+      pts.forEach(([x, y], i) => (i ? ctx.lineTo(...P(x, y)) : ctx.moveTo(...P(x, y))));
+      ctx.closePath();
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = stroke;
+        ctx.stroke();
+      }
+    };
+    const edge = rgba(T.ink, 0.8);
+    const d = 5; // plate thickness
+    poly([[8, 94], [40, 110], [40, 110 + d], [8, 94 + d]], rgba(T.ink, 0.12), edge);
+    poly([[40, 110], [72, 94], [72, 94 + d], [40, 110 + d]], rgba(T.ink, 0.22), edge);
+    poly([[8, 94], [40, 78], [72, 94], [40, 110]], rgba(T.bg, 1), edge);
+    for (const tip of PRONG_TIPS) poly(slot(tip), rgba(T.ink, 0.85));
   }
   function drawLoadRing(cx, cy, r) {
     const alpha = Math.min(1, sim.hubLoad * 4);
@@ -282,10 +331,10 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     ctx.lineCap = 'butt';
   }
   function hubSubLabel() {
-    if (sim.hubMix <= 0.5) return { text: 'not in use', color: T.mute };
+    if (sim.hubMix <= 0.5) return { text: 'unplugged', color: T.mute };
     const rate = (sim.rcTimes.length / RATE_WINDOW_S) * PER;
     if (running('storm') && rate > 0)
-      return { text: `${fmt(rate)} reconnects/s`, color: T.amber };
+      return { text: `${fmt(rate)} reconnects/s`, color: T.ink };
     return { text: `${fmt(sim.onlineCount() * PER)} connections`, color: T.mute };
   }
   // Name and live count under the logo, on a solid pill so traffic lines
@@ -294,19 +343,15 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     const { hub, app, field, stacked } = sim.geo;
     const top = hub.y + logoBelowCenter(hub.h) + PILL.gap;
     const maxW = stacked ? W - 40 : Math.min(200, field.x - (app.x + app.w) - 16);
-    const name = fit('AnyCable', maxW - 24, 400, 14, T.sans);
+    const name = fit('AnyCable', maxW - 24, 700, 15, T.sans);
     const nameFont = ctx.font;
     const nameW = ctx.measureText(name).width;
     const sub = hubSubLabel();
-    const subText = fit(sub.text, maxW - 24, 400, 10.5, T.mono);
+    const subText = fit(sub.text, maxW - 24, 400, 12.5, T.sans);
     const subFont = ctx.font;
     const bw = Math.max(nameW, ctx.measureText(subText).width) + 24;
-    rr(hub.x - bw / 2, top, bw, PILL.nameH, 8);
     ctx.fillStyle = rgba(T.bg, 0.92);
-    ctx.fill();
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = rgba(T.ink, 0.1);
-    ctx.stroke();
+    ctx.fillRect(hub.x - bw / 2, top, bw, PILL.nameH);
     ctx.textAlign = 'center';
     ctx.font = nameFont;
     ctx.fillStyle = rgba(T.ink, sim.hubMix > 0.5 ? 1 : 0.4);
@@ -318,14 +363,14 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     if (sim.history > 0 && sim.hubMix > 0.5) drawHistoryPill(hub.x, top, maxW);
   }
   function drawHistoryPill(cx, top, maxW) {
-    const label = fit(`${fmt(sim.history * PER)} in history`, maxW - 30, 500, 10.5, T.mono);
+    const label = fit(`${fmt(sim.history * PER)} in history`, maxW - 30, 700, 12.5, T.sans);
     const lw = ctx.measureText(label).width + 30;
     const y = top + PILL.historyY;
     const mid = y + PILL.historyH / 2;
-    pill(cx - lw / 2, y, lw, PILL.historyH, rgba(T.bg, 1));
-    pill(cx - lw / 2, y, lw, PILL.historyH, rgba(T.red, 0.16), rgba(T.red, 0.55));
-    circle(cx - lw / 2 + 12, mid, 3, rgba(T.red, 1));
-    ctx.fillStyle = rgba(T.badText, 1);
+    ctx.fillStyle = rgba(T.bg, 1);
+    ctx.fillRect(cx - lw / 2, y, lw, PILL.historyH);
+    circle(cx - lw / 2 + 12, mid, 3, rgba(T.amber, 1)); // waiting, like a queued message
+    ctx.fillStyle = rgba(T.ink, 1);
     ctx.textBaseline = 'middle';
     ctx.fillText(label, cx - lw / 2 + 21, mid + 0.5);
     ctx.textBaseline = 'alphabetic';
@@ -335,19 +380,19 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
   // the traffic, on a solid backing, since reconnects cross it on phones.
   function fieldLabel() {
     const storm = running('storm');
-    if (!storm) return { text: 'Your users · 1 dot = 100 connections', color: T.mute };
+    if (!storm) return { text: 'Your users, simulated · 1 device = 100 connections', color: T.mute };
     const back = sim.clients.reduce((k, c) => k + (c.inStorm && c.on ? 1 : 0), 0);
     const down = sim.mode === 'ws' && sim.appDown >= 0;
     return {
       text: `${down ? 'App down' : 'Reconnect storm'} · ${fmt(back * PER)} of ${fmt(storm.total * PER)} back`,
-      color: down ? T.red : T.amber,
+      color: down ? T.red : T.ink,
     };
   }
   function drawFieldLabel() {
     const { field } = sim.geo;
     const label = fieldLabel();
-    const text = fit(label.text, field.w, 400, 10.5, T.mono);
-    ctx.fillStyle = rgba(T.bg, 0.9);
+    const text = fit(label.text, field.w, 400, 12.5, T.sans);
+    ctx.fillStyle = rgba(T.bg, 1);
     ctx.fillRect(
       field.x - 4,
       field.y - FIELD_LABEL.boxTop,
@@ -359,19 +404,13 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
   }
 
   // Background, links and messages
-  function drawBackground(h) {
-    ctx.fillStyle = rgba(T.bg, 1);
-    ctx.fillRect(0, 0, W, H);
-    if (grid) ctx.drawImage(grid, 0, 0, W, H);
-    const glow = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, Math.max(180, W * 0.26));
-    glow.addColorStop(0, rgba(T.red, (0.15 + 0.1 * sim.kick) * (0.35 + 0.65 * sim.hubMix)));
-    glow.addColorStop(1, rgba(T.red, 0));
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
+  // The canvas is transparent: the map is drawn straight onto the page.
+  function drawBackground() {
+    ctx.clearRect(0, 0, W, H);
   }
   function drawLinks(h) {
     ctx.lineWidth = 1;
-    ctx.strokeStyle = rgba(T.ink, 0.05);
+    ctx.strokeStyle = rgba(T.ink, 0.07);
     ctx.beginPath();
     for (const c of sim.clients) {
       if (!c.on) continue;
@@ -385,7 +424,7 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     const { hub } = sim.geo;
     ctx.save();
     ctx.globalAlpha = sim.hubMix;
-    ctx.strokeStyle = rgba(T.red, 0.65);
+    ctx.strokeStyle = rgba(T.ink, 0.45);
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 6]);
     ctx.lineDashOffset = reducedMotion ? 0 : -sim.clock * 30;
@@ -411,19 +450,15 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     ctx.moveTo(back[0], back[1]);
     for (let s = 1; s <= 4; s++) ctx.lineTo(...pointOnPulse(p, tail + ((t - tail) * s) / 4));
     ctx.stroke();
-    circle(head[0], head[1], big ? 8 : 5.5, rgba(color, 0.22));
-    circle(head[0], head[1], big ? 2.6 : 1.7, 'rgba(255,255,255,0.95)');
+    circle(head[0], head[1], big ? 3.2 : 2.2, rgba(color, 1));
   }
 
   function draw() {
     const h = sim.hubPos();
-    drawBackground(h);
+    drawBackground();
     if (sim.tunnelFade > 0.01) drawTunnel();
     drawLinks(h);
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
     for (const p of sim.pulses) if (p.delay <= 0) drawPulse(p);
-    ctx.restore();
     sim.clients.forEach(drawClient);
     for (const d of sim.drops) cross(d.x, d.y, 3, Math.max(0, d.life));
     drawFieldLabel();
