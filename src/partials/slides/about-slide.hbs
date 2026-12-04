@@ -66,31 +66,43 @@
 
     {{!-- What happens when: the split is the comparison. The grey half is
          WebSockets inside your app, the white half is AnyCable; each
-         situation sits above its two outcomes, each outcome opens with the
-         result. Narrow screens label each outcome instead. --}}
+         situation sits above its two outcomes, each a small diagram in the
+         hero map's colours over a sentence that opens with the result.
+         All eight diagrams (what-happens/) share one frame: a message line
+         over time with the event as a dashed zone. Narrow screens label
+         each outcome. --}}
     <div class='about-slide__compare'>
       <h3 class='about-slide__heading about-slide__compare-heading'>What happens when…</h3>
       <p class='about-slide__side' aria-hidden='true'>WebSockets inside your app <span>Action Cable, Socket.io</span></p>
-      <p class='about-slide__side about-slide__side_ours' aria-hidden='true'>AnyCable</p>
+      <p class='about-slide__side about-slide__side_ours' aria-hidden='true'>AnyCable <span class='about-slide__legend'>Each dot is a message: <i class='about-slide__legend-ok'>delivered</i> <i class='about-slide__legend-held'>held in history</i> <i class='about-slide__legend-lost'>lost</i></span></p>
+      <p class='about-slide__legend about-slide__legend_stacked' aria-hidden='true'>Each dot is a message: <i class='about-slide__legend-ok'>delivered</i> <i class='about-slide__legend-held'>held in history</i> <i class='about-slide__legend-lost'>lost</i></p>
       <ol class='about-slide__cases'>
         <li class='about-slide__case'>
           <h4 class='about-slide__case-title'>You deploy your app</h4>
+          <div class='about-slide__case-scheme about-slide__case-scheme_before'>{{> slides/what-happens/deploy-before}}</div>
           <p class='about-slide__case-before'><span class='about-slide__case-label'>WebSockets inside your app</span><b>Every connection drops.</b> Every client reconnects at once.</p>
+          <div class='about-slide__case-scheme about-slide__case-scheme_after'>{{> slides/what-happens/deploy-after}}</div>
           <p class='about-slide__case-after'><span class='about-slide__case-label'>AnyCable</span><b>Connections stay open.</b> The Go server runs apart from your app.</p>
         </li>
         <li class='about-slide__case'>
           <h4 class='about-slide__case-title'>A phone loses signal for 30 seconds</h4>
+          <div class='about-slide__case-scheme about-slide__case-scheme_before'>{{> slides/what-happens/phone-before}}</div>
           <p class='about-slide__case-before'><span class='about-slide__case-label'>WebSockets inside your app</span><b>Messages sent in that window are gone.</b></p>
+          <div class='about-slide__case-scheme about-slide__case-scheme_after'>{{> slides/what-happens/phone-after}}</div>
           <p class='about-slide__case-after'><span class='about-slide__case-label'>AnyCable</span><b>The client gets what it missed.</b> It reconnects, restores its session and receives the missed messages from stream history, in order.</p>
         </li>
         <li class='about-slide__case'>
           <h4 class='about-slide__case-title'>A WebSocket server restarts</h4>
+          <div class='about-slide__case-scheme about-slide__case-scheme_before'>{{> slides/what-happens/restart-before}}</div>
           <p class='about-slide__case-before'><span class='about-slide__case-label'>WebSockets inside your app</span><b>Clients reconnect into an empty state.</b></p>
+          <div class='about-slide__case-scheme about-slide__case-scheme_after'>{{> slides/what-happens/restart-after}}</div>
           <p class='about-slide__case-after'><span class='about-slide__case-label'>AnyCable</span><b>Clients resume where they left off.</b> Slow drain spreads the reconnects out, and stream history is shared across the <span class='about-slide__nowrap'>cluster.&nbsp;<span class='about-slide__pro'>Pro</span></span></p>
         </li>
         <li class='about-slide__case'>
           <h4 class='about-slide__case-title'>Launch-day traffic arrives</h4>
+          <div class='about-slide__case-scheme about-slide__case-scheme_before'>{{> slides/what-happens/launch-before}}</div>
           <p class='about-slide__case-before'><span class='about-slide__case-label'>WebSockets inside your app</span><b>Your app runs short of memory.</b> Its processes hold every connection.</p>
+          <div class='about-slide__case-scheme about-slide__case-scheme_after'>{{> slides/what-happens/launch-after}}</div>
           <p class='about-slide__case-after'><span class='about-slide__case-label'>AnyCable</span><b>Your app's memory stays flat.</b> Add AnyCable instances to hold the connections.</p>
         </li>
       </ol>

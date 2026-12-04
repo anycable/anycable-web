@@ -418,20 +418,201 @@ $className: 'about-slide';
 
   &__case-before {
     grid-column: 1;
+    grid-row: 3;
     color: $fontSecondaryColor;
   }
 
   &__case-after {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: 3;
     color: $fontPrimaryColor;
+  }
 
-    @include mediaMax($tablet) {
+  // Each outcome's diagram sits above its sentence, both halves on one line.
+  &__case-scheme {
+    grid-row: 2;
+    @include gutter;
+    margin-bottom: 16px;
+
+    &_before {
       grid-column: 1;
-      grid-row: auto;
-      margin-top: 16px;
+    }
+
+    &_after {
+      grid-column: 2;
     }
   }
+
+  // Stacked: situation, then each outcome's label and sentence over its
+  // diagram.
+  @include mediaMax($tablet) {
+    &__case {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__case-before {
+      order: 1;
+    }
+
+    &__case-scheme_before {
+      order: 2;
+      margin: 12px 0 0;
+    }
+
+    &__case-after {
+      order: 3;
+      margin-top: 24px;
+    }
+
+    &__case-scheme_after {
+      order: 4;
+      margin: 12px 0 0;
+    }
+  }
+
+  // The diagrams: line art in the hero map's colours. Green is a message
+  // delivered, amber one held in history, a red cross one lost.
+  &__scheme {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    overflow: visible;
+    font-family: 'Stem', Arial, sans-serif;
+
+    .s-axis {
+      fill: none;
+      stroke: $borderPrimaryColor;
+      stroke-width: 1;
+    }
+
+    .s-zone {
+      fill: rgba(0, 0, 0, 0.025);
+      stroke: #bdbdbd;
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+
+    .s-label {
+      font-size: 13px;
+      fill: $fontSecondaryColor;
+    }
+
+    .s-label_bad {
+      fill: rgb(230 48 48);
+    }
+
+    .s-ok {
+      fill: rgb(26 158 88);
+    }
+
+    .s-held {
+      fill: rgb(214 136 18);
+    }
+
+    .s-empty {
+      fill: $backgroundPrimaryColor;
+      stroke: #bdbdbd;
+      stroke-width: 1;
+    }
+
+    .s-attempt {
+      fill: $backgroundPrimaryColor;
+      stroke: rgb(230 48 48);
+      stroke-width: 1.2;
+    }
+
+    .s-lost {
+      fill: none;
+      stroke: rgb(230 48 48);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+    }
+
+    .s-replay {
+      fill: none;
+      stroke: rgb(26 158 88);
+      stroke-width: 1.2;
+    }
+
+    .s-limit {
+      stroke: rgb(230 48 48);
+      stroke-width: 1;
+      stroke-dasharray: 4 3;
+    }
+
+    .s-mem {
+      fill: none;
+      stroke: $fontPrimaryColor;
+      stroke-width: 2;
+      stroke-linejoin: round;
+    }
+
+    .s-mem_bad {
+      stroke: rgb(230 48 48);
+    }
+
+    .s-inst {
+      fill: none;
+      stroke: $fontPrimaryColor;
+      stroke-width: 1;
+    }
+  }
+
+  // How to read the diagrams: under "AnyCable", where the left half names
+  // Action Cable and Socket.io. Stacked, the side labels hide, so a copy
+  // sits under the heading instead.
+  &__legend {
+    color: $fontSecondaryColor;
+
+    i {
+      font-style: normal;
+      white-space: nowrap;
+      margin-left: 10px;
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 6px;
+        border-radius: 50%;
+        vertical-align: 1px;
+      }
+    }
+
+    &-ok::before {
+      background: rgb(26 158 88);
+    }
+
+    &-held::before {
+      background: rgb(214 136 18);
+    }
+
+    .#{$className}__legend-lost::before {
+      content: '×';
+      width: auto;
+      height: auto;
+      border-radius: 0;
+      color: rgb(230 48 48);
+      font-weight: 700;
+      vertical-align: 0;
+    }
+
+    &_stacked {
+      display: none;
+
+      @include mediaMax($tablet) {
+        display: block;
+        @include gutter;
+        margin-top: 16px;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+    }
+  }
+
 
   // Shown only when the two halves stack, to say which outcome is which.
   &__case-label {
