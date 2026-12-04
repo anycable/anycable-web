@@ -16,11 +16,13 @@
 // the two halves meet. Either way the running scenario ends and the new one
 // starts.
 //
-// The traffic is simulated (sim.js) and drawn on a canvas (draw.js). A short
-// script loops on its own until the visitor reaches for the map, and starts
-// again from the top once the map has sat idle for RESUME_AFTER_S. Rendering
-// pauses while the hero is off screen, and with reduced motion the script does
-// not autoplay.
+// The traffic is simulated (sim.js) and drawn on a canvas (draw.js).
+// Autoplay walks through all six steps in order, each starting a short pause
+// after the previous one ends, so none is ever skipped. A visitor's own
+// choice pauses it; once nothing has run for RESUME_AFTER_S it carries on
+// from the step after the visitor's last one, so every visitor gets to see
+// all six. Rendering pauses while the hero is off screen, and with reduced
+// motion there is no autoplay.
 
 import { readTheme } from './theme.js';
 import { logoForLightPanel } from './logo.js';
@@ -32,19 +34,12 @@ const SCENARIOS = ['tunnel', 'deploy', 'storm'];
 const MODES = ['any', 'ws'];
 // The arrow keys' order: every scenario on AnyCable, then in-process.
 const STEPS = MODES.flatMap(mode => SCENARIOS.map(name => ({ mode, name })));
-// Autoplay: [seconds into the loop, scenario name or mode switch]
-const SCRIPT = [
-  [2, 'tunnel'],
-  [8, 'deploy'],
-  [13, 'storm'],
-  [20, { mode: 'ws' }],
-  [22, 'tunnel'],
-  [28, 'deploy'],
-  [33, 'storm'],
-  [45.5, { mode: 'any' }],
-];
-const LOOP_S = 47.5;
-const RESUME_AFTER_S = 12;
+// Autoplay pauses: before the first step, between steps, and after the
+// server switches, so the new map settles before its first scenario.
+const FIRST_S = 2;
+const GAP_S = 1.5;
+const SWITCH_S = 2;
+const RESUME_AFTER_S = 8;
 const MAX_FRAME_S = 0.05;
 const TALLY_EVERY_S = 0.2;
 
@@ -88,51 +83,58 @@ function initLiveMap(root) {
     renderer.resize(width, height);
   }
 
+  // Index in SCENARIOS of the scenario started most recently on this server;
+  // -1 before the first.
+  let current = -1;
   function setMode(mode) {
     if (!sim.setMode(mode)) return;
+    current = -1;
     q('mode-any').setAttribute('aria-pressed', String(mode === 'any'));
     q('mode-ws').setAttribute('aria-pressed', String(mode === 'ws'));
   }
 
   // Autoplay, until the visitor takes over
   let auto = !reducedMotion;
-  let autoT = 0;
-  let autoIdx = 0;
+  let nextStep = 0; // index into STEPS
+  let wait = FIRST_S;
+  // The step the visitor saw last: -1 on a server means before its first.
+  function stepIndex() {
+    return MODES.indexOf(sim.mode) * SCENARIOS.length + current;
+  }
   function play(dt) {
-    autoT += dt;
-    while (autoIdx < SCRIPT.length && autoT >= SCRIPT[autoIdx][0]) {
-      const step = SCRIPT[autoIdx][1];
-      if (step.mode) setMode(step.mode);
-      else if (sim.start(step)) current = SCENARIOS.indexOf(step);
-      autoIdx++;
+    if (sim.running) return;
+    wait -= dt;
+    if (wait > 0) return;
+    const step = STEPS[nextStep];
+    if (step.mode !== sim.mode) {
+      setMode(step.mode);
+      wait = SWITCH_S;
+      return;
     }
-    if (autoT < LOOP_S) return;
-    autoT = 0;
-    autoIdx = 0;
+    if (sim.start(step.name)) current = SCENARIOS.indexOf(step.name);
+    nextStep = (nextStep + 1) % STEPS.length;
+    wait = GAP_S;
   }
   let idle = 0;
-  let hovering = false;
   function takeOver() {
     idle = 0;
     if (!auto) return;
     auto = false;
     q('log').setAttribute('aria-live', 'polite'); // quiet during autoplay
   }
-  // Idle time counts only while no scenario runs and the visitor is neither
-  // pointing at the map nor moving through it by keyboard. A clicked button
-  // keeps focus without a visible ring, and that doesn't hold the script.
+  // Idle time counts while no scenario runs; the visitor's own actions reset
+  // it (takeOver). Then autoplay goes on from the step after theirs.
   function maybeResume(dt) {
     if (auto || reducedMotion) return;
-    if (sim.running || hovering || root.querySelector(':focus-visible')) {
+    if (sim.running) {
       idle = 0;
       return;
     }
     idle += dt;
     if (idle < RESUME_AFTER_S) return;
-    setMode('any');
     auto = true;
-    autoT = 0;
-    autoIdx = 0;
+    nextStep = (stepIndex() + 1 + STEPS.length) % STEPS.length;
+    wait = 0;
     q('log').setAttribute('aria-live', 'off');
   }
 
@@ -179,7 +181,6 @@ function initLiveMap(root) {
       action();
     });
   // One scenario runs at a time: choosing another ends the running one.
-  let current = -1; // index of the scenario started most recently
   function run(name) {
     sim.stop();
     if (sim.start(name)) current = SCENARIOS.indexOf(name);
@@ -201,12 +202,12 @@ function initLiveMap(root) {
     setMode(next.mode); // resets the simulation when the server changes
     run(next.name);
   });
-  // Reaching for a button ends autoplay, so the visitor's choice comes next.
-  const actions = q(SCENARIOS[0]).closest('.live-map__actions');
+  // Reaching for a button pauses autoplay, so the visitor's choice comes
+  // next.
+  const actions = q(SCENARIOS[0]).closest('.live-map__controls');
   actions.addEventListener('pointerenter', takeOver);
+  actions.addEventListener('pointerdown', takeOver);
   root.addEventListener('focusin', takeOver);
-  root.addEventListener('pointerenter', () => (hovering = true));
-  root.addEventListener('pointerleave', () => (hovering = false));
   on('mode-any', () => setMode('any'));
   on('mode-ws', () => setMode('ws'));
 
