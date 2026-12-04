@@ -10,9 +10,11 @@
 // server, where messages are lost and the storm crashes the app until clients
 // back off far enough for it to recover.
 //
-// The visitor can run a scenario with its button, or step through them with
-// the left and right arrow keys while the map is on screen; either one ends
-// the scenario that is running and starts the new one.
+// The visitor can run a scenario with its button, or step through all six
+// with the left and right arrow keys while the map is on screen: the three
+// on AnyCable, then the same three in-process, switching the server where
+// the two halves meet. Either way the running scenario ends and the new one
+// starts.
 //
 // The traffic is simulated (sim.js) and drawn on a canvas (draw.js). A short
 // script loops on its own until the visitor reaches for the map, and starts
@@ -27,6 +29,9 @@ import { createSim, PER, fmt } from './sim.js';
 import { createRenderer } from './draw.js';
 
 const SCENARIOS = ['tunnel', 'deploy', 'storm'];
+const MODES = ['any', 'ws'];
+// The arrow keys' order: every scenario on AnyCable, then in-process.
+const STEPS = MODES.flatMap(mode => SCENARIOS.map(name => ({ mode, name })));
 // Autoplay: [seconds into the loop, scenario name or mode switch]
 const SCRIPT = [
   [2, 'tunnel'],
@@ -176,8 +181,8 @@ function initLiveMap(root) {
     if (sim.start(name)) current = SCENARIOS.indexOf(name);
   }
   for (const name of SCENARIOS) on(name, () => run(name));
-  // Left and right arrows step through the scenarios while the map is on
-  // screen and focus is outside a text field. Up and down keep scrolling.
+  // Left and right arrows step through STEPS while the map is on screen and
+  // focus is outside a text field. Up and down keep scrolling.
   document.addEventListener('keydown', event => {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
     if (!step || !visible || event.altKey || event.ctrlKey || event.metaKey)
@@ -186,8 +191,11 @@ function initLiveMap(root) {
       return;
     event.preventDefault();
     takeOver();
-    const from = current < 0 ? (step > 0 ? -1 : 0) : current;
-    run(SCENARIOS[(from + step + SCENARIOS.length) % SCENARIOS.length]);
+    const base = MODES.indexOf(sim.mode) * SCENARIOS.length;
+    const from = current < 0 ? base - (step > 0 ? 1 : 0) : base + current;
+    const next = STEPS[(from + step + STEPS.length) % STEPS.length];
+    setMode(next.mode); // resets the simulation when the server changes
+    run(next.name);
   });
   // Reaching for a button ends autoplay, so the visitor's choice comes next.
   const actions = q(SCENARIOS[0]).closest('.live-map__actions');
