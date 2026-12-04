@@ -159,6 +159,22 @@ $className: 'about-slide';
     }
   }
 
+  // The arrow keys step through the examples (TabsController). The hint
+  // matches the hero map's and shows only where there is a keyboard.
+  &__keys {
+    @include text-tab-label;
+    margin-left: auto;
+    letter-spacing: 0.1em;
+
+    @media (hover: none) {
+      display: none;
+    }
+
+    @include mediaMax($mobile) {
+      display: none;
+    }
+  }
+
   &__tab {
     @include text-tab;
 

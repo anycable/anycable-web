@@ -116,14 +116,15 @@
           <a href='https://docs.anycable.io/guides/python' target='_blank' class='plausible-event-name=Navigation plausible-event-link=fastapi-guide' data-ph-capture-attribute-link-id='fastapi-guide'>Read the Python and FastAPI guide&nbsp;→</a>
         </p>
       </div>
-      <div class='about-slide__media about-slide__media-sticky about-slide__media-code' data-controller="tabs">
-        <div class='about-slide__tabs' role='group' aria-labelledby='stack-example-label'>
+      <div class='about-slide__media about-slide__media-sticky about-slide__media-code' data-controller="tabs" data-tabs-keys>
+        <div class='about-slide__tabs' role='group' aria-labelledby='stack-example-label' aria-keyshortcuts='ArrowLeft ArrowRight'>
           <span class='about-slide__tabs-label' id='stack-example-label'>Example:</span>
           <button type='button' data-tabs-target="code-pubsub" class='about-slide__tab active-tab' aria-pressed='true'>Browser</button>
           <button type='button' data-tabs-target="code-js" class='about-slide__tab' aria-pressed='false'>Node.js</button>
           <button type='button' data-tabs-target="code-rb" class='about-slide__tab' aria-pressed='false'>Rails</button>
           <button type='button' data-tabs-target="code-py" class='about-slide__tab' aria-pressed='false'>FastAPI</button>
           <button type='button' data-tabs-target="code-php" class='about-slide__tab' aria-pressed='false'>Laravel</button>
+          <span class='about-slide__keys' aria-hidden='true'>←&nbsp;→</span>
         </div>
         <div class='slide-show__frame' id="codes">
           <div data-tabs-id="code-pubsub" class='slide-show__code-wrapper'>
