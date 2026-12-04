@@ -167,7 +167,8 @@ $className: 'live-map';
 
   // The running count: three fixed columns, the label first and the number
   // after it in monospace, so a growing number never moves anything else.
-  // "Replayed" keeps the map's green; "Lost" turns red once it's above 0.
+  // Delivered and replayed are green, like the messages on the map; "Lost"
+  // turns red once it's above 0.
   &__tally {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

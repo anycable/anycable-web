@@ -13,17 +13,16 @@ const DEVICE = { phone: { w: 7, h: 11 }, laptop: { w: 12, h: 8 } };
 export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
   let W = 0;
   let H = 0;
-  // Green marks a replayed message and nothing else. A delivered message
-  // flashes the screen black; a restored session flashes it amber.
-  const tone = { ok: T.ink, amber: T.amber };
-  // Clients a replayed message is on its way to, with the time it was seen.
-  const replayedAt = new WeakMap();
+  // Green is a message that gets through: broadcast, delivered or replayed.
+  // Red is a message that fails. Amber is waiting: a message held in history
+  // or a session being restored.
+  const tone = { ok: T.ok, amber: T.amber };
   const pulseColor = {
+    up: T.ok,
+    out: T.ok,
     replay: T.ok,
     doomed: T.red,
     rc: T.amber,
-    up: T.red,
-    out: T.red,
   };
   // Motion that reduced-motion visitors don't get: shakes, bobbing, dashes.
   const wobble = (freq, amp) =>
@@ -144,7 +143,7 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
       ctx.setLineDash([]);
       if (c.rx > 0.01) cross(c.x, c.y, 3.5, c.rx); // a refused reconnect
     }
-    if (c.queue > 0) circle(x + w, y, 2.4, rgba(T.red, 1)); // waiting in history
+    if (c.queue > 0) circle(x + w, y, 2.4, rgba(T.amber, 1)); // waiting in history
     if (c.gap > 0.02) ring(c.x, c.y, 8 + 10 * (1 - c.gap), rgba(T.red, c.gap), 1.2);
   }
   // A device in line art: a white screen with a black outline, the way the
@@ -165,9 +164,8 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
   function drawOnline(c, x, y, w, h) {
     outline(c, x, y, w, h, rgba(T.ink, 0.7 + 0.3 * c.flash));
     if (c.flash > 0.25) {
-      const replayed = sim.clock - (replayedAt.get(c) ?? -Infinity) < 0.6;
       rr(x + 2, y + 2, w - 4, h - 4, 1);
-      ctx.fillStyle = rgba(replayed ? T.ok : tone[c.tone], c.flash);
+      ctx.fillStyle = rgba(tone[c.tone], c.flash);
       ctx.fill();
     }
   }
@@ -369,7 +367,7 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     const mid = y + PILL.historyH / 2;
     ctx.fillStyle = rgba(T.bg, 1);
     ctx.fillRect(cx - lw / 2, y, lw, PILL.historyH);
-    circle(cx - lw / 2 + 12, mid, 3, rgba(T.red, 1));
+    circle(cx - lw / 2 + 12, mid, 3, rgba(T.amber, 1)); // waiting, like a queued message
     ctx.fillStyle = rgba(T.ink, 1);
     ctx.textBaseline = 'middle';
     ctx.fillText(label, cx - lw / 2 + 21, mid + 0.5);
@@ -424,7 +422,7 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
     const { hub } = sim.geo;
     ctx.save();
     ctx.globalAlpha = sim.hubMix;
-    ctx.strokeStyle = rgba(T.red, 0.65);
+    ctx.strokeStyle = rgba(T.ink, 0.45);
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 6]);
     ctx.lineDashOffset = reducedMotion ? 0 : -sim.clock * 30;
@@ -455,8 +453,6 @@ export function createRenderer(ctx, sim, { theme: T, logo, reducedMotion }) {
 
   function draw() {
     const h = sim.hubPos();
-    for (const p of sim.pulses)
-      if (p.kind === 'replay' && p.delay <= 0) replayedAt.set(p.target, sim.clock);
     drawBackground();
     if (sim.tunnelFade > 0.01) drawTunnel();
     drawLinks(h);
