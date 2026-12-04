@@ -156,8 +156,12 @@ function initLiveMap(root) {
     tallyT = 0;
     for (const key of Object.keys(tally))
       tally[key].textContent = fmt(sim.stats[key]);
-    // Replayed turns green only once something was replayed: in-process,
+    // A count turns green only once something got through: in-process,
     // a zero there is the failure.
+    tally.delivered.parentNode.classList.toggle(
+      'live-map__tally-item_ok',
+      sim.stats.delivered > 0
+    );
     tally.replayed.parentNode.classList.toggle(
       'live-map__tally-item_ok',
       sim.stats.replayed > 0

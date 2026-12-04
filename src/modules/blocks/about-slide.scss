@@ -512,6 +512,13 @@ $className: 'about-slide';
 
     .s-label {
       font-size: 13px;
+
+      // Phones draw the diagram at about three quarters of its size; the
+      // labels grow to stay readable (about 12px on screen).
+      @include mediaMax($mobile) {
+        font-size: 16px;
+      }
+
       fill: $fontSecondaryColor;
     }
 

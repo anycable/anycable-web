@@ -78,6 +78,14 @@ $className: 'footer';
   &__list-item {
     text-overflow: ellipsis;
     overflow: hidden;
+
+    // Touch screens: taller rows, so each link is a comfortable tap.
+    @media (pointer: coarse) {
+      a {
+        display: inline-block;
+        padding: 5px 0;
+      }
+    }
   }
 
   &__legal {

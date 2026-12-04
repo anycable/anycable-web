@@ -160,6 +160,16 @@ $className: 'cases-slide';
       column-gap: 28px;
       margin-top: 24px;
     }
+
+    // 320px phones: "Field service & IoT" fits with a narrower gap and a
+    // size smaller.
+    @media (max-width: 359px) {
+      column-gap: 16px;
+
+      .#{$className}__filter {
+        font-size: 16px;
+      }
+    }
   }
 
   &__filter {

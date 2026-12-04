@@ -62,6 +62,16 @@ $className: 'header';
       margin-right: 20px;
     }
 
+    // The smallest phones (320px) have no room for the count beside the
+    // logo, Sign up and the menu; the GitHub mark stays.
+    @media (max-width: 359px) {
+      margin-right: 16px;
+
+      .header__stars__count {
+        display: none;
+      }
+    }
+
     display: flex;
     flex-direction: row;
     align-items: center;
