@@ -68,7 +68,7 @@
          WebSockets inside your app, the white half is AnyCable; each
          situation sits above its two outcomes, each a small diagram in the
          hero map's colours over a sentence that opens with the result.
-         All eight diagrams (what-happens/) share one frame: a message line
+         All six diagrams (what-happens/) share one frame: a message line
          over time with the event as a dashed zone. Narrow screens label
          each outcome. --}}
     <div class='about-slide__compare'>
@@ -97,13 +97,6 @@
           <p class='about-slide__case-before'><span class='about-slide__case-label'>WebSockets inside your app</span><b>Clients reconnect into an empty state.</b></p>
           <div class='about-slide__case-scheme about-slide__case-scheme_after'>{{> slides/what-happens/restart-after}}</div>
           <p class='about-slide__case-after'><span class='about-slide__case-label'>AnyCable</span><b>Clients resume where they left off.</b> Slow drain spreads the reconnects out, and stream history is shared across the <span class='about-slide__nowrap'>cluster.&nbsp;<span class='about-slide__pro'>Pro</span></span></p>
-        </li>
-        <li class='about-slide__case'>
-          <h4 class='about-slide__case-title'>Launch-day traffic arrives</h4>
-          <div class='about-slide__case-scheme about-slide__case-scheme_before'>{{> slides/what-happens/launch-before}}</div>
-          <p class='about-slide__case-before'><span class='about-slide__case-label'>WebSockets inside your app</span><b>Your app runs short of memory.</b> Its processes hold every connection.</p>
-          <div class='about-slide__case-scheme about-slide__case-scheme_after'>{{> slides/what-happens/launch-after}}</div>
-          <p class='about-slide__case-after'><span class='about-slide__case-label'>AnyCable</span><b>Your app's memory stays flat.</b> Add AnyCable instances to hold the connections.</p>
         </li>
       </ol>
     </div>

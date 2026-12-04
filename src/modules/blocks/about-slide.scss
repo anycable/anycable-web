@@ -500,7 +500,7 @@ $className: 'about-slide';
     }
 
     .s-label_bad {
-      fill: rgb(230 48 48);
+      fill: rgb(246 67 67);
     }
 
     .s-ok {
@@ -517,47 +517,54 @@ $className: 'about-slide';
       stroke-width: 1;
     }
 
-    .s-attempt {
-      fill: $backgroundPrimaryColor;
-      stroke: rgb(230 48 48);
-      stroke-width: 1.2;
-    }
-
     .s-lost {
       fill: none;
-      stroke: rgb(230 48 48);
+      stroke: rgb(246 67 67);
       stroke-width: 1.6;
       stroke-linecap: round;
     }
 
-    .s-replay {
-      fill: none;
-      stroke: rgb(26 158 88);
-      stroke-width: 1.2;
+    // Animation states (what-happens.js). Off: not reached by the clock.
+    // A held message turns green when it is replayed.
+    .s-step {
+      transition: opacity 180ms ease-out, fill 220ms ease-out;
     }
 
-    .s-limit {
-      stroke: rgb(230 48 48);
+    circle.s-step {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 180ms ease-out, transform 180ms ease-out, fill 220ms ease-out;
+    }
+
+    .is-off {
+      opacity: 0;
+    }
+
+    circle.is-off {
+      transform: scale(0.4);
+    }
+
+    // Replayed: delivered, with an amber ring that marks it came from history.
+    .s-held.is-replayed {
+      fill: rgb(26 158 88);
+      stroke: rgb(214 136 18);
+      stroke-width: 1.5;
+    }
+
+    // The clock's position: a hairline that sweeps along while it plays.
+    .s-now {
+      stroke: #bdbdbd;
       stroke-width: 1;
-      stroke-dasharray: 4 3;
+      opacity: 0;
     }
 
-    .s-mem {
-      fill: none;
-      stroke: $fontPrimaryColor;
-      stroke-width: 2;
-      stroke-linejoin: round;
+    .s-now.is-on {
+      opacity: 1;
     }
 
-    .s-mem_bad {
-      stroke: rgb(230 48 48);
-    }
 
-    .s-inst {
-      fill: none;
-      stroke: $fontPrimaryColor;
-      stroke-width: 1;
-    }
+
+
   }
 
   // How to read the diagrams: under "AnyCable", where the left half names
@@ -595,7 +602,7 @@ $className: 'about-slide';
       width: auto;
       height: auto;
       border-radius: 0;
-      color: rgb(230 48 48);
+      color: rgb(246 67 67);
       font-weight: 700;
       vertical-align: 0;
     }
