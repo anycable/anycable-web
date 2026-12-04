@@ -15,10 +15,12 @@ export const PILL = { gap: 10, nameH: 42, historyY: 50, historyH: 22 };
 // The field's label line sits above the field, inside this much room.
 export const FIELD_LABEL_SPACE = 32;
 
-const EDGE = 20; // canvas edge to the app box and to the field
+// Canvas edge to the app box and to the field. Side by side, live-map.scss
+// bleeds the canvas this far past the pane's gutter.
+const EDGE = 20;
 const TOP = 12; // canvas top to the field label
 const APP_H = 70;
-const APP_W = { min: 156, max: 180, share: 0.22 }; // side by side
+const APP_W = { min: 140, max: 180, share: 0.22 }; // side by side
 const APP_W_STACKED = { max: 220, share: 0.62 };
 const HUB_H = { min: 72, max: 96, share: 0.2 }; // side by side
 const HUB_H_STACKED = 64;
@@ -61,10 +63,12 @@ function stackedLayout(W, H) {
   const fieldY = Math.round(
     pillsTop + PILL.historyY + PILL.historyH + FIELD_LABEL_SPACE
   );
+  // The subway zone reaches 10px past the field: the field sits 10px in, so
+  // the zone spans the canvas, which is the pane's content width.
   const field = {
-    x: 16,
+    x: 10,
     y: fieldY,
-    w: W - 32,
+    w: W - 20,
     h: Math.max(FIELD_MIN_H, H - fieldY - 18),
   };
   return { stacked: true, app, hub, field };

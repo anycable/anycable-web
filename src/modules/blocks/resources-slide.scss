@@ -1,15 +1,13 @@
 $className: 'resources-slide';
 
+// The bands and their type live in cases-slide.scss (shared classes). The
+// footer follows this block, so it draws no bottom border.
 .#{$className} {
   padding: 0;
+  border-bottom: none;
 
   @include mediaMax($tablet) {
     padding: 0;
-  }
-
-  &__header {
-    padding: 0 24px;
-    padding-top: 48px;
   }
 }
 
@@ -18,13 +16,12 @@ $className: 'resource-cards';
 
 .#{$className} {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   width: 100%;
-  padding: 32px 0;
 
   @include mediaMax($mobile) {
-    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }
 
@@ -38,97 +35,123 @@ $className: 'resource-card';
   gap: 8px;
   padding: 24px 16px;
   border: 1px solid $borderPrimaryColor;
-  border-radius: 8px;
+  border-radius: 4px;
   background-color: $backgroundPrimaryColor;
   text-decoration: none;
   color: inherit;
-  transition: all 200ms;
+  transition: border-color 200ms;
 
   &:hover {
     border-color: $accentPrimaryColor;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
 
+  &:focus-visible {
+    outline: 2px solid $accentPrimaryColor;
+    outline-offset: 2px;
+  }
+
+  // Brand marks in grey until hover, like the customer logo wall.
   &__icon {
     width: 48px;
     height: 48px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.75;
+    transition: filter 200ms, opacity 200ms;
+  }
+
+  &:hover &__icon,
+  &:focus-visible &__icon {
+    filter: none;
+    opacity: 1;
   }
 
   &__title {
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.4;
     font-weight: 700;
-    color: $accentPrimaryColor;
+    color: $fontPrimaryColor;
     text-align: center;
-  }
 
-  &_all {
-    border-style: dashed;
-
-    .#{$className}__title {
-      font-size: 17px;
+    @include mediaMax($mobile) {
+      font-size: 15px;
     }
   }
+
+  @include mediaMax($mobile) {
+    padding: 20px 12px;
+  }
+
 }
 
-// Video Cards (Thumbnails with overlay)
+// Talks: the featured talk sits under the heading on the text pane; the
+// rest are hairline rows on the media pane, a small thumbnail beside the
+// caption, with the link to every screencast after them.
 $className: 'video-cards';
 
 .#{$className} {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  padding: 32px 0;
 
-  @include mediaMax($mobile) {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  > .video-card:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  &__all {
+    margin-top: 8px;
+    font-size: 17px;
+    font-weight: 700;
+
+    &::after {
+      content: ' →';
+    }
   }
 }
 
 $className: 'video-card';
 
 .#{$className} {
-  display: grid;
-  align-items: end;
-  width: 100%;
-  border-radius: 8px;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  color: inherit;
   text-decoration: none;
-  transition: all 200ms;
 
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  &:hover &__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
   }
 
+  &:focus-visible {
+    outline: 2px solid $accentPrimaryColor;
+    outline-offset: 4px;
+  }
+
+  &__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  // hqdefault is 4:3 with letterbox bars; the crop to 16:9 hides them.
   &__thumb {
-    grid-column: 1 / 2;
-    grid-row: 1 / 2;
+    display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    display: block;
-  }
-
-  &__overlay {
-    grid-column: 1 / 2;
-    grid-row: 1 / 2;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 16px 20px 16px 64px;
-    min-height: 84px;
-    background: linear-gradient(360deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0) 100%);
   }
 
   &__play {
     position: absolute;
-    left: 20px;
-    bottom: 16px;
+    left: 12px;
+    bottom: 12px;
     width: 32px;
     height: 32px;
     background-image: url('./images/play-icon.svg');
@@ -137,24 +160,70 @@ $className: 'video-card';
   }
 
   &__title {
-    color: $fontPrimaryInvertedColor;
+    text-wrap: balance;
     font-size: 17px;
-    line-height: 1.3;
+    line-height: 1.4;
     font-weight: 700;
-
-    @include mediaMax($mobile) {
-      font-size: 15px;
-    }
+    color: $fontPrimaryColor;
   }
 
-  &__speaker {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 14px;
+  &__meta {
+    margin-top: 4px;
+    font-size: 15px;
     line-height: 1.4;
-    margin-top: 2px;
+    color: $fontSecondaryColor;
+  }
 
-    @include mediaMax($mobile) {
-      font-size: 13px;
+  &__desc {
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: $fontPrimaryColor;
+  }
+
+  &_featured {
+    width: 100%;
+  }
+
+  &_featured &__media {
+    margin-bottom: 16px;
+  }
+
+  &_featured &__play {
+    left: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+
+  &_featured &__title {
+    font-size: 20px;
+  }
+
+  // A row: thumbnail on the left, title and meta beside it.
+  &:not(&_featured) {
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid $borderPrimaryColor;
+
+    .#{$className}__media {
+      grid-row: 1 / span 2;
+      margin-bottom: 0;
+    }
+
+    .#{$className}__play {
+      left: 8px;
+      bottom: 8px;
+      width: 24px;
+      height: 24px;
+    }
+
+    @include mediaMax($smallMobile) {
+      grid-template-columns: 120px minmax(0, 1fr);
+      column-gap: 16px;
     }
   }
 }

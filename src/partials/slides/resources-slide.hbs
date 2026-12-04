@@ -1,4 +1,4 @@
-<section class='slide cases-slide' id="resources">
+<section class='slide cases-slide resources-slide' id="resources">
   <div class='cases-slide__wrapper'>
 
     {{!-- Docs --}}
@@ -39,7 +39,7 @@
           <ul>
             <li>Works with any backend via HTTP API: Node.js, Rails, Laravel, FastAPI.</li>
             <li>Deploy with Docker, Kubernetes, Heroku, Fly.io, or as a standalone binary.</li>
-            <li>Guides for Hotwire, Laravel, Python, serverless and client-side apps.</li>
+            <li>Guides for Hotwire, Laravel, Python, serverless and client&#8209;side apps.</li>
           </ul>
         </div>
       </div>
@@ -48,43 +48,44 @@
     {{!-- Talks --}}
     <div class='cases-slide__section'>
       <div class='cases-slide__content'>
-        <p class='cases-slide__pretitle'>Resources</p>
         <h2 class='cases-slide__title'>Talks & Videos</h2>
-        <div class='cases-slide__text'>
-          <ul>
-            <li>Conference talks, screencasts, and deep dives on real-time architecture.</li>
-            <li>From the maintainers, and from Wealthbox on collaborative editing with Yjs.</li>
-          </ul>
-          <br />
-          <a class="link" href="https://www.youtube.com/watch?v=4n1SxfK0Uqg&list=PLAgBW0XUpyOVFnpoS6FKDszd8WEvXzg-A" target="_blank" data-ph-capture-attribute-link-id='screencasts-all'>All screencasts on YouTube</a>
-        </div>
+        <a href='https://sfruby.com/videos?v=kOzesj7HTv4' target='_blank' class='video-card video-card_featured' data-ph-capture-attribute-link-id='video-multiplayer-rails'>
+          <span class='video-card__media'>
+            <img class='video-card__thumb' src='https://i.ytimg.com/vi/kOzesj7HTv4/maxresdefault.jpg' alt='' />
+            <span class='video-card__play' aria-hidden='true'></span>
+          </span>
+          <span class='video-card__title'>Multiplayer Rails: collaborative editing, no Node required</span>
+          <span class='video-card__meta'>JP Camara (Wealthbox) · SF Ruby 2026</span>
+          <span class='video-card__desc'>Collaborative editing in Rails alone, for people and AI agents side by side, built on AnyCable.</span>
+        </a>
       </div>
       <div class='cases-slide__media'>
         <div class='video-cards'>
           <a href="{{youtube "4n1SxfK0Uqg" "video"}}" target='_blank' class='video-card' data-ph-capture-attribute-link-id='video-v14'>
-            <img class='video-card__thumb' src="{{youtube "4n1SxfK0Uqg" "thumbnail"}}" alt='AnyCable v1.4 screencast' />
-            <div class='video-card__overlay'>
-              <div class='video-card__play'></div>
-              <p class='video-card__title'>AnyCable v1.4: reliable real-time for all</p>
-              <p class='video-card__speaker'>Vladimir Dementyev</p>
-            </div>
+            <span class='video-card__media'>
+              <img class='video-card__thumb' src="{{youtube "4n1SxfK0Uqg" "thumbnail"}}" alt='' />
+              <span class='video-card__play' aria-hidden='true'></span>
+            </span>
+            <span class='video-card__title'>AnyCable v1.4: reliable real-time for all</span>
+            <span class='video-card__meta'>Vladimir Dementyev</span>
           </a>
           <a href='https://www.youtube.com/watch?v=7WJFTvgnmWA&t=1083s' target='_blank' class='video-card' data-ph-capture-attribute-link-id='video-evolution'>
-            <img class='video-card__thumb' src="{{youtube "7WJFTvgnmWA" "thumbnail"}}" alt='Rocky Mountain Ruby 2024' />
-            <div class='video-card__overlay'>
-              <div class='video-card__play'></div>
-              <p class='video-card__title'>Evolution of Real-Time, AnyCable Pro and... me</p>
-              <p class='video-card__speaker'>Irina Nazarova · Rocky Mountain Ruby 2024</p>
-            </div>
+            <span class='video-card__media'>
+              <img class='video-card__thumb' src="{{youtube "7WJFTvgnmWA" "thumbnail"}}" alt='' />
+              <span class='video-card__play' aria-hidden='true'></span>
+            </span>
+            <span class='video-card__title'>Evolution of Real-Time, AnyCable Pro and... me</span>
+            <span class='video-card__meta'>Irina Nazarova · Rocky Mountain Ruby 2024</span>
           </a>
           <a href='https://www.youtube.com/watch?v=J68QOBLEItY' target='_blank' class='video-card' data-ph-capture-attribute-link-id='video-collab'>
-            <img class='video-card__thumb' src="{{youtube "J68QOBLEItY" "thumbnail"}}" alt='SF Ruby 2025' />
-            <div class='video-card__overlay'>
-              <div class='video-card__play'></div>
-              <p class='video-card__title'>Real-time collaboration with AnyCable and Yjs</p>
-              <p class='video-card__speaker'>JP Camara (Wealthbox) · SF Ruby 2025</p>
-            </div>
+            <span class='video-card__media'>
+              <img class='video-card__thumb' src="{{youtube "J68QOBLEItY" "thumbnail"}}" alt='' />
+              <span class='video-card__play' aria-hidden='true'></span>
+            </span>
+            <span class='video-card__title'>Real-time collaboration with AnyCable and Yjs</span>
+            <span class='video-card__meta'>JP Camara (Wealthbox) · SF Ruby 2025</span>
           </a>
+          <a class='link video-cards__all' href='https://www.youtube.com/watch?v=4n1SxfK0Uqg&list=PLAgBW0XUpyOVFnpoS6FKDszd8WEvXzg-A' target='_blank' data-ph-capture-attribute-link-id='screencasts-all'>All screencasts on YouTube</a>
         </div>
       </div>
     </div>
@@ -109,23 +110,17 @@
             <span class="cases-slide__company-name">Any Cables #32: 2025 is over</span>
             <span class="cases-slide__company-desc">Dec 2025</span>
           </a>
-          <a href="https://blog.anycable.io" target="_blank" class="cases-slide__company-card cases-slide__company-card_cta" data-ph-capture-attribute-link-id="newsletter-all">
-            <span class="cases-slide__company-name">All issues & subscribe</span>
-            <span class="cases-slide__company-desc">Updates on AnyCable and realtime</span>
-          </a>
         </div>
       </div>
       <div class='cases-slide__content'>
-        <p class='cases-slide__pretitle'>Resources</p>
         <h2 class='cases-slide__title'>Newsletter & Community</h2>
         <div class='cases-slide__text'>
           <ul>
             <li><a class='link' href='https://blog.anycable.io' target='_blank'>Subscribe to our newsletter</a>: releases, tips and case studies.</li>
             <li>Follow on <a class='link' href='https://twitter.com/any_cable' target='_blank'>X (Twitter)</a>.</li>
             <li>Submit issues on <a class='link' href='https://github.com/anycable/anycable' target='_blank'>GitHub</a>.</li>
+            <li><a class="link" href="https://github.com/anycable/slide-quiz" target="_blank" data-ph-capture-attribute-link-id="slide-quiz">Try Slide Quiz</a>: live polls for Sli.dev and Reveal.js web presentations powered by AnyCable.</li>
           </ul>
-          <br />
-          <a class="link" href="https://github.com/anycable/slide-quiz" target="_blank" data-ph-capture-attribute-link-id="slide-quiz">Try Slide Quiz</a>: live polls for Sli.dev and Reveal.js web presentations powered by AnyCable
         </div>
       </div>
     </div>

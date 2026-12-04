@@ -11,12 +11,13 @@
 // back off far enough for it to recover.
 //
 // The traffic is simulated (sim.js) and drawn on a canvas (draw.js). A short
-// script plays on its own until the visitor presses a button. Rendering pauses
-// while the hero is off screen, and with reduced motion the script does not
-// autoplay.
+// script loops on its own until the visitor reaches for the map, and starts
+// again from the top once the map has sat idle for RESUME_AFTER_S. Rendering
+// pauses while the hero is off screen, and with reduced motion the script does
+// not autoplay.
 
 import { readTheme } from './theme.js';
-import { logoForDarkPanel } from './logo.js';
+import { logoForLightPanel } from './logo.js';
 import { computeLayout } from './layout.js';
 import { createSim, PER, fmt } from './sim.js';
 import { createRenderer } from './draw.js';
@@ -34,6 +35,7 @@ const SCRIPT = [
   [45.5, { mode: 'any' }],
 ];
 const LOOP_S = 47.5;
+const RESUME_AFTER_S = 12;
 const MAX_FRAME_S = 0.05;
 const TALLY_EVERY_S = 0.2;
 
@@ -47,27 +49,18 @@ function initLiveMap(root) {
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches;
-  const t0 = Date.now();
-  const pad = n => String(n).padStart(2, '0');
-
   function log(message, tone) {
-    const s = Math.floor((Date.now() - t0) / 1000);
-    const line = document.createElement('div');
+    const line = document.createElement('p');
     line.className = 'live-map__log-line';
     if (tone) line.classList.add(`live-map__log-line_${tone}`);
-    const time = document.createElement('span');
-    time.className = 'live-map__log-time';
-    time.textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
-    const text = document.createElement('span');
-    text.textContent = message;
-    line.append(time, text);
+    line.textContent = message;
     q('log').replaceChildren(line);
   }
 
   const sim = createSim({ log, reducedMotion });
   const renderer = createRenderer(ctx, sim, {
     theme: readTheme(root),
-    logo: logoForDarkPanel(),
+    logo: logoForLightPanel(),
     reducedMotion,
   });
 
@@ -83,7 +76,7 @@ function initLiveMap(root) {
       getComputedStyle(canvas).getPropertyValue('--live-map-layout').trim() ===
       'stacked';
     sim.setLayout(computeLayout(width, height, stacked));
-    renderer.resize(width, height, dpr);
+    renderer.resize(width, height);
   }
 
   function setMode(mode) {
@@ -108,10 +101,30 @@ function initLiveMap(root) {
     autoT = 0;
     autoIdx = 0;
   }
+  let idle = 0;
+  let hovering = false;
   function takeOver() {
+    idle = 0;
     if (!auto) return;
     auto = false;
     q('log').setAttribute('aria-live', 'polite'); // quiet during autoplay
+  }
+  // Idle time counts only while no scenario runs and the visitor is neither
+  // pointing at the map nor moving through it by keyboard. A clicked button
+  // keeps focus without a visible ring, and that doesn't hold the script.
+  function maybeResume(dt) {
+    if (auto || reducedMotion) return;
+    if (sim.running || hovering || root.querySelector(':focus-visible')) {
+      idle = 0;
+      return;
+    }
+    idle += dt;
+    if (idle < RESUME_AFTER_S) return;
+    setMode('any');
+    auto = true;
+    autoT = 0;
+    autoIdx = 0;
+    q('log').setAttribute('aria-live', 'off');
   }
 
   // The tally, and the running scenario's progress on its button. One
@@ -151,9 +164,11 @@ function initLiveMap(root) {
   for (const name of SCENARIOS) on(name, () => sim.start(name));
   // Reaching for a button ends autoplay, so the one running finishes and
   // the visitor's choice comes next (a disabled button gets no click).
-  const actions = q(SCENARIOS[0]).parentNode;
+  const actions = q(SCENARIOS[0]).closest('.live-map__actions');
   actions.addEventListener('pointerenter', takeOver);
   root.addEventListener('focusin', takeOver);
+  root.addEventListener('pointerenter', () => (hovering = true));
+  root.addEventListener('pointerleave', () => (hovering = false));
   on('mode-any', () => setMode('any'));
   on('mode-ws', () => setMode('ws'));
 
@@ -176,6 +191,7 @@ function initLiveMap(root) {
     last = now;
     if (sim.geo) {
       if (auto) play(dt);
+      else maybeResume(dt);
       sim.update(dt);
       renderer.draw();
     }

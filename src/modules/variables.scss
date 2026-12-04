@@ -25,3 +25,17 @@ $opacitySecondaryTransition: opacity 200ms;
 
 //opacity
 $opacityPrimaryValue: 0.8;
+
+// The page split: one hairline at 50%, collapsing to a single column at
+// $tablet. Gutters match the header's logo inset at each width.
+$gutter: 64px;
+$gutterTablet: 24px;
+$gutterMobile: 16px;
+// Top/bottom padding: a block that opens with an h2, and a sub-section that
+// opens with an h3 or holds cards.
+$spaceBlock: 120px;
+$spaceBlockTablet: 80px;
+$spaceBlockMobile: 56px;
+$spaceSection: 96px;
+$spaceSectionTablet: 64px;
+$spaceSectionMobile: 48px;

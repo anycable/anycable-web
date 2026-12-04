@@ -27,16 +27,17 @@ $className: 'header';
     gap: 16px;
 
     // Between phone and desktop widths the links must stay on one line.
+    // Side padding matches the page gutter at each width.
     @include mediaMax($tablet) {
-      padding: 12px 24px;
+      padding: 12px $gutterTablet;
+    }
+
+    @include mediaMax($mobile) {
+      padding: 12px $gutterMobile;
     }
 
     @include mediaMax($smallMobile) {
-      padding: 8px 24px 0;
-    }
-
-    @media (max-width: 419.98px) {
-      padding: 8px 16px 0;
+      padding: 8px $gutterMobile 0;
     }
   }
 
@@ -135,7 +136,6 @@ $className: 'header';
     justify-content: center;
     width: 40px;
     height: 40px;
-    border-radius: 8px;
     list-style: none;
     cursor: pointer;
 
@@ -199,10 +199,13 @@ $className: 'header';
     right: 0;
     display: flex;
     flex-direction: column;
-    padding: 8px 24px 16px;
+    padding: 8px $gutterTablet 16px;
+
+    @include mediaMax($mobile) {
+      padding: 8px $gutterMobile 16px;
+    }
     border-bottom: 1px solid $borderPrimaryColor;
     background: $backgroundPrimaryColor;
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
   }
 
   &__menu-link {
@@ -223,6 +226,7 @@ $className: 'header';
 
   &__logo {
     color: $fontPrimaryColor;
+    text-decoration: none;
     font-weight: 700;
     font-size: 20px;
     line-height: 1.6;

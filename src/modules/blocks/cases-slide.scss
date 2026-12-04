@@ -1,107 +1,47 @@
 $className: 'cases-slide';
 
+// Customers (#customers) and Resources (#resources, also .resources-slide)
+// share this block. Customers lays out on __grid; Resources stacks
+// __section bands inside __wrapper.
 .#{$className} {
-  display: flex;
-  justify-content: center;
+  display: block;
   padding: 0;
-  border-top: 1px solid $borderPrimaryColor;
+  border-bottom: 1px solid $borderPrimaryColor;
 
   &__wrapper {
     width: 100%;
-    max-width: 1920px;
-    display: flex;
-    flex-direction: column;
   }
 
-  &__section {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    align-items: stretch;
-    position: relative;
-    border-bottom: 1px solid $borderPrimaryColor;
-
-    // Vertical border between the two halves
-    & > :first-child {
-      border-right: 1px solid $borderPrimaryColor;
-
-      @include mediaMax($tablet) {
-        border-right: none;
-      }
-    }
-
-    &:last-of-type {
-      margin-bottom: 0;
-    }
-
-    @include mediaMax($tablet) {
-      flex-direction: column;
-      padding: 0 24px;
-    }
-
-    &-mobile-reverse {
-      @include mediaMax($tablet) {
-        flex-direction: column-reverse;
-      }
-    }
-  }
-
-  &__content {
-    width: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    height: auto;
-    background-color: $backgroundSecondaryColor;
-    padding: 64px;
-    z-index: 2;
-    position: relative;
-
-    @include mediaMax($tablet) {
-      width: 100%;
-      background-color: $backgroundPrimaryColor;
-      padding: 48px 0px;
-    }
-  }
-
-  &__media {
-    width: 50%;
-    padding: 0 64px;
-    background-color: $backgroundPrimaryColor;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    @include mediaMax($tablet) {
-      width: 100%;
-      padding: 0;
-      margin-bottom: 48px;
-    }
-  }
-
+  // Shared section label and type.
   &__pretitle {
     font-size: 20px;
     line-height: 1.6;
+    font-weight: 400;
     color: $accentPrimaryColor;
     margin-bottom: 14px;
 
     @include mediaMax($mobile) {
-      font-size: 14px;
+      font-size: 17px;
       margin-bottom: 8px;
     }
   }
 
-  &__title {
+  &__title,
+  &__headline {
     font-size: 46px;
     line-height: 1.2;
     font-weight: 700;
-    margin-bottom: 46px;
 
     @include mediaMax($mobile) {
       font-size: 40px;
       line-height: 1.3;
+    }
+  }
+
+  &__title {
+    margin-bottom: 32px;
+
+    @include mediaMax($mobile) {
       margin-bottom: 24px;
     }
   }
@@ -109,8 +49,6 @@ $className: 'cases-slide';
   &__text {
     font-size: 20px;
     line-height: 1.6;
-    align-self: flex-start;
-    margin-bottom: 84px;
 
     & ul {
       list-style: '— ';
@@ -120,288 +58,139 @@ $className: 'cases-slide';
     & li:not(:last-child) {
       margin-bottom: 8px;
     }
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  // ---------------------------------------------------------------------
+  // Customers: white logo wall | grey head and stories, then a quote row,
+  // white quote | grey attribution. One grid, so the wall pane runs the
+  // full height of head plus stories whatever the filter leaves in it.
+  &__grid {
+    @include split($backgroundPrimaryColor, $backgroundSecondaryColor);
+    grid-template-areas:
+      'wall head'
+      'wall stories'
+      'quote cite';
+    grid-template-rows: auto 1fr auto;
 
     @include mediaMax($tablet) {
-      margin-bottom: 24px;
+      grid-template-areas:
+        'head'
+        'wall'
+        'stories'
+        'quote'
+        'cite';
+      grid-template-rows: none;
+      background: $backgroundPrimaryColor;
     }
   }
 
-  &__logos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(50%, minmax(300px, 1fr)));
-    grid-gap: 20px;
-    justify-items: center;
-    align-items: center;
-
-    & img:nth-child(3) {
-      margin: auto 0;
-      grid-column-start: span 2;
-    }
-  }
-
-  &__logo {
-    &-desktop-only {
-      @include mediaMax($tablet) {
-        display: none;
-      }
-    }
-  }
-
-  &__logo-text {
-    font-size: 24px;
-    font-weight: 700;
-    color: $fontPrimaryColor;
-  }
-
-  &__quote-section {
-    justify-content: center;
-    background-color: $backgroundSecondaryColor;
-  }
-
-  &__quote-block {
-    max-width: 900px;
-    padding: 80px 64px;
-    text-align: center;
-
-    @include mediaMax($tablet) {
-      padding: 60px 24px;
-    }
-  }
-
-  &__quote {
-    font-size: 24px;
-    line-height: 1.6;
-    font-style: italic;
-    margin-bottom: 32px;
-    color: $fontPrimaryColor;
-
-    @include mediaMax($tablet) {
-      font-size: 20px;
-    }
-
-    @include mediaMax($mobile) {
-      font-size: 18px;
-    }
-  }
-
-  &__quote-attribution {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  &__quote-author {
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  &__quote-role {
-    font-size: 15px;
-    line-height: 1.4;
-    color: $fontSecondaryColor;
-
-    a {
-      color: $accentPrimaryColor;
-      text-decoration: none;
-    }
-  }
-
-  &__quote-source {
-    font-size: 14px;
-    line-height: 1.4;
-
-    a {
-      color: $accentPrimaryColor;
-      text-decoration: none;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  }
-
-  &__companies {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    width: 100%;
-    padding: 32px 0;
-
-    @include mediaMax($mobile) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  &__company-card {
-    display: block;
-    padding: 14px 16px;
-    border: 1px solid $borderPrimaryColor;
-    border-radius: 6px;
-    text-decoration: none;
-    text-align: left;
-    color: inherit;
-    background: none;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all 200ms;
-
-    &:hover {
-      border-color: $accentPrimaryColor;
-      transform: translateY(-1px);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
-    &_cta {
-      background-color: $accentPrimaryColor;
-      border-color: $accentPrimaryColor;
-
-      .#{$className}__company-name {
-        color: $fontPrimaryInvertedColor;
-      }
-
-      .#{$className}__company-desc {
-        color: rgba(255, 255, 255, 0.8);
-      }
-
-      &:hover {
-        border-color: $accentPrimaryColor;
-        opacity: 0.9;
-      }
-    }
-  }
-
-  &__company-name {
-    display: block;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.3;
-    margin-bottom: 2px;
-  }
-
-  &__company-desc {
-    display: block;
-    font-size: 13px;
-    line-height: 1.4;
-    color: $fontSecondaryColor;
-  }
-
-  // Logo wall: one tile per customer, filterable by industry. A click on a
-  // tile opens the company modal from its data attributes (company-modal.ts).
-  // Logos are cropped to their ink and sized for equal optical weight by the
-  // generator (inline width/height on each mark), so CSS only places them.
   &__head {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 112px 64px 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    grid-area: head;
+    min-width: 0;
+    padding-top: $spaceBlock;
+    padding-bottom: 24px;
+    @include gutter;
 
     @include mediaMax($tablet) {
-      padding: 72px 24px 24px;
+      padding-top: $spaceBlockTablet;
+      padding-bottom: 32px;
     }
 
     @include mediaMax($mobile) {
-      padding: 56px 16px 20px;
+      padding-top: $spaceBlockMobile;
+      padding-bottom: 24px;
     }
   }
 
   &__headline {
-    margin-top: 4px;
-    font-size: 46px;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.01em;
     text-wrap: balance;
-
-    @include mediaMax($mobile) {
-      font-size: 34px;
-    }
   }
 
   &__lede {
-    max-width: 38em;
-    margin-top: 16px;
+    margin-top: 24px;
     font-size: 20px;
-    line-height: 1.55;
-    color: $fontSecondaryColor;
+    line-height: 1.6;
+    color: $fontPrimaryColor;
     text-wrap: pretty;
+  }
+
+  // Logo wall: its top edge level with the "Customers" label across the
+  // hairline.
+  &__wall-pane {
+    grid-area: wall;
+    min-width: 0;
+    padding-top: $spaceBlock;
+    padding-bottom: $spaceSection;
+    @include gutter;
+
+    @include mediaMax($tablet) {
+      padding-top: 0;
+      padding-bottom: 48px;
+    }
 
     @include mediaMax($mobile) {
-      font-size: 18px;
+      padding-bottom: 40px;
     }
   }
 
+  // The industry filters close the head, on the grey half, above the stories:
+  // two even rows of three, so no single filter wraps onto a line of its own.
   &__filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: start;
+    justify-items: start;
+    align-items: baseline;
+    gap: 6px 28px;
+    margin-top: 32px;
+
+    @include mediaMax($mobile) {
+      grid-template-columns: repeat(2, max-content);
+      margin-top: 24px;
+    }
   }
 
   &__filter {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 9px 14px;
-    border: 1px solid $borderPrimaryColor;
-    border-radius: 999px;
-    background-color: $backgroundPrimaryColor;
-    font: 700 15px/1.2 'Stem', Arial, sans-serif;
-    color: $fontPrimaryColor;
-    cursor: pointer;
-    transition: border-color 200ms, background-color 200ms, color 200ms;
+    @include text-tab;
 
+    // inline-block keeps the selected tab's underline off the count.
     span {
+      display: inline-block;
       font-weight: 400;
       font-variant-numeric: tabular-nums;
       color: $fontSecondaryColor;
     }
 
-    &:hover {
-      border-color: $accentPrimaryColor;
-    }
-
     &[aria-pressed='true'] {
-      border-color: $fontPrimaryColor;
-      background-color: $fontPrimaryColor;
-      color: $fontPrimaryInvertedColor;
-
-      span {
-        color: rgba(255, 255, 255, 0.65);
-      }
-    }
-
-    &:focus-visible {
-      outline: 2px solid $accentPrimaryColor;
-      outline-offset: 2px;
+      @include text-tab-selected;
     }
   }
 
+  // A ruled grid in a closed frame: each tile draws its right and bottom
+  // lines and reaches 1px past its cell, so the frame clips the outer ones
+  // and an unfilled last row stays inside the rectangle.
   &__wall {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 64px 56px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid $borderPrimaryColor;
+    overflow: hidden;
 
-    @include mediaMax($tablet) {
-      padding: 0 24px 40px;
+    @media (min-width: calc($tablet + 1px)) and (max-width: calc($desktop - 1px)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     @include mediaMax($mobile) {
-      padding: 0 16px 32px;
-    }
-
-    @include mediaMax($smallMobile) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
     }
   }
 
@@ -411,37 +200,30 @@ $className: 'cases-slide';
     justify-content: center;
     gap: 10px;
     min-width: 0;
-    height: 88px;
-    padding: 12px 16px;
-    border: 1px solid $borderPrimaryColor;
-    border-radius: 12px;
-    background-color: $backgroundPrimaryColor;
+    height: 80px;
+    margin: 0 -1px -1px 0;
+    padding: 8px 12px;
+    border: 0;
+    border-right: 1px solid $borderPrimaryColor;
+    border-bottom: 1px solid $borderPrimaryColor;
+    border-radius: 0;
+    background-color: transparent;
     font-family: inherit;
     color: inherit;
     text-align: center;
     cursor: pointer;
-    transition: border-color 200ms, box-shadow 200ms, transform 200ms;
-
-    &:hover {
-      border-color: $accentPrimaryColor;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.15);
-    }
 
     &:focus-visible {
       outline: 2px solid $accentPrimaryColor;
-      outline-offset: 2px;
+      outline-offset: -2px;
     }
 
     &[hidden] {
       display: none;
     }
 
-    @include mediaMax($smallMobile) {
-      flex-direction: column;
-      gap: 6px;
-      height: 84px;
-      padding: 10px;
+    @include mediaMax($mobile) {
+      height: 60px;
     }
   }
 
@@ -462,6 +244,7 @@ $className: 'cases-slide';
     }
   }
 
+  // Logos sit grey and take their own colour on hover or focus.
   &__mark {
     filter: grayscale(1);
     opacity: 0.75;
@@ -488,42 +271,25 @@ $className: 'cases-slide';
     font-weight: 700;
     color: #2b2b2b;
     text-align: left;
-    text-wrap: balance;
-
-    @include mediaMax($smallMobile) {
-      max-width: 100%;
-      font-size: 13px;
-      text-align: center;
-    }
   }
 
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
+  // Stories: hairline rows on the grey pane. Stacked, every row (the first
+  // too) opens with a full-bleed hairline.
   &__stories {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 64px 112px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    grid-area: stories;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-bottom: $spaceSection - 32px;
+    @include gutter;
 
     @include mediaMax($tablet) {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 0 24px 72px;
+      padding: 0 0 16px;
     }
 
     @include mediaMax($mobile) {
-      padding: 0 16px 56px;
+      padding: 0 0 8px;
     }
   }
 
@@ -533,38 +299,63 @@ $className: 'cases-slide';
     align-items: flex-start;
     gap: 8px;
     min-width: 0;
-    padding: 28px;
-    border: 1px solid $borderPrimaryColor;
-    border-radius: 12px;
-    background-color: $backgroundSecondaryColor;
+    padding: 32px 0;
+    border-top: 1px solid $borderPrimaryColor;
     color: inherit;
     text-decoration: none;
-    transition: border-color 200ms, box-shadow 200ms;
 
-    &:hover {
-      border-color: $accentPrimaryColor;
-      box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.18);
+    &:first-child {
+      border-top: none;
+    }
+
+    &:hover .#{$className}__story-link {
+      text-decoration: underline;
     }
 
     &:focus-visible {
       outline: 2px solid $accentPrimaryColor;
-      outline-offset: 2px;
+      outline-offset: 4px;
     }
 
+    // Story logos in grey, like the wall beside them.
     > .#{$className}__story-mark {
-      margin-bottom: 16px;
+      margin-bottom: 8px;
+      filter: grayscale(1);
+    }
+
+    @include mediaMax($tablet) {
+      padding-left: $gutterTablet;
+      padding-right: $gutterTablet;
+
+      &:first-child {
+        border-top: 1px solid $borderPrimaryColor;
+      }
+
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+    }
+
+    @include mediaMax($mobile) {
+      padding-left: $gutterMobile;
+      padding-right: $gutterMobile;
     }
   }
 
   &__story-figure {
-    font-size: 48px;
-    line-height: 1;
+    font-size: 40px;
+    line-height: 1.1;
     font-weight: 700;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
+
+    @include mediaMax($tablet) {
+      font-size: 32px;
+    }
   }
 
   &__story-caption {
+    max-width: 30em;
     font-size: 17px;
     line-height: 1.5;
     color: $fontSecondaryColor;
@@ -572,15 +363,202 @@ $className: 'cases-slide';
   }
 
   &__story-link {
-    margin-top: auto;
-    padding-top: 12px;
-    font-size: 16px;
+    padding-top: 4px;
+    font-size: 17px;
     font-weight: 700;
     color: $accentPrimaryColor;
   }
 
-  // The quote spans the full width: no column divider.
-  &__quote-section > :first-child {
-    border-right: none;
+  // Quote row: a full-width hairline on top; the author's name sits on the
+  // quote's first line.
+  &__quote,
+  &__cite {
+    min-width: 0;
+    padding-top: $spaceSection;
+    padding-bottom: $spaceSection;
+    border-top: 1px solid $borderPrimaryColor;
+    @include gutter;
+  }
+
+  &__quote {
+    grid-area: quote;
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.6;
+    font-style: italic;
+    color: $fontPrimaryColor;
+    text-wrap: pretty;
+    // The opening quote mark hangs outside the text edge.
+    text-indent: -0.4em;
+
+    @include mediaMax($tablet) {
+      padding-top: $spaceSectionTablet;
+      padding-bottom: 32px;
+      font-size: 20px;
+    }
+
+    @include mediaMax($mobile) {
+      padding-top: $spaceSectionMobile;
+      font-size: 18px;
+    }
+  }
+
+  &__cite {
+    grid-area: cite;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-top: $spaceSection + 8px;
+
+    @include mediaMax($tablet) {
+      padding-top: 0;
+      padding-bottom: $spaceSectionTablet;
+      border-top: none;
+    }
+
+    @include mediaMax($mobile) {
+      padding-bottom: $spaceSectionMobile;
+    }
+  }
+
+  &__quote-author {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  &__quote-role,
+  &__quote-source {
+    font-size: 15px;
+    line-height: 1.4;
+    color: $fontSecondaryColor;
+
+    a {
+      color: $accentPrimaryColor;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // Resources: one split band per section. Text-first sections (Talks) are
+  // grey | white; media-first ones (Docs, Newsletter) white | grey. Stacked,
+  // the text comes first and each band takes one colour: Docs grey, Talks
+  // white, Newsletter grey.
+  &__section {
+    @include split($backgroundSecondaryColor, $backgroundPrimaryColor);
+    border-bottom: 1px solid $borderPrimaryColor;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    @include mediaMax($tablet) {
+      background: $backgroundPrimaryColor;
+    }
+  }
+
+  &__section-mobile-reverse {
+    @include split($backgroundPrimaryColor, $backgroundSecondaryColor);
+
+    @include mediaMax($tablet) {
+      background: $backgroundSecondaryColor;
+
+      .#{$className}__content {
+        order: -1;
+      }
+    }
+  }
+
+  &__content,
+  &__media {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    min-width: 0;
+    padding-top: $spaceSection;
+    padding-bottom: $spaceSection;
+    @include gutter;
+
+    @include mediaMax($tablet) {
+      padding-top: $spaceSectionTablet;
+      padding-bottom: $spaceSectionTablet;
+    }
+
+    @include mediaMax($mobile) {
+      padding-top: $spaceSectionMobile;
+      padding-bottom: $spaceSectionMobile;
+    }
+  }
+
+  &__content {
+    @include mediaMax($tablet) {
+      padding-bottom: 32px;
+    }
+  }
+
+  &__media {
+    @include mediaMax($tablet) {
+      padding-top: 0;
+    }
+  }
+
+  // Newsletter issues: cards on the media pane. An odd last card spans both
+  // columns.
+  &__companies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+
+    > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    @include mediaMax($mobile) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__company-card {
+    display: block;
+    padding: 16px 20px;
+    border: 1px solid $borderPrimaryColor;
+    border-radius: 4px;
+    background-color: $backgroundPrimaryColor;
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+    transition: border-color 200ms;
+
+    &:hover {
+      border-color: $accentPrimaryColor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accentPrimaryColor;
+      outline-offset: 2px;
+    }
+  }
+
+  &__company-name {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 2px;
+    text-wrap: balance;
+  }
+
+  &__company-desc {
+    display: block;
+    font-size: 15px;
+    line-height: 1.4;
+    color: $fontSecondaryColor;
   }
 }

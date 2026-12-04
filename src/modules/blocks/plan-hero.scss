@@ -1,58 +1,13 @@
 $className: 'plan-hero';
 
-// The self-hosted Pro card: four tiers as rows, each with its own action.
+// On-premise Pro, step 2 of the pricing path: four tiers as hairline rows,
+// each with its own action, beside the step's description.
 .#{$className} {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 24px 32px 32px;
-  border: 1px solid $borderPrimaryColor;
-  border-radius: 8px;
-  background-color: $backgroundSecondaryColor;
-
-  @include mediaMax($tablet) {
-    border-radius: 0;
-    padding: 24px;
-  }
-
-  &__header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 24px;
-  }
-
-  &__identity {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-width: 0;
-  }
-
-  &__icon {
-    width: 64px;
-    height: 64px;
-    flex-shrink: 0;
-    background-image: url(./images/sunglasses-icon.svg);
-    background-repeat: no-repeat;
-  }
-
-  &__title {
-    font-size: 34.3px;
-    line-height: 0.9;
-    font-weight: 700;
-  }
-
-  &__tagline {
-    margin-top: 8px;
-    font-size: 17px;
-    line-height: 1.4;
-    max-width: 44ch;
-
-    b {
-      font-weight: 700;
-    }
+  // The step row (plans-slide__step) sets the layout. The offer half holds
+  // the billing switch and the tiers.
+  &__offer {
+    gap: 20px;
+    align-items: stretch;
   }
 
   // The billing switch is two radios: no script, and the browser keeps the
@@ -70,66 +25,46 @@ $className: 'plan-hero';
   }
 
   &__billing {
-    display: flex;
-    flex-shrink: 0;
-    gap: 2px;
-    padding: 3px;
-    border-radius: 999px;
-    background-color: $borderPrimaryColor;
+    @include text-tab-row;
   }
 
   &__billing-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 16px;
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.4;
-    color: $fontSecondaryColor;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    @include text-tab;
   }
 
+  // Inline-block keeps the selected label's underline off the note.
   &__billing-badge {
-    padding: 1px 8px;
-    border-radius: 999px;
-    background-color: $accentPrimaryColor;
-    color: $fontPrimaryInvertedColor;
-    font-size: 12px;
-    line-height: 1.5;
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 15px;
+    font-weight: 400;
+    color: $fontSecondaryColor;
   }
 
   &__tiers {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    border-bottom: 1px solid $borderPrimaryColor;
   }
 
-  // Name and limit on the left, then price, then the action. The price and
-  // action columns have fixed widths so all four rows line up.
+  // Hairline rows: name and price on top, limit and action below.
   &__tier {
     display: grid;
-    grid-template-columns: 1fr 150px 160px;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      'name price action'
-      'limit price action';
+      'name price'
+      'limit action';
     align-items: center;
     column-gap: 24px;
-    row-gap: 2px;
-    padding: 14px 16px 14px 20px;
-    border-radius: 8px;
-    background-color: $backgroundPrimaryColor;
+    row-gap: 4px;
+    padding: 16px 0;
+    border-top: 1px solid $borderPrimaryColor;
 
-    @include mediaMax($mobile) {
-      grid-template-columns: 1fr auto;
+    @include mediaMax($desktop) {
       grid-template-areas:
         'name price'
         'limit limit'
         'action action';
-      row-gap: 6px;
-      padding: 14px 16px;
     }
   }
 
@@ -169,18 +104,22 @@ $className: 'plan-hero';
 
   &__tier-action,
   &__tier-button {
+    width: 160px;
     height: 40px;
     padding: 0 16px;
     font-size: 15px;
     white-space: nowrap;
+    box-shadow: none;
   }
 
   &__tier-action,
   &__tier-contact {
     grid-area: action;
+    justify-self: end;
 
-    @include mediaMax($mobile) {
-      margin-top: 6px;
+    @include mediaMax($desktop) {
+      justify-self: start;
+      margin-top: 4px;
     }
   }
 
@@ -188,9 +127,8 @@ $className: 'plan-hero';
   &__tier-contact {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
     gap: 4px;
-    text-align: center;
   }
 
   &__tier-email {
@@ -206,24 +144,9 @@ $className: 'plan-hero';
     }
   }
 
-  &__terms {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    font-size: 15px;
-    line-height: 1.4;
-
-    li::before {
-      content: '✓';
-      margin-right: 8px;
-      font-weight: 700;
-      color: $accentPrimaryColor;
-    }
-  }
-
   &__features {
-    padding-top: 16px;
-    border-top: 1px solid $borderPrimaryColor;
+    margin-top: 20px;
+    max-width: 58ch;
     font-size: 15px;
     line-height: 1.5;
     color: $fontSecondaryColor;
@@ -243,22 +166,21 @@ $className: 'plan-hero';
     display: none;
   }
 
-  #pro-billing-yearly:checked ~ &__header &__billing-label_period_yearly,
-  #pro-billing-monthly:checked ~ &__header &__billing-label_period_monthly {
-    background-color: $backgroundPrimaryColor;
-    color: $fontPrimaryColor;
+  #pro-billing-yearly:checked ~ &__offer &__billing-label_period_yearly,
+  #pro-billing-monthly:checked ~ &__offer &__billing-label_period_monthly {
+    @include text-tab-selected;
   }
 
-  #pro-billing-monthly:checked ~ &__tiers &__tier-amount_period_yearly {
+  #pro-billing-monthly:checked ~ &__offer &__tier-amount_period_yearly {
     display: none;
   }
 
-  #pro-billing-monthly:checked ~ &__tiers &__tier-amount_period_monthly {
+  #pro-billing-monthly:checked ~ &__offer &__tier-amount_period_monthly {
     display: inline;
   }
 
-  #pro-billing-yearly:focus-visible ~ &__header &__billing-label_period_yearly,
-  #pro-billing-monthly:focus-visible ~ &__header &__billing-label_period_monthly {
+  #pro-billing-yearly:focus-visible ~ &__offer &__billing-label_period_yearly,
+  #pro-billing-monthly:focus-visible ~ &__offer &__billing-label_period_monthly {
     outline: 2px solid $accentPrimaryColor;
     outline-offset: 2px;
   }

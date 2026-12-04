@@ -16,7 +16,7 @@ export default class TabsController {
   }
 
   private _handleButtonClick = (e: Event) => {
-    const target = e.target as HTMLElement;
+    const target = e.currentTarget as HTMLElement;
     const tabId = target.dataset.tabsTarget;
 
     if (!tabId) {
@@ -43,11 +43,9 @@ export default class TabsController {
 
     buttons.forEach(button => {
       const buttonEl = button as HTMLElement;
-      if (buttonEl.dataset.tabsTarget === tabId) {
-        buttonEl.classList.add('active-tab');
-      } else {
-        buttonEl.classList.remove('active-tab');
-      }
+      const selected = buttonEl.dataset.tabsTarget === tabId;
+      buttonEl.classList.toggle('active-tab', selected);
+      buttonEl.setAttribute('aria-pressed', String(selected));
     });
   }
 }

@@ -1,149 +1,225 @@
 $className: 'plans-slide';
 
 .#{$className} {
-  padding-bottom: 64px;
-  padding-left: 0;
-  padding-right: 0;
+  display: block;
+  padding: 0;
 
-  @include mediaMax($tablet) {
-    padding-top: 24px;
-    padding-bottom: 0;
-  }
+  // Two split bands. The path: one row per step, what the step is on the
+  // white half and its offer on the grey half. The details: grey compare |
+  // white FAQ. Stacked, each band keeps its first tone.
+  &__band {
+    border-bottom: 1px solid $borderPrimaryColor;
 
-  &__pretitle {
-    font-size: 20px;
-    line-height: 1.6;
-    color: $accentPrimaryColor;
-    margin-bottom: 14px;
-    padding-left: 64px;
+    &_type_path {
+      @include split($backgroundPrimaryColor, $backgroundSecondaryColor);
+    }
 
-    @include mediaMax($mobile) {
-      padding-left: 24px;
+    &_type_details {
+      @include split($backgroundSecondaryColor, $backgroundPrimaryColor);
     }
   }
 
-  &__title {
-    padding-left: 64px;
-    // The lead sits under the title, so the gap below moves to the lead.
-    margin-bottom: 16px;
+  &__intro,
+  &__intro-note {
+    min-width: 0;
+    @include gutter;
+    padding-top: $spaceBlock;
+    padding-bottom: 56px;
+
+    @include mediaMax($tablet) {
+      padding-top: $spaceBlockTablet;
+    }
 
     @include mediaMax($mobile) {
-      padding-left: 24px;
-      margin-bottom: 12px;
+      padding-top: $spaceBlockMobile;
+      padding-bottom: 40px;
     }
   }
 
-  // .slide centres its flex children, so the content needs an explicit width
-  // and the same 64px inset the title carries, or it shrink-wraps off-axis.
-  &__content {
+  // Level with the title's last line on the white half.
+  &__intro-note {
+    align-self: end;
+    font-size: 17px;
+    line-height: 1.5;
+    color: $fontSecondaryColor;
+    text-wrap: pretty;
+
+    // Stacked, it follows the title as its lead.
+    @include mediaMax($tablet) {
+      padding-top: 0;
+      margin-top: -40px;
+    }
+
+    @include mediaMax($mobile) {
+      margin-top: -24px;
+    }
+  }
+
+  // One step: two cells on the band's grid, under a full-width rule.
+  &__step {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-top: 48px;
+    padding-bottom: 56px;
+    border-top: 1px solid $borderPrimaryColor;
+
+    &:last-child {
+      padding-bottom: $spaceSection;
+    }
+
+    // The other option for the same step: a dashed rule instead of a solid
+    // one, so the two read as a choice rather than a sequence.
+    &_alt {
+      border-top-style: dashed;
+      border-top-color: #bdbdbd;
+    }
+
+    @include mediaMax($tablet) {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: 40px;
+      padding-bottom: 48px;
+    }
+  }
+
+  &__step-text,
+  &__step-offer {
+    min-width: 0;
+    @include gutter;
+  }
+
+  &__step-offer {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    width: 100%;
-    max-width: 1920px;
-    padding: 0 64px;
+    align-items: flex-start;
 
     @include mediaMax($tablet) {
-      gap: 0;
-      padding: 0;
+      margin-top: 28px;
     }
   }
 
-  // Managed first, then Pro: left to right is free to paid.
-  &__main {
-    display: grid;
-    grid-template-columns: minmax(300px, 1fr) 2.2fr;
-    gap: 20px;
-
-    @include mediaMax($desktop) {
-      grid-template-columns: 1fr;
-    }
-
-    @include mediaMax($tablet) {
-      gap: 0;
-    }
-  }
-
-  // Open-source and consulting are secondary, so they get one line each.
-  &__more {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-
-    @include mediaMax($tablet) {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-  }
-
-  &__more-item {
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    grid-template-areas:
-      'icon body'
-      'icon link';
-    column-gap: 16px;
-    row-gap: 8px;
-    padding: 20px 24px;
-    border: 1px solid $borderPrimaryColor;
-    border-radius: 8px;
-
-    @include mediaMax($tablet) {
-      border-radius: 0;
-      border-top: none;
-    }
-  }
-
-  &__more-icon {
-    grid-area: icon;
-    width: 48px;
-    height: 48px;
-    background-repeat: no-repeat;
-    background-size: contain;
-
-    &_type_open-source {
-      background-image: url(./images/monoculus-icon.svg);
-    }
-
-    &_type_custom {
-      background-image: url(./images/microscope-icon.svg);
-    }
-  }
-
-  &__more-body {
-    grid-area: body;
-  }
-
-  &__more-title {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  &__more-price {
-    margin-left: 8px;
-    font-size: 17px;
-    font-weight: 400;
+  &__step-label {
+    margin-bottom: 6px;
+    font-size: 15px;
+    line-height: 1.4;
     color: $fontSecondaryColor;
   }
 
-  &__more-text {
-    margin-top: 4px;
-    font-size: 15px;
+  &__step-title {
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+    text-wrap: balance;
+
+    @include mediaMax($mobile) {
+      font-size: 24px;
+    }
+  }
+
+  &__step-desc {
+    margin-top: 12px;
+    max-width: 52ch;
+    font-size: 17px;
+    line-height: 1.55;
+    text-wrap: pretty;
+
+    b {
+      font-weight: 700;
+    }
+  }
+
+  &__step-list {
+    margin-top: 16px;
+    padding-left: 20px;
+    list-style: '— ';
+    font-size: 17px;
+    line-height: 1.45;
+
+    li + li {
+      margin-top: 4px;
+    }
+  }
+
+  // The offer's headline figure: a price, or "Coming soon".
+  &__price {
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+
+    @include mediaMax($mobile) {
+      font-size: 32px;
+    }
+  }
+
+  // An offer nobody can buy yet stays quieter than the prices around it.
+  &__price_soon {
+    font-size: 24px;
+    line-height: 1.2;
+    color: $fontSecondaryColor;
+
+    @include mediaMax($mobile) {
+      font-size: 22px;
+    }
+  }
+
+  // A line of words in the figure's place, set at the size of the tier
+  // prices so it never outweighs a real price.
+  &__price_text {
+    font-size: 24px;
+    line-height: 1.2;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    @include mediaMax($mobile) {
+      font-size: 22px;
+    }
+  }
+
+  &__price-unit {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: $fontSecondaryColor;
+  }
+
+  &__price-note {
+    margin-top: 10px;
+    font-size: 17px;
     line-height: 1.5;
     color: $fontSecondaryColor;
   }
 
-  &__more-actions {
-    grid-area: link;
+  // .button sets its own padding later in the cascade.
+  // Sized like the Pro tier buttons, so every trial button on the path matches.
+  &__offer-button.button {
+    width: 160px;
+    height: 40px;
+    margin-top: 24px;
+    padding: 0 16px;
+    font-size: 15px;
+    box-shadow: none;
+  }
+
+  // Book a call, with email as the quieter alternative beside it.
+  &__offer-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    column-gap: 12px;
-    row-gap: 4px;
+    gap: 4px 12px;
+    margin-top: 16px;
+
+    .#{$className}__offer-link {
+      margin-top: 0;
+    }
   }
 
-  &__more-email {
+  &__offer-email {
     font-size: 15px;
     color: $fontSecondaryColor;
     text-decoration: underline;
@@ -155,10 +231,9 @@ $className: 'plans-slide';
     }
   }
 
-  &__more-link {
-    grid-area: link;
-    justify-self: start;
-    font-size: 15px;
+  &__offer-link {
+    margin-top: 16px;
+    font-size: 17px;
     font-weight: 700;
 
     &::after {
@@ -166,29 +241,58 @@ $className: 'plans-slide';
     }
   }
 
-  &__subtitle {
-    margin-bottom: 20px;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-
-  // The feature table and the FAQ sit side by side on wide screens.
-  &__details {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 64px;
-    margin-top: 56px;
-
-    @include mediaMax($desktop) {
-      grid-template-columns: 1fr;
-      gap: 48px;
-      max-width: 880px;
-    }
+  &__compare,
+  &__faq {
+    min-width: 0;
+    @include gutter;
+    padding-top: $spaceSection;
+    padding-bottom: $spaceSection;
 
     @include mediaMax($tablet) {
-      margin-top: 40px;
-      padding: 0 24px;
+      padding-top: $spaceSectionTablet;
+      padding-bottom: $spaceSectionTablet;
+    }
+
+    @include mediaMax($mobile) {
+      padding-top: $spaceSectionMobile;
+      padding-bottom: $spaceSectionMobile;
+    }
+  }
+
+  &__faq {
+    @include mediaMax($tablet) {
+      border-top: 1px solid $borderPrimaryColor;
+      background-color: $backgroundPrimaryColor;
+    }
+  }
+
+  &__pretitle {
+    margin-bottom: 14px;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: $accentPrimaryColor;
+
+    @include mediaMax($mobile) {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 0;
+    text-wrap: balance;
+  }
+
+  &__subtitle {
+    margin-bottom: 24px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    @include mediaMax($mobile) {
+      margin-bottom: 16px;
+      font-size: 28px;
     }
   }
 
@@ -196,9 +300,12 @@ $className: 'plans-slide';
     overflow-x: auto;
   }
 
+  // Separate borders: the cells' hairlines stay inside the pane and never
+  // merge with the page hairline at 50%.
   &__table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     font-size: 17px;
     line-height: 1.4;
 
@@ -232,16 +339,58 @@ $className: 'plans-slide';
       font-weight: 700;
     }
 
-    @include mediaMax($mobile) {
-      font-size: 15px;
-
+    @include mediaMax($desktop) {
       th,
       td {
-        padding: 10px 8px;
+        padding: 12px 8px;
       }
 
       td {
         white-space: normal;
+      }
+    }
+
+    // Phone: each row is a two-column grid, the feature name on its own
+    // line above the Open-source and Pro values.
+    @include mediaMax($mobile) {
+      display: block;
+      font-size: 15px;
+
+      thead,
+      tbody {
+        display: block;
+      }
+
+      tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 16px;
+        border-bottom: 1px solid $borderPrimaryColor;
+      }
+
+      th,
+      td,
+      thead th + th {
+        width: auto;
+        padding: 0;
+        border-bottom: 0;
+      }
+
+      thead tr {
+        padding: 0 0 10px;
+      }
+
+      thead th:first-child {
+        display: none;
+      }
+
+      tbody tr {
+        row-gap: 4px;
+        padding: 12px 0;
+      }
+
+      tbody th {
+        grid-column: 1 / -1;
       }
     }
   }
@@ -301,20 +450,6 @@ $className: 'plans-slide';
       font-size: 17px;
       line-height: 1.5;
       color: $fontSecondaryColor;
-    }
-  }
-
-  &__lead {
-    padding-left: 64px;
-    margin-bottom: 40px;
-    max-width: 58ch;
-    font-size: 20px;
-    line-height: 1.5;
-    color: $fontSecondaryColor;
-
-    @include mediaMax($mobile) {
-      padding-left: 24px;
-      font-size: 17px;
     }
   }
 

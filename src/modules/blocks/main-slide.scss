@@ -1,8 +1,10 @@
 $className: 'main-slide';
 
-// Hero: copy on the left, the live connection map on the right, and a row of
-// measured numbers underneath. The page stays light; the map is the one dark,
-// moving element on the screen.
+// Hero: the hand-built split. The white left pane holds the live
+// connection map, where the floating logo used to sit; the grey right pane
+// holds the copy. The panes and the hairline between them are painted once
+// on the container. Stacked, the copy comes first (grey), then the map
+// (white), with a hairline between them.
 .#{$className} {
   display: flex;
   flex-direction: column;
@@ -11,27 +13,31 @@ $className: 'main-slide';
   padding: 0;
   border: none;
   border-bottom: 1px solid $borderPrimaryColor;
-  background-color: $backgroundSecondaryColor;
+  background-color: $backgroundPrimaryColor;
 
   &__inner {
+    @include split($backgroundPrimaryColor, $backgroundSecondaryColor);
     box-sizing: border-box;
     width: 100%;
-    max-width: 1440px;
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 56px;
-    align-items: center;
-    padding: 72px 64px 40px;
+  }
 
-    @include mediaMax($desktop) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 36px;
-      padding: 48px 48px 32px;
+  // Both panes start at the same top line: the eyebrow and "Server:".
+  &__copy,
+  &__stage {
+    box-sizing: border-box;
+    min-width: 0;
+    padding-top: 64px;
+    padding-bottom: 56px;
+    @include gutter;
+
+    @include mediaMax($tablet) {
+      padding-top: 56px;
+      padding-bottom: 48px;
     }
 
-    // The header is fixed on phones, 60px tall: start below it.
     @include mediaMax($mobile) {
-      padding: 92px 16px 24px;
+      padding-top: 40px;
+      padding-bottom: 40px;
     }
   }
 
@@ -39,47 +45,35 @@ $className: 'main-slide';
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    min-width: 0;
+    // Side by side, the copy centres on the taller map pane, so neither half
+    // ends in a block of empty tone.
+    justify-content: center;
+
+    @include mediaMax($tablet) {
+      justify-content: flex-start;
+      background-color: $backgroundSecondaryColor;
+    }
+
+    // The header is fixed on phones, 60px tall: start below it.
+    @include mediaMax($mobile) {
+      padding-top: 100px;
+    }
   }
 
-  // A quiet status pill: the green dot reads as "live", the way status
-  // pages show a healthy service.
+  // A quiet credit line above the title, set like the map's "Server:" label.
+  // Section labels further down are the red ones.
   &__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 24px;
-    padding: 6px 14px 6px 12px;
-    border: 1px solid $borderPrimaryColor;
-    border-radius: 999px;
-    background-color: $backgroundPrimaryColor;
-    font-size: 14px;
+    margin-bottom: 20px;
+    font-size: 15px;
     line-height: 1.4;
-    font-weight: 700;
-    color: $fontPrimaryColor;
-
-    @include mediaMax($extremeMinimumWidth) {
-      font-size: 13px;
-    }
-  }
-
-  &__eyebrow-long {
-    @include mediaMax($smallMobile) {
-      display: none;
-    }
-  }
-
-  &__eyebrow-dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: #2fb66f;
-    box-shadow: 0 0 0 3px rgba(47, 182, 111, 0.18);
+    font-weight: 400;
+    color: $fontSecondaryColor;
+    text-wrap: balance;
   }
 
   &__title {
-    font-size: 66px;
+    // Two lines down to 1024, where the pane is narrowest.
+    font-size: clamp(48px, 4.6vw, 66px);
     line-height: 1.05;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -106,27 +100,18 @@ $className: 'main-slide';
     }
   }
 
-  &__stack {
-    max-width: 34em;
-    margin-top: 16px;
-    text-wrap: pretty;
-    font-size: 17px;
-    line-height: 1.6;
-    color: $fontSecondaryColor;
-  }
-
   &__ctas {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 28px;
+    gap: 12px 24px;
     margin-top: 36px;
   }
 
   // .button sets padding and height later in the cascade, so these rules
   // need the extra class to apply.
   &__cta.button {
-    padding: 0 28px;
+    padding: 0 24px;
 
     @include mediaMax($smallMobile) {
       width: 100%;
@@ -151,119 +136,15 @@ $className: 'main-slide';
     }
   }
 
-  &__note {
-    margin-top: 16px;
-    text-wrap: pretty;
-    font-size: 14px;
-    line-height: 1.5;
-    color: $fontSecondaryColor;
-  }
-
+  // The map pane comes first on wide screens, after the copy when stacked.
   &__stage {
-    min-width: 0;
+    order: -1;
     margin: 0;
-  }
-
-  &__proof {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 1440px;
-    padding: 8px 64px 56px;
-
-    @include mediaMax($desktop) {
-      padding: 0 48px 40px;
-    }
-
-    @include mediaMax($mobile) {
-      padding: 0 16px 32px;
-    }
-  }
-
-  &__stats {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid $borderPrimaryColor;
 
     @include mediaMax($tablet) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  &__stat {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-    padding: 24px 24px 20px 0;
-
-    & + & {
-      padding-left: 24px;
-      border-left: 1px solid $borderPrimaryColor;
-    }
-
-    b {
-      font-size: 40px;
-      line-height: 1;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    span {
-      font-size: 15px;
-      line-height: 1.4;
-      color: $fontSecondaryColor;
-      text-wrap: pretty;
-    }
-
-    @include mediaMax($tablet) {
-      &:nth-child(3) {
-        padding-left: 0;
-        border-left: none;
-      }
-
-      &:nth-child(n + 3) {
-        border-top: 1px solid $borderPrimaryColor;
-      }
-    }
-
-    @include mediaMax($mobile) {
-      padding: 18px 12px 16px 0;
-
-      & + & {
-        padding-left: 16px;
-      }
-
-      &:nth-child(3) {
-        padding-left: 0;
-      }
-
-      b {
-        font-size: 32px;
-      }
-
-      span {
-        font-size: 14px;
-      }
-    }
-  }
-
-  &__proof-link {
-    display: inline-block;
-    margin-top: 8px;
-    font-size: 16px;
-    line-height: 1.45;
-    font-weight: 700;
-    color: $accentPrimaryColor;
-    text-decoration: none;
-    text-wrap: pretty;
-    transition: $opacityPrimaryTransition;
-
-    &:hover {
-      opacity: $opacityPrimaryValue;
+      order: 0;
+      border-top: 1px solid $borderPrimaryColor;
+      background-color: $backgroundPrimaryColor;
     }
   }
 }
