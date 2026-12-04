@@ -181,15 +181,10 @@ $className: 'plans-slide';
     color: $fontSecondaryColor;
   }
 
-  // .button sets its own padding later in the cascade.
-  // Sized like the Pro tier buttons, so every button on the path matches.
-  &__offer-button.button {
+  // As wide as the Pro tier buttons, so every button on the path matches.
+  &__offer-button {
     width: 160px;
-    height: 40px;
     margin-top: 24px;
-    padding: 0 16px;
-    font-size: 15px;
-    box-shadow: none;
   }
 
   // Book a call, with email as the quieter alternative beside it.

@@ -396,12 +396,10 @@ $compare-best: #16a34a; // green winner accent
     text-align: left;
     color: inherit;
     background: none;
-    transition: border-color 200ms, box-shadow 200ms, transform 200ms;
+    transition: border-color 200ms;
 
     &:hover {
       border-color: $accentPrimaryColor;
-      transform: translateY(-1px);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     &__title {
@@ -1398,17 +1396,15 @@ $compare-best: #16a34a; // green winner accent
     border-radius: $compare-radius;
     text-decoration: none;
     color: inherit;
-    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    transition: border-color 0.15s;
 
-    // Live cards are <a> elements — hover lifts them slightly and pulls
-    // the border to accent so the reader knows they're clickable.
+    // Live cards are <a> elements: hover turns the border red, the way
+    // every card on the site shows it's clickable.
     &--live {
       cursor: pointer;
 
       &:hover {
         border-color: $accentPrimaryColor;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
       }
     }
 

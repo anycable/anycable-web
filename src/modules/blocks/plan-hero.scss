@@ -106,14 +106,10 @@ $className: 'plan-hero';
     color: $fontSecondaryColor;
   }
 
+  // One width for every tier button, so they line up as a column.
   &__tier-action,
   &__tier-button {
     width: 160px;
-    height: 40px;
-    padding: 0 16px;
-    font-size: 15px;
-    white-space: nowrap;
-    box-shadow: none;
   }
 
   &__tier-action,

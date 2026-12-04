@@ -1,20 +1,26 @@
 $className: 'button';
 
+// One button system for the whole site, flat like the rest of the page:
+// - .button: 40px tall, 15px bold, for every ordinary action.
+// - .button_size_big: 56px, 20px, for a page's main call to action.
+// - .button_variant_outlined: the same sizes, red outline, for the quieter
+//   choice beside a filled button.
+// Blocks set only width or placement on a button, never its size or type.
 .#{$className} {
-  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 40px;
+  padding: 0 20px;
   background-color: $accentPrimaryColor;
-  border: none;
+  border: 2px solid $accentPrimaryColor;
   border-radius: 8px;
   font-family: 'Stem', Arial, sans-serif;
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1.4;
   font-weight: 700;
+  white-space: nowrap;
   color: $fontPrimaryInvertedColor;
-  box-shadow: 0px 12px 20px -12px rgba(154, 0, 0, 0.5);
   cursor: pointer;
   transition: $opacityPrimaryTransition;
   -webkit-tap-highlight-color: transparent;
@@ -27,21 +33,21 @@ $className: 'button';
 
   &_size_big {
     height: 56px;
+    padding: 0 28px;
     font-size: 20px;
     line-height: 1.6;
   }
 
   &_variant {
     &_outlined {
-      box-shadow: none;
       background-color: transparent;
       color: $accentPrimaryColor;
-      border: 2px solid $accentPrimaryColor;
     }
   }
 
   &_inverted {
     background-color: $backgroundPrimaryColor;
+    border-color: $backgroundPrimaryColor;
     color: $accentPrimaryColor;
   }
 }

@@ -278,6 +278,12 @@ $className: 'cases-slide';
       filter: grayscale(1) brightness(0.62);
     }
 
+    // A filled badge with lettering knocked out (Jane): a mid-grey fill
+    // like the other marks, with the lettering kept white.
+    &_badge {
+      filter: grayscale(1) brightness(0.8) contrast(4);
+    }
+
     .#{$className}__tile:hover &,
     .#{$className}__tile:focus-visible & {
       filter: none;

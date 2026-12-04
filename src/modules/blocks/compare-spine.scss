@@ -508,7 +508,7 @@
     border-radius: var(--c-radius);
     text-decoration: none;
     color: inherit;
-    transition: border-color 200ms, transform 200ms, box-shadow 200ms;
+    transition: border-color 200ms;
 
     &__label {
       @extend .c-label;
@@ -535,8 +535,6 @@
 
     &--linked:hover {
       border-color: var(--c-accent);
-      transform: translateY(-1px);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
   }
 
