@@ -657,6 +657,15 @@ $compare-best: #16a34a; // green winner accent
       }
     }
 
+    // Sign up buttons beneath the subhead, for readers who leave before
+    // the closing call to action.
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
     // "Open source — run it yourself" line beneath the subhead.
     &__source {
       margin-top: 16px;
