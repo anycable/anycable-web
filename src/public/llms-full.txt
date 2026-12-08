@@ -236,7 +236,7 @@ Yes. anycable-go runs entirely on your infrastructure: no data flows through thi
 
 ### Is AnyCable open source?
 
-Yes, MIT-licensed since 2016. anycable/anycable on GitHub. A commercial Pro tier adds a Redis-backed broker for cluster-wide history, binary formats, long polling, OCPP, Apollo GraphQL and priority support.
+Yes, MIT-licensed since 2016. anycable/anycable on GitHub. A commercial Pro tier adds a Redis- or Valkey-backed cluster with shared history and presence, binary formats, long polling, OCPP, Apollo GraphQL and priority support.
 
 ### Is there a managed (hosted) AnyCable?
 
