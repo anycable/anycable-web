@@ -68,69 +68,6 @@
         "@type": "Offer",
         "name": "AnyCable Pro Enterprise",
         "description": "Custom pricing. Source code access and customization, 48-hour response on critical issues."
-      },
-      {
-        "@type": "Offer",
-        "name": "Consulting",
-        "price": "200",
-        "priceCurrency": "USD",
-        "description": "$200 per hour. Setup, deployment, load testing, and architecture consulting."
-      }
-    ]
-  }
-</script>
-<script type=application/ld+json>
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is AnyCable?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "AnyCable is an open-source WebSocket server written in Go with built-in delivery guarantees, presence tracking, and message ordering. It works with any backend that can make HTTP requests, including Ruby on Rails, Laravel, Node.js/TypeScript and Python/FastAPI, through its pub/sub HTTP API. AnyCable handles 10,000+ concurrent connections per server and has been in production since 2017, powering 50+ companies including Doximity, CoinGecko, Jobber, and Circle."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much does AnyCable cost?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "AnyCable open source is free. Managed AnyCable is free for two cables, each taking up to 2,000 concurrent connections. AnyCable Pro is self-hosted with unlimited connections and priced by production instance: $1,490 per year (or $149 per month) for up to 5 instances, $4,900 per year (or $490 per month) for up to 20, and from $9,000 per year beyond that. Enterprise, with source access, has custom pricing. Staging and development instances are free, and there is a free 2-month trial. Consulting is available at $200 per hour."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does AnyCable work with Python, Laravel, or Node.js?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. AnyCable works with any backend language. For Rails, it's a drop-in Action Cable replacement. For Laravel, there's a native SDK with broadcasting and channels. For Python/FastAPI, Node.js, or any other backend, you broadcast messages via AnyCable's HTTP pub/sub API: a simple HTTP POST from your application delivers messages to all connected WebSocket clients with ordering and delivery guarantees."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is AnyCable HIPAA compliant?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. AnyCable Pro and open source run on your infrastructure, so real-time data never leaves your servers, and AnyCable fits inside an existing HIPAA or SOC 2 boundary. Eight healthcare companies use AnyCable in production, including Doximity (professional network for 80% of US physicians), Healthie, and Headway ($2.3B valuation)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is AnyCable different from Socket.io?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Socket.io is a JavaScript library that provides WebSocket transport; you build reliability, presence, and authentication yourself. AnyCable is a standalone server with delivery guarantees, presence tracking, message ordering, and authentication built in. AnyCable works with any backend, Node.js included, and because it's a separate process, WebSocket connections survive application deploys."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is AnyCable different from Pusher or Ably?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Pusher and Ably are managed services that route your data through third-party servers, which is a problem for HIPAA and SOC 2 compliance, and their pricing grows with connections and messages. AnyCable runs on your infrastructure (or use Managed AnyCable), prices Pro by production instance with unlimited connections (from $1,490/year), and provides native SDKs for Rails and Laravel."
-        }
       }
     ]
   }

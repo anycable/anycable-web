@@ -18,6 +18,11 @@
   />
   {{> analytics }}
   {{> meta }}
+  {{#if pageRobots}}
+  <meta name="robots" content="{{pageRobots}}" />
+  {{/if}}
+  {{#if isHomepage}}
   {{> schemaorg }}
+  {{/if}}
   <link rel="stylesheet" href="/index.scss" />
 </head>
