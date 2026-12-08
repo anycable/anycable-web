@@ -4,8 +4,10 @@
 //
 // Usage (Node 18+, Go on PATH, network access to proxy.golang.org, GitHub and npm):
 //   git clone --branch v1.6.22 <anycable-go-pro repository> /tmp/pro
-//   node scripts/notices.mjs /tmp/pro > src/notice/notices.pug
-// Its go commands run with GOFLAGS=-mod=mod, whatever the environment sets.
+//   node scripts/notices.mjs /tmp/pro [--skip <file>]... > src/notice/notices.pug
+// Go commands run with GOFLAGS=-mod=readonly, so the checkout's go.mod and go.sum
+// stay as released. --skip leaves the attribution comment of a Pro source file
+// out of the list; the run names each skipped comment on stderr.
 //
 // Where the list comes from:
 // - Go modules: `go list -deps` of the release's main package, for every
@@ -16,8 +18,9 @@
 //   source files are scanned for notices of third parties other than the
 //   module's own authors (copied code that carries its own copyright).
 // - The open-source anycable-go the Pro version is built on (MIT-LICENSE).
-// - Code copied into the Pro repository itself: compiled packages whose source
-//   says "Forked from" or "Copied from" a GitHub repository.
+// - Code copied into the Pro repository itself: compiled files whose comments
+//   say "Forked from", "Copied from", "Inspired by", "Based on", "Adapted from"
+//   or "From <URL>". Each one must be in COPIED_CODE or passed to --skip.
 // - Go standard library and runtime: $GOROOT/LICENSE of the toolchain go.mod selects.
 // - mruby (linked into the -mrb binaries): the version vendorlib/go-mruby/Makefile
 //   builds, plus the mrbgems etc/build_config.rb adds from GitHub.
@@ -29,11 +32,22 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
+import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 
-const pro = process.argv[2];
+const [pro, ...flags] = process.argv.slice(2);
+const skipped = new Set();
+for (let i = 0; i < flags.length; i += 2) {
+  if (flags[i] !== '--skip' || !flags[i + 1]) {
+    console.error(`notices: unknown argument ${flags[i]}`);
+    process.exit(1);
+  }
+  skipped.add(flags[i + 1]);
+}
 if (!pro || !existsSync(join(pro, 'go.mod'))) {
-  console.error('usage: node scripts/notices.mjs <anycable-go-pro checkout>');
+  console.error(
+    'usage: node scripts/notices.mjs <anycable-go-pro checkout> [--skip <file>]...'
+  );
   process.exit(1);
 }
 if (typeof fetch !== 'function') {
@@ -49,7 +63,7 @@ const fail = msg => {
 const go = (args, env = {}) =>
   execFileSync('go', args, {
     cwd: pro,
-    env: { ...process.env, GOFLAGS: '-mod=mod', ...env },
+    env: { ...process.env, GOFLAGS: '-mod=readonly', ...env },
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
   });
@@ -97,6 +111,29 @@ async function checkUrl(url) {
 
 const github = (repo, ref, file) =>
   fetchText(`https://raw.githubusercontent.com/${repo}/${ref}/${file}`);
+
+const proVersion = read('version/version.go').match(/version = "([^"]+)"/)?.[1];
+if (!proVersion) fail('version not found in version/version.go');
+
+// The release date, from the open-source changelog in the Pro tree. Code
+// taken from a default branch (mrbgems, copied files) is pinned to the
+// branch's last commit on that day.
+const releaseDate = read('CHANGELOG.md').match(
+  new RegExp(
+    `^## ${proVersion.replace(/\./g, '\\.')} \\((\\d{4}-\\d{2}-\\d{2})\\)`,
+    'm'
+  )
+)?.[1];
+if (!releaseDate) fail(`no ${proVersion} release date in CHANGELOG.md`);
+
+async function commitAtRelease(repo) {
+  const json = await fetchText(
+    `https://api.github.com/repos/${repo}/commits?until=${releaseDate}T23:59:59Z&per_page=1`
+  );
+  const sha = json && JSON.parse(json)[0]?.sha;
+  if (!sha) fail(`no commit of ${repo} on or before ${releaseDate}`);
+  return sha;
+}
 
 // Minimal tar reader (npm and GitHub tarballs). Returns path -> text, with the
 // archive's top-level directory removed.
@@ -238,7 +275,13 @@ function sourceNotices(sources, licenseTexts) {
   }
 
   const notices = new Map(); // text -> paths
-  const add = (text, path) => {
+  const add = (lines, path) => {
+    // Comment delimiters alone on the first or last line carry no text.
+    lines = [...lines];
+    while (lines.length && /^\s*\/\*+\s*$/.test(lines[0])) lines.shift();
+    while (lines.length && /^\s*\*+\/\s*$/.test(lines[lines.length - 1]))
+      lines.pop();
+    const text = lines.join('\n');
     if (!notices.has(text)) notices.set(text, new Set());
     notices.get(text).add(path);
   };
@@ -273,14 +316,14 @@ function sourceNotices(sources, licenseTexts) {
             if (!says) break;
             start = paragraphStart(end);
           }
-          add(trimTrailingProse(block.slice(start)).join('\n'), path);
+          add(trimTrailingProse(block.slice(start)), path);
           break;
         }
       }
       // "See Copyright Notice in mruby.h": the notice lives in another file.
       const ref = block.join('\n').match(/See Copyright Notice in (\S+)/i)?.[1];
       const target = ref && sources.find(([p]) => p.endsWith(`/${ref}`));
-      if (target) add(commentBlocks(target[1])[0].join('\n'), target[0]);
+      if (target) add(commentBlocks(target[1])[0], target[0]);
     }
   }
   return [...notices].map(([text, paths]) => ({
@@ -289,25 +332,44 @@ function sourceNotices(sources, licenseTexts) {
   }));
 }
 
-// A notice that names the GitHub repository code was copied from and its
-// license, without the license text: add that repository's LICENSE (default
-// branch, at the commit current when the list is generated).
+// Notices that name a license without its text and without a link to the
+// code they refer to: the repository and revision the license text is taken
+// from. FiniteStateEntropy's LICENSE is unchanged since 2013 (pinned to its
+// last commit of 2018, when klauspost/compress added fse); the zstd commit is
+// the one klauspost/compress links to in zstd/fse_predefined.go.
+const NOTICE_LICENSES = [
+  [
+    /Based on work Copyright \(c\) 2013, Yann Collet, released under BSD License/,
+    'Cyan4973/FiniteStateEntropy',
+    'ae3d4b1bbba44345f3b6a66d64fca5bc11178d8d',
+  ],
+  [
+    /Based on work by Yann Collet, released under BSD License/,
+    'facebook/zstd',
+    'ededcfca57366461021c922720878c81a5854a0a',
+  ],
+];
+
+// A notice that names a license without its text: add the LICENSE of the
+// repository it names (at the release date) or of the one NOTICE_LICENSES
+// gives for it.
 async function withUpstreamLicenses(notices) {
   const out = [];
   for (const n of notices) {
     out.push(n);
-    const repo = n.text.match(
-      /github\.com\/([\w.-]+\/[\w.-]+?)(?=[/\s]|$)/
-    )?.[1];
     const hasText =
       /Permission is hereby granted|Redistribution and use|Licensed under/i.test(
         n.text
       );
-    if (!repo || hasText || !/\bMIT\b|\bBSD\b|Apache/i.test(n.text)) continue;
-    const commit = JSON.parse(
-      (await fetchText(`https://api.github.com/repos/${repo}/commits/HEAD`)) ??
-        fail(`cannot resolve ${repo}`)
-    ).sha;
+    if (hasText || !/\bMIT\b|\bBSD\b|Apache/i.test(n.text)) continue;
+    let [, repo, commit] =
+      NOTICE_LICENSES.find(([re]) => re.test(n.text)) ?? [];
+    if (!repo) {
+      repo = n.text.match(/github\.com\/([\w.-]+\/[\w.-]+?)(?=[/\s]|$)/)?.[1];
+      // Such as "found in the Go distribution": that text is listed already.
+      if (!repo) continue;
+      commit = await commitAtRelease(repo);
+    }
     const text = await github(repo, commit, 'LICENSE');
     if (!text) fail(`no LICENSE in ${repo}@${commit}`);
     out.push({
@@ -395,10 +457,48 @@ async function goModuleSource(path, version) {
   const ref = pseudo
     ? pseudo[1]
     : `${subdir ? `${subdir}/` : ''}${version.replace(/\+incompatible$/, '')}`;
-  return checkUrl(`${repo}/tree/${ref}${subdir ? `/${subdir}` : ''}`);
+  // A major version can live in a vN directory of the repository
+  // (github.com/nats-io/jwt/v2 is in v2/) or at its root.
+  let dir = subdir;
+  const major = path.match(/\/(v\d+)$/)?.[1];
+  if (major && repo.startsWith('https://github.com/')) {
+    const candidate = `${subdir ? `${subdir}/` : ''}${major}`;
+    const gomod = await github(
+      repo.slice('https://github.com/'.length),
+      ref,
+      `${candidate}/go.mod`
+    );
+    if (gomod?.match(/^module\s+(\S+)/m)?.[1] === path) dir = candidate;
+  }
+  return checkUrl(`${repo}/tree/${ref}${dir ? `/${dir}` : ''}`);
 }
 
-const mainPackageDirs = new Set();
+// Compiled files of the main module, relative to the Pro tree.
+const mainSources = new Set();
+
+// A vendored copy is unmodified if it has the same files with the same
+// contents as the upstream commit of its pseudo-version.
+async function sameAsUpstream(path, version, dir) {
+  const commit = version.match(/-([0-9a-f]{12})$/)?.[1];
+  if (!path.startsWith('github.com/') || !commit) return false;
+  const repo = path.split('/').slice(1, 3).join('/');
+  const upstream = await tarball(
+    `https://codeload.github.com/${repo}/tar.gz/${commit}`
+  );
+  const local = [];
+  const walk = d => {
+    for (const f of readdirSync(d)) {
+      const full = join(d, f);
+      if (statSync(full).isDirectory()) walk(full);
+      else local.push(relative(dir, full));
+    }
+  };
+  walk(dir);
+  return (
+    local.length === upstream.size &&
+    local.every(f => upstream.get(f) === readFileSync(join(dir, f), 'utf8'))
+  );
+}
 
 async function goModules(targets) {
   const mainModule = go(['list', '-m']).trim();
@@ -420,7 +520,11 @@ async function goModules(targets) {
     for (const line of go(args, env).trim().split('\n')) {
       const [pkgDir, path, version, modDir, replace, srcFiles] =
         line.split('\t');
-      if (path === mainModule) mainPackageDirs.add(pkgDir);
+      if (path === mainModule) {
+        for (const f of srcFiles.split(',')) {
+          if (f) mainSources.add(relative(pro, join(pkgDir, f)));
+        }
+      }
       if (!path || path === mainModule) continue;
       const key = `${path}@${version}`;
       if (!modules.has(key)) {
@@ -467,7 +571,9 @@ async function goModules(targets) {
         ? `${m.version} (vendored copy in ${m.replace})`
         : m.version,
       source: await goModuleSource(m.path, m.version),
-      unmodified: !m.replace,
+      unmodified: vendored
+        ? await sameAsUpstream(m.path, m.version, m.modDir)
+        : !m.replace,
       files: licenses,
       notices: await withUpstreamLicenses(
         sourceNotices(
@@ -497,9 +603,6 @@ async function goModules(targets) {
 
 // --- The open-source AnyCable server (Go module github.com/anycable/anycable-go) ---
 
-const proVersion = read('version/version.go').match(/version = "([^"]+)"/)?.[1];
-if (!proVersion) fail('version not found in version/version.go');
-
 async function anycableEntry() {
   return {
     name: 'github.com/anycable/anycable',
@@ -513,43 +616,105 @@ async function anycableEntry() {
 
 // --- Third-party code copied into the Pro repository -----------------------------
 
-// A compiled package of the main module that says it was forked or copied
-// from a GitHub repository: use the license file next to it, or else the
-// upstream repository's LICENSE at the referenced revision.
+// A comment line, at the start of the comment, saying where code comes from.
+const COPIED_FROM =
+  /^\s*(?:\/\/|\/\*+|\*)?\s*(Forked from|Copied from|Inspired by|Based on|Adapted from|From):?\s+\S/;
+
+// Every such comment in the compiled Pro files, with what the list does
+// about it: an entry (license file next to the code, or upstream LICENSE at
+// a pinned revision), or the reason it needs none. A comment that isn't
+// here stops the run.
+const COPIED_CODE = {
+  'netpoll/netpoll.go': {
+    says: /Forked from: https:\/\/github\.com\/mailru\/easygo/,
+    name: 'github.com/mailru/easygo',
+    version: '(netpoll package, forked in netpoll/)',
+    // The repository's last commit (June 2019).
+    source:
+      'https://github.com/mailru/easygo/tree/3c14a0dc985f4cd7899588176a176809055d2b3b/netpoll',
+    license: { local: 'netpoll/LICENSE' },
+  },
+  'utils/gopool.go': {
+    says: /Copied from https:\/\/github\.com\/gobwas\/ws-examples\/blob\/master\/src\/gopool\/pool\.go/,
+    name: 'github.com/gobwas/ws-examples',
+    version: '(src/gopool/pool.go, copied into utils/gopool.go)',
+    // The repository's last commit (June 2019).
+    source:
+      'https://github.com/gobwas/ws-examples/blob/a9e8908d9484934bc5a34cac46ece200b8a0fcd0/src/gopool/pool.go',
+    license: {
+      repo: 'gobwas/ws-examples',
+      ref: 'a9e8908d9484934bc5a34cac46ece200b8a0fcd0',
+    },
+  },
+  'utils/queue.go': {
+    says: /Inspired by Centrifugo/,
+    name: 'github.com/centrifugal/centrifuge',
+    // utils/queue.go shares most of its lines with internal/queue/queue.go;
+    // v0.35.0 is the earliest release whose file is closest to it. The
+    // LICENSE is the same in every release since July 2023.
+    version: 'v0.35.0 (internal/queue/queue.go, adapted in utils/queue.go)',
+    source:
+      'https://github.com/centrifugal/centrifuge/blob/v0.35.0/internal/queue/queue.go',
+    license: { repo: 'centrifugal/centrifuge', ref: 'v0.35.0' },
+    // The comment also credits the code Centrifugo's queue is based on.
+    showComment: true,
+  },
+  'utils/priority_queue.go': {
+    says: /Based on https:\/\/pkg\.go\.dev\/container\/heap/,
+    covered: 'the container/heap example of the Go documentation (Go license)',
+  },
+  'graphql/config.go': {
+    says: /From https:\/\/github\.com\/apollographql\/subscriptions-transport-ws\//,
+    covered: 'the name of a protocol, nothing copied',
+  },
+};
+
 async function copiedCodeEntries() {
   const entries = [];
-  for (const dir of [...mainPackageDirs].sort()) {
-    const sources = readdirSync(dir)
-      .filter(f => f.endsWith('.go') && !f.endsWith('_test.go'))
-      .map(f => [f, readFileSync(join(dir, f), 'utf8')]);
-    for (const [file, src] of sources) {
-      const m = src.match(
-        /(?:Forked|Copied) from:?\s+(https:\/\/github\.com\/([^/\s]+)\/([^/\s]+)(?:\/blob\/([^/\s]+)\/(\S+))?)/
-      );
-      if (!m) continue;
-      const [, url, owner, repo, ref = 'HEAD', path] = m;
-      const local = licenseFiles(dir);
-      const where = relative(pro, dir) + (local.length ? '/' : `/${file}`);
-      let files = local.map(f => ({
-        label: relative(pro, f),
-        text: readFileSync(f, 'utf8'),
-      }));
-      if (files.length === 0) {
-        const text = await github(`${owner}/${repo}`, ref, 'LICENSE');
-        if (!text)
-          fail(`no license found for ${owner}/${repo}, copied into ${where}`);
-        files = [{ label: 'LICENSE', text }];
+  const seen = new Set();
+  const unknown = [];
+  for (const file of [...mainSources].sort()) {
+    const lines = read(file).split('\n');
+    lines.forEach((line, i) => {
+      if (!COPIED_FROM.test(line)) return;
+      const where = `${file}:${i + 1}`;
+      if (skipped.has(file)) {
+        console.error(`notices: skipped ${where}: ${line.trim()}`);
+      } else if (COPIED_CODE[file]?.says.test(line)) {
+        seen.add(file);
+      } else {
+        unknown.push(`${where}: ${line.trim()}`);
       }
-      entries.push({
-        name: `github.com/${owner}/${repo}`,
-        version: path
-          ? `(${path}, copied into ${where})`
-          : `(forked in ${where})`,
-        source: await checkUrl(url),
-        files,
-      });
-      if (local.length) break;
+    });
+  }
+  if (unknown.length) {
+    fail(
+      `add these to COPIED_CODE (or --skip them):\n  ${unknown.join('\n  ')}`
+    );
+  }
+  for (const [file, c] of Object.entries(COPIED_CODE)) {
+    if (!seen.has(file)) fail(`COPIED_CODE: ${file} no longer says ${c.says}`);
+    if (c.covered) continue;
+    let text;
+    let label = 'LICENSE';
+    if (c.license.local) {
+      text = read(c.license.local);
+      label = c.license.local;
+    } else {
+      text = await github(c.license.repo, c.license.ref, 'LICENSE');
+      if (!text) fail(`no LICENSE in ${c.license.repo}@${c.license.ref}`);
     }
+    const comment = read(file)
+      .split('\n')
+      .filter(l => c.says.test(l))
+      .map(l => l.trim());
+    entries.push({
+      name: c.name,
+      version: c.version,
+      source: await checkUrl(c.source),
+      files: [{ label, text }],
+      notices: c.showComment ? [{ label: file, text: comment.join('\n') }] : [],
+    });
   }
   return entries;
 }
@@ -596,6 +761,19 @@ const inDirs = (files, dirs) =>
     ([p]) => dirs.some(d => p.startsWith(`${d}/`)) && /\.(c|h|rb|y)$/.test(p)
   );
 
+// mruby files based on reference code whose notice mruby dropped: the
+// notice from the authors' reference source (checked by hash).
+const MRUBY_REFERENCE_NOTICES = [
+  {
+    file: 'mrbgems/mruby-random/src/mt19937ar.c',
+    says: /mt19937ar\.c - MT Random functions/,
+    url: 'https://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/MT2002/CODES/mt19937ar.c',
+    sha256: '9e446d09e048cadd63d0a39eaa2bdcbd4c8938dfb1848320d33d4c81df59bcf7',
+    label:
+      "mrbgems/mruby-random/src/mt19937ar.c, MT19937 reference code; notice from the authors' mt19937ar.c at https://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/MT2002/CODES/mt19937ar.c",
+  },
+];
+
 async function mrubyEntries() {
   const version = read('vendorlib/go-mruby/Makefile').match(
     /^MRUBY_COMMIT\s*\?=\s*(\S+)/m
@@ -625,24 +803,37 @@ async function mrubyEntries() {
       }
     }
   }
+  const compiled = inDirs(tree, dirs);
+  const notices = sourceNotices(compiled, [license.text]);
+  for (const r of MRUBY_REFERENCE_NOTICES) {
+    if (!compiled.some(([p, t]) => p === r.file && r.says.test(t))) {
+      fail(`mruby ${version}: ${r.file} not compiled or changed`);
+    }
+    const res = await request(r.url);
+    const body = res.ok ? Buffer.from(await res.arrayBuffer()) : null;
+    if (!body || createHash('sha256').update(body).digest('hex') !== r.sha256) {
+      fail(`${r.url} is missing or changed`);
+    }
+    const header = commentBlocks(body.toString('latin1'))[0];
+    notices.push({ label: r.label, text: header.slice(1, -1).join('\n') });
+  }
   const entries = [
     {
       name: 'mruby',
       version,
       source: await checkUrl(`https://github.com/mruby/mruby/tree/${version}`),
       files: [license],
-      notices: sourceNotices(inDirs(tree, dirs), [license.text]),
+      notices,
     },
   ];
 
-  // mrbgems pulled from GitHub by etc/build_config.rb (default branch, unpinned).
+  // mrbgems pulled from GitHub by etc/build_config.rb: the default branch,
+  // as of the release date.
   for (const m of config.matchAll(
     /^\s*conf\.gem\s+:github\s*=>\s*'([^']+)'/gm
   )) {
     const repo = m[1];
-    const commit = JSON.parse(
-      await fetchText(`https://api.github.com/repos/${repo}/commits/HEAD`)
-    ).sha;
+    const commit = await commitAtRelease(repo);
     const gem = await tarball(
       `https://codeload.github.com/${repo}/tar.gz/${commit}`
     );
@@ -678,8 +869,8 @@ async function mrubyEntries() {
 
 // --- Admin UI assets ------------------------------------------------------------------
 
-// Icon sets whose drawings were copied into the admin UI. A set is listed
-// only if the upstream drawing of every icon named here appears verbatim in
+// Icon sets whose drawings were copied into the admin UI. The run stops
+// unless the upstream drawing of every icon named here appears verbatim in
 // the UI files.
 const ICON_SETS = [
   {
@@ -733,9 +924,8 @@ async function iconEntries(uiText) {
         );
       }
     }
-    if (found.length === 0) continue;
     if (found.length < set.icons.length) {
-      fail(`${set.name}: only ${found.join(', ')} match the admin UI`);
+      fail(`${set.name}: only [${found.join(', ')}] match the admin UI`);
     }
     const files = [];
     for (const [ref, path] of set.licenses) {
@@ -773,37 +963,35 @@ async function adminUiEntries() {
     const version = bundle.match(
       new RegExp(`${global}[^;]*?\\.push\\("([^"]+)"\\)`)
     )?.[1];
-    if (version) {
-      entries.push({
-        name: pkg,
-        version,
-        ...(await npmPackage(pkg, version, ['LICENSE'])),
-      });
-    }
-  }
-  const minireset = bundle.match(/minireset\.css v([\d.]+)/)?.[1];
-  if (minireset) {
+    if (!version) fail(`${pkg} version not found in the admin UI bundle`);
     entries.push({
-      name: 'minireset.css',
-      version: minireset,
-      ...(await npmPackage('minireset.css', minireset, ['LICENSE'])),
+      name: pkg,
+      version,
+      ...(await npmPackage(pkg, version, ['LICENSE'])),
     });
   }
+  const minireset = bundle.match(/minireset\.css v([\d.]+)/)?.[1];
+  if (!minireset)
+    fail('minireset.css version not found in the admin UI bundle');
+  entries.push({
+    name: 'minireset.css',
+    version: minireset,
+    ...(await npmPackage('minireset.css', minireset, ['LICENSE'])),
+  });
 
   const wf = read('.github/workflows/pro-release-binaries.yml');
   const tailwind = wf.match(
     /tailwindcss\/releases\/download\/v([\d.]+)\//
   )?.[1];
-  if (tailwind) {
-    entries.push({
-      name: 'tailwindcss',
-      version: tailwind,
-      ...(await npmPackage('tailwindcss', tailwind, [
-        'LICENSE',
-        'lib/css/LICENSE',
-      ])),
-    });
-  }
+  if (!tailwind) fail('Tailwind CSS version not found in the release workflow');
+  entries.push({
+    name: 'tailwindcss',
+    version: tailwind,
+    ...(await npmPackage('tailwindcss', tailwind, [
+      'LICENSE',
+      'lib/css/LICENSE',
+    ])),
+  });
 
   const ui = readdirSync(join(pro, 'admin/ui'))
     .filter(f => f.endsWith('.html'))

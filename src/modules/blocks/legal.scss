@@ -114,8 +114,9 @@ $className: 'legal';
     }
   }
 
-  // On mobile, long runs of spaces, URLs, module versions (the h3 above each
-  // text) and file paths still wrap.
+  // Long unbroken strings (runs of spaces, URLs, module versions in the h3
+  // above each text, file paths) may break anywhere instead of overflowing
+  // narrow screens.
   h3,
   p,
   code.license {
