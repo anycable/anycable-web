@@ -106,7 +106,7 @@ Ramp to 1M connections at 200/sec, hold 2 minutes. AnyCable Pro is the lightest 
 | AnyCable OSS      | 100%      | 4 ms   | 15 ms  |
 | AnyCable Pro      | 100%      | 4 ms   | 12 ms  |
 
-All five sustain 100% delivery. AnyCable Pro leads p99 (12 ms) ahead of uWS (177 ms) and the Socket.io family (1.4-2.5 s). With 40 concurrent publishers, anycable-go fans work across cores; a single Node event loop serializes. AnyCable Pro's edge is memory + embedded broker, but at this load it also leads on raw msg/sec.
+All five sustain 100% delivery. AnyCable Pro leads p99 (12 ms) ahead of uWS (177 ms) and the Socket.io family (1.4-2.5 s). With 40 concurrent publishers, anycable-go fans work across cores; a single Node event loop serializes. AnyCable Pro's edge is memory and a Redis- or Valkey-backed cluster, but at this load it also leads on raw msg/sec.
 
 ### Whispers (client-to-client without backend hop)
 
@@ -228,7 +228,7 @@ Yes. Message ordering and durable streams are exactly what token streaming needs
 
 ### What backends can use AnyCable?
 
-Any. Anycable-go is a standalone server with an HTTP broadcast API; your app pushes messages over plain HTTP. Node.js, Laravel, FastAPI, Django, Go, Elixir, anything that can issue an HTTP POST works. There is no language SDK requirement.
+Any. AnyCable-Go is a standalone server with an HTTP broadcast API; your app pushes messages over plain HTTP. Node.js, Laravel, FastAPI, Django, Go, Elixir, anything that can issue an HTTP POST works. There is no language SDK requirement.
 
 ### Can I self-host AnyCable for HIPAA / SOC2 compliance?
 
@@ -236,7 +236,7 @@ Yes. anycable-go runs entirely on your infrastructure: no data flows through thi
 
 ### Is AnyCable open source?
 
-Yes, MIT-licensed since 2017. anycable/anycable on GitHub. A commercial Pro tier adds a Redis-backed broker for cluster-wide history, binary formats, long polling, OCPP, Apollo GraphQL and priority support.
+Yes, MIT-licensed since 2016. anycable/anycable on GitHub. A commercial Pro tier adds a Redis- or Valkey-backed cluster with shared history and presence, binary formats, long polling, OCPP, Apollo GraphQL and priority support.
 
 ### Is there a managed (hosted) AnyCable?
 
