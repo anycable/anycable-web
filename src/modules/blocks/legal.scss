@@ -97,4 +97,16 @@ $className: 'legal';
   b {
     font-weight: 700;
   }
+
+  // Third-party license texts on /notice are reproduced verbatim, so keep
+  // their line breaks and indentation. On mobile, long runs of spaces, URLs
+  // and module versions (the h3 above each text) still wrap.
+  code.license {
+    white-space: break-spaces;
+  }
+
+  h3,
+  code.license {
+    overflow-wrap: anywhere;
+  }
 }
