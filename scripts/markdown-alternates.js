@@ -80,6 +80,17 @@ for (const file of fg.sync("**/index.html", { cwd: dist })) {
   root.querySelectorAll("a[href]").forEach(a => a.setAttribute("href", absolute(a.getAttribute("href"), pageUrl)))
   root.querySelectorAll("img[src]").forEach(img => img.setAttribute("src", absolute(img.getAttribute("src"), pageUrl)))
 
+  // Verbatim license texts (/notice) become fenced blocks. Turndown collapses
+  // whitespace outside <pre>, so each text is swapped for a placeholder here
+  // and put back after the cleanup below.
+  const verbatim = []
+  root.querySelectorAll("code.license").forEach(code => {
+    const text = code.textContent.replace(/[ \t]+$/gm, "").replace(/^\n+|\n+$/g, "")
+    const fence = "`".repeat(Math.max(3, ...(text.match(/`+/g) || []).map(m => m.length + 1)))
+    verbatim.push(`${fence}text\n${text}\n${fence}`)
+    code.replaceWith(doc.createTextNode(`VERBATIMBLOCK${verbatim.length - 1}`))
+  })
+
   let markdown = turndown.turndown(root.innerHTML)
 
   if (!root.querySelector("h1")) {
@@ -90,6 +101,7 @@ for (const file of fg.sync("**/index.html", { cwd: dist })) {
   }
 
   markdown = markdown.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim() + "\n"
+  markdown = markdown.replace(/^VERBATIMBLOCK(\d+)$/gm, (_m, i) => verbatim[Number(i)])
   writeFileSync(htmlPath.replace(/\.html$/, ".md"), markdown)
 
   const link = `<link rel="alternate" type="text/markdown" href="${path}index.md">`
