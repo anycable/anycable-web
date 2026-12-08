@@ -115,9 +115,11 @@ const github = (repo, ref, file) =>
 const proVersion = read('version/version.go').match(/version = "([^"]+)"/)?.[1];
 if (!proVersion) fail('version not found in version/version.go');
 
-// The release date, from the open-source changelog in the Pro tree. Code
-// taken from a default branch (mrbgems, copied files) is pinned to the
-// branch's last commit on that day.
+// The release date, from the open-source changelog in the Pro tree. The
+// mrbgems the build takes from a default branch, and the repositories whose
+// LICENSE a notice names without a pinned revision, are read at the branch's
+// last commit on that day. Code copied into the Pro tree is pinned in
+// COPIED_CODE.
 const releaseDate = read('CHANGELOG.md').match(
   new RegExp(
     `^## ${proVersion.replace(/\./g, '\\.')} \\((\\d{4}-\\d{2}-\\d{2})\\)`,
@@ -649,13 +651,12 @@ const COPIED_CODE = {
   'utils/queue.go': {
     says: /Inspired by Centrifugo/,
     name: 'github.com/centrifugal/centrifuge',
-    // utils/queue.go shares most of its lines with internal/queue/queue.go;
-    // v0.35.0 is the earliest release whose file is closest to it. The
-    // LICENSE is the same in every release since July 2023.
-    version: 'v0.35.0 (internal/queue/queue.go, adapted in utils/queue.go)',
+    // utils/queue.go was adapted from internal/queue/queue.go as of v0.34.4,
+    // the last release before the code was copied (March 2025).
+    version: 'v0.34.4 (internal/queue/queue.go, adapted in utils/queue.go)',
     source:
-      'https://github.com/centrifugal/centrifuge/blob/v0.35.0/internal/queue/queue.go',
-    license: { repo: 'centrifugal/centrifuge', ref: 'v0.35.0' },
+      'https://github.com/centrifugal/centrifuge/blob/v0.34.4/internal/queue/queue.go',
+    license: { repo: 'centrifugal/centrifuge', ref: 'v0.34.4' },
     // The comment also credits the code Centrifugo's queue is based on.
     showComment: true,
   },
