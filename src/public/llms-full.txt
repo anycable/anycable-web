@@ -35,7 +35,7 @@ The Go server stays up during application deploys, so WebSocket connections are 
 
 ## Benchmark methodology
 
-The benchmarks behind [anycable.io/compare/nodejs-websocket](https://anycable.io/compare/nodejs-websocket) compare five configurations on the same hardware:
+The benchmarks behind [anycable.io/compare/nodejs-websocket](https://anycable.io/compare/nodejs-websocket/) compare five configurations on the same hardware:
 
 - **Default Socket.io**: `socket.io` 4.x, no Connection State Recovery, single-instance in-memory.
 - **Socket.io + CSR**: same Socket.io version with `connectionStateRecovery` opt-in, in-memory adapter.
@@ -53,7 +53,7 @@ Three architectural rules:
 
 ### Jitter test (delivery under WiFi-drop simulation)
 
-Every client's TCP socket is force-closed every ~15 seconds (terminate, not graceful close, to mimic real WiFi drops). The runner then waits ~2 seconds before the client's first reconnect attempt completes. Default Socket.io is floored to that 2 s minimum via `MIN_OFFLINE_MS` so all four configurations face the same disruption shape; the other libraries' reconnect backoff naturally sits at 2 s.
+Every client's TCP socket is force-closed every ~15 seconds (a hard terminate, to mimic real WiFi drops). The runner then waits ~2 seconds before the client's first reconnect attempt completes. Default Socket.io is floored to that 2 s minimum via `MIN_OFFLINE_MS` so all five configurations face the same disruption shape; the other libraries' reconnect backoff naturally sits at 2 s.
 
 10K subscribers, 120 broadcasts at 500 ms intervals, 160 s test:
 
@@ -306,7 +306,7 @@ For the methodology in narrative form, including the traps we walked into and wh
 - Blog: https://blog.anycable.io
 - Pricing: https://anycable.io/#pricing
 - Customers: https://anycable.io/#customers
-- Compare: AnyCable vs Socket.io (with benchmarks): https://anycable.io/compare/nodejs-websocket
+- Compare: AnyCable vs Socket.io (with benchmarks): https://anycable.io/compare/nodejs-websocket/
 - Bench source for the Socket.io comparison: https://github.com/anycable/nodejs-websocket-bench
 - Laravel SDK: https://docs.anycable.io/guides/laravel
 - JavaScript client: https://github.com/anycable/anycable-client
