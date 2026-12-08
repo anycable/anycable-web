@@ -8,9 +8,15 @@ p.
   The licenses that apply to these third-party resources are provided below. Please be aware that when
   using AnyCable Pro, these third-party resources are under the protection of their respective license.
 
+p.
+  This list covers the anycable-go binaries of AnyCable Pro v1.6.22 and was generated from that release;
+  the packages in the Docker base images and the anycable-thruster binaries are not covered by it.
+
 hr
 
 h3 @lit/reactive-element 2.0.4
+
+p Source: #[a(href="https://github.com/lit/lit/tree/b4e3c0ef472b89aee09c1ecf194e2bbb9b1441f7/packages/reactive-element") https://github.com/lit/lit/tree/b4e3c0ef472b89aee09c1ecf194e2bbb9b1441f7/packages/reactive-element]
 
 p
   -
@@ -48,6 +54,8 @@ p
 
 h3 github.com/andybalholm/brotli v1.2.6
 
+p Source: #[a(href="https://github.com/andybalholm/brotli/tree/v1.2.6") https://github.com/andybalholm/brotli/tree/v1.2.6] (unmodified)
+
 p
   -
     var license = `
@@ -74,6 +82,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 github.com/antithesishq/antithesis-sdk-go v0.8.0
+
+p Source: #[a(href="https://github.com/antithesishq/antithesis-sdk-go/tree/v0.8.0") https://github.com/antithesishq/antithesis-sdk-go/tree/v0.8.0] (unmodified)
 
 p
   -
@@ -102,7 +112,41 @@ p
     `
   code.license= license.slice(1, -1)
 
+h3 github.com/anycable/anycable v1.6.22 (the open-source AnyCable server that AnyCable Pro is built on)
+
+p Source: #[a(href="https://github.com/anycable/anycable/tree/v1.6.22") https://github.com/anycable/anycable/tree/v1.6.22]
+
+p MIT-LICENSE
+
+p
+  -
+    var license = `
+    Copyright 2016-2026 Vladimir Dementyev
+
+    Permission is hereby granted, free of charge, to any person obtaining
+    a copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to
+    the following conditions:
+
+    The above copyright notice and this permission notice shall be
+    included in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+    NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+    LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+    OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+    WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+    `
+  code.license= license.slice(1, -1)
+
 h3 github.com/BurntSushi/toml v1.6.0
+
+p Source: #[a(href="https://github.com/BurntSushi/toml/tree/v1.6.0") https://github.com/BurntSushi/toml/tree/v1.6.0] (unmodified)
 
 p
   -
@@ -131,7 +175,24 @@ p
     `
   code.license= license.slice(1, -1)
 
+p Notices in source files:
+
+p type_fields.go
+
+p
+  -
+    var license = `
+    // Struct field handling is adapted from code in encoding/json:
+    //
+    // Copyright 2010 The Go Authors.  All rights reserved.
+    // Use of this source code is governed by a BSD-style
+    // license that can be found in the Go distribution.
+    `
+  code.license= license.slice(1, -1)
+
 h3 github.com/cpuguy83/go-md2man/v2 v2.0.7
+
+p Source: #[a(href="https://github.com/cpuguy83/go-md2man/tree/v2.0.7") https://github.com/cpuguy83/go-md2man/tree/v2.0.7] (unmodified)
 
 p
   -
@@ -162,6 +223,8 @@ p
 
 h3 github.com/fullstorydev/grpchan v1.1.2
 
+p Source: #[a(href="https://github.com/fullstorydev/grpchan/tree/v1.1.2") https://github.com/fullstorydev/grpchan/tree/v1.1.2] (unmodified)
+
 p
   -
     var license = `
@@ -191,6 +254,8 @@ p
 
 h3 github.com/getsentry/sentry-go v0.30.0
 
+p Source: #[a(href="https://github.com/getsentry/sentry-go/tree/v0.30.0") https://github.com/getsentry/sentry-go/tree/v0.30.0] (unmodified)
+
 p
   -
     var license = `
@@ -218,7 +283,57 @@ p
     `
   code.license= license.slice(1, -1)
 
+p Notices in source files:
+
+p internal/otel/baggage/baggage.go
+
+p
+  -
+    var license = `
+    // Adapted from https://github.com/open-telemetry/opentelemetry-go/blob/c21b6b6bb31a2f74edd06e262f1690f3f6ea3d5c/baggage/baggage.go
+    //
+    // Copyright The OpenTelemetry Authors
+    //
+    // Licensed under the Apache License, Version 2.0 (the "License");
+    // you may not use this file except in compliance with the License.
+    // You may obtain a copy of the License at
+    //
+    //     http://www.apache.org/licenses/LICENSE-2.0
+    //
+    // Unless required by applicable law or agreed to in writing, software
+    // distributed under the License is distributed on an "AS IS" BASIS,
+    // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    // See the License for the specific language governing permissions and
+    // limitations under the License.
+    `
+  code.license= license.slice(1, -1)
+
+p internal/otel/baggage/internal/baggage/baggage.go
+
+p
+  -
+    var license = `
+    // Adapted from https://github.com/open-telemetry/opentelemetry-go/blob/c21b6b6bb31a2f74edd06e262f1690f3f6ea3d5c/internal/baggage/baggage.go
+    //
+    // Copyright The OpenTelemetry Authors
+    //
+    // Licensed under the Apache License, Version 2.0 (the "License");
+    // you may not use this file except in compliance with the License.
+    // You may obtain a copy of the License at
+    //
+    //     http://www.apache.org/licenses/LICENSE-2.0
+    //
+    // Unless required by applicable law or agreed to in writing, software
+    // distributed under the License is distributed on an "AS IS" BASIS,
+    // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    // See the License for the specific language governing permissions and
+    // limitations under the License.
+    `
+  code.license= license.slice(1, -1)
+
 h3 github.com/go-chi/chi/v5 v5.5.0
+
+p Source: #[a(href="https://github.com/go-chi/chi/tree/v5.5.0") https://github.com/go-chi/chi/tree/v5.5.0] (unmodified)
 
 p
   -
@@ -246,7 +361,50 @@ p
     `
   code.license= license.slice(1, -1)
 
+p Notices in source files:
+
+p tree.go
+
+p
+  -
+    var license = `
+    // Radix tree implementation below is a based on the original work by
+    // Armon Dadgar in https://github.com/armon/go-radix/blob/master/radix.go
+    // (MIT licensed). It's been heavily modified for use as a HTTP routing tree.
+    `
+  code.license= license.slice(1, -1)
+
+p LICENSE of github.com/armon/go-radix at 54df44f, the license named in tree.go
+
+p
+  -
+    var license = `
+    The MIT License (MIT)
+
+    Copyright (c) 2014 Armon Dadgar
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy of
+    this software and associated documentation files (the "Software"), to deal in
+    the Software without restriction, including without limitation the rights to
+    use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+    the Software, and to permit persons to whom the Software is furnished to do so,
+    subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+    FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+    COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+    IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+    CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+    `
+  code.license= license.slice(1, -1)
+
 h3 github.com/gobwas/httphead v0.1.0
+
+p Source: #[a(href="https://github.com/gobwas/httphead/tree/v0.1.0") https://github.com/gobwas/httphead/tree/v0.1.0] (unmodified)
 
 p
   -
@@ -277,6 +435,8 @@ p
 
 h3 github.com/gobwas/pool v0.2.1
 
+p Source: #[a(href="https://github.com/gobwas/pool/tree/v0.2.1") https://github.com/gobwas/pool/tree/v0.2.1] (unmodified)
+
 p
   -
     var license = `
@@ -306,6 +466,8 @@ p
 
 h3 github.com/gobwas/ws v1.4.0
 
+p Source: #[a(href="https://github.com/gobwas/ws/tree/v1.4.0") https://github.com/gobwas/ws/tree/v1.4.0] (unmodified)
+
 p
   -
     var license = `
@@ -333,7 +495,38 @@ p
     `
   code.license= license.slice(1, -1)
 
+p Notices in source files:
+
+p wsutil/utf8.go
+
+p
+  -
+    var license = `
+    // Copyright (c) 2008-2009 Bjoern Hoehrmann <bjoern@hoehrmann.de>
+    //
+    // Permission is hereby granted, free of charge, to any person obtaining a copy
+    // of this software and associated documentation files (the "Software"), to
+    // deal in the Software without restriction, including without limitation the
+    // rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+    // sell copies of the Software, and to permit persons to whom the Software is
+    // furnished to do so, subject to the following conditions:
+    //
+    // The above copyright notice and this permission notice shall be included in
+    // all copies or substantial portions of the Software.
+    //
+    // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    // FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+    // IN THE SOFTWARE.
+    `
+  code.license= license.slice(1, -1)
+
 h3 github.com/gobwas/ws-examples (src/gopool/pool.go, copied into utils/gopool.go)
+
+p Source: #[a(href="https://github.com/gobwas/ws-examples/blob/master/src/gopool/pool.go") https://github.com/gobwas/ws-examples/blob/master/src/gopool/pool.go]
 
 p
   -
@@ -364,6 +557,8 @@ p
 
 h3 github.com/goccy/go-json v0.11.2
 
+p Source: #[a(href="https://github.com/goccy/go-json/tree/v0.11.2") https://github.com/goccy/go-json/tree/v0.11.2] (unmodified)
+
 p
   -
     var license = `
@@ -391,7 +586,38 @@ p
     `
   code.license= license.slice(1, -1)
 
+p Notices in source files:
+
+p internal/encoder/int.go, internal/encoder/string.go
+
+p
+  -
+    var license = `
+    // Copyright (c) 2019 Segment.io, Inc.
+    //
+    // Permission is hereby granted, free of charge, to any person obtaining a copy
+    // of this software and associated documentation files (the "Software"), to deal
+    // in the Software without restriction, including without limitation the rights
+    // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    // copies of the Software, and to permit persons to whom the Software is
+    // furnished to do so, subject to the following conditions:
+    //
+    // The above copyright notice and this permission notice shall be included in all
+    // copies or substantial portions of the Software.
+    //
+    // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    // SOFTWARE.
+    `
+  code.license= license.slice(1, -1)
+
 h3 github.com/golang-jwt/jwt/v5 v5.3.1
+
+p Source: #[a(href="https://github.com/golang-jwt/jwt/tree/v5.3.1") https://github.com/golang-jwt/jwt/tree/v5.3.1] (unmodified)
 
 p
   -
@@ -408,6 +634,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 github.com/golang/protobuf v1.5.4
+
+p Source: #[a(href="https://github.com/golang/protobuf/tree/v1.5.4") https://github.com/golang/protobuf/tree/v1.5.4] (unmodified)
 
 p
   -
@@ -444,6 +672,8 @@ p
 
 h3 github.com/google/uuid v1.6.0
 
+p Source: #[a(href="https://github.com/google/uuid/tree/v1.6.0") https://github.com/google/uuid/tree/v1.6.0] (unmodified)
+
 p
   -
     var license = `
@@ -479,6 +709,8 @@ p
 
 h3 github.com/gorilla/websocket v1.5.3
 
+p Source: #[a(href="https://github.com/gorilla/websocket/tree/v1.5.3") https://github.com/gorilla/websocket/tree/v1.5.3] (unmodified)
+
 p
   -
     var license = `
@@ -508,6 +740,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 github.com/hashicorp/golang-lru/v2 v2.0.7
+
+p Source: #[a(href="https://github.com/hashicorp/golang-lru/tree/v2.0.7") https://github.com/hashicorp/golang-lru/tree/v2.0.7] (unmodified)
 
 p LICENSE
 
@@ -920,6 +1154,8 @@ p
 
 h3 github.com/hofstadter-io/cinful v1.0.0
 
+p Source: #[a(href="https://github.com/hofstadter-io/cinful/tree/v1.0.0") https://github.com/hofstadter-io/cinful/tree/v1.0.0] (unmodified)
+
 p
   -
     var license = `
@@ -954,6 +1190,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 github.com/jhump/protoreflect v1.19.0
+
+p Source: #[a(href="https://github.com/jhump/protoreflect/tree/v1.19.0") https://github.com/jhump/protoreflect/tree/v1.19.0] (unmodified)
 
 p
   -
@@ -1164,6 +1402,8 @@ p
 
 h3 github.com/jhump/protoreflect/v2 v2.0.0
 
+p Source: #[a(href="https://github.com/jhump/protoreflect/tree/v2.0.0") https://github.com/jhump/protoreflect/tree/v2.0.0] (unmodified)
+
 p
   -
     var license = `
@@ -1373,6 +1613,8 @@ p
 
 h3 github.com/joomcode/errorx v1.2.0
 
+p Source: #[a(href="https://github.com/joomcode/errorx/tree/v1.2.0") https://github.com/joomcode/errorx/tree/v1.2.0] (unmodified)
+
 p
   -
     var license = `
@@ -1401,6 +1643,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 github.com/klauspost/compress v1.20.3
+
+p Source: #[a(href="https://github.com/klauspost/compress/tree/v1.20.3") https://github.com/klauspost/compress/tree/v1.20.3] (unmodified)
 
 p LICENSE
 
@@ -1815,7 +2059,34 @@ p
     `
   code.license= license.slice(1, -1)
 
+p Notices in source files:
+
+p fse/bitreader.go, fse/bitwriter.go, fse/bytereader.go, fse/compress.go, fse/fse.go, huff0/bitreader.go, huff0/bitwriter.go, zstd/bitwriter.go
+
+p
+  -
+    var license = `
+    // Copyright 2018 Klaus Post. All rights reserved.
+    // Use of this source code is governed by a BSD-style
+    // license that can be found in the LICENSE file.
+    // Based on work Copyright (c) 2013, Yann Collet, released under BSD License.
+    `
+  code.license= license.slice(1, -1)
+
+p zstd/bitreader.go, zstd/blockdec.go, zstd/blockenc.go, zstd/bytebuf.go, zstd/bytereader.go, zstd/decoder.go, zstd/decoder_options.go, zstd/enc_best.go, zstd/enc_better.go, zstd/enc_dfast.go, zstd/enc_fast.go, zstd/enc_jobs.go, zstd/encoder.go, zstd/framedec.go, zstd/frameenc.go, zstd/fse_decoder.go, zstd/fse_encoder.go, zstd/fse_predefined.go, zstd/hash.go, zstd/history.go, zstd/seqdec.go, zstd/seqenc.go, zstd/snappy.go
+
+p
+  -
+    var license = `
+    // Copyright 2019+ Klaus Post. All rights reserved.
+    // License information can be found in the LICENSE file.
+    // Based on work by Yann Collet, released under BSD License.
+    `
+  code.license= license.slice(1, -1)
+
 h3 github.com/lmittmann/tint v1.2.1
+
+p Source: #[a(href="https://github.com/lmittmann/tint/tree/v1.2.1") https://github.com/lmittmann/tint/tree/v1.2.1] (unmodified)
 
 p
   -
@@ -1846,6 +2117,10 @@ p
 
 h3 github.com/mailru/easygo (forked in netpoll/)
 
+p Source: #[a(href="https://github.com/mailru/easygo") https://github.com/mailru/easygo]
+
+p netpoll/LICENSE
+
 p
   -
     var license = `
@@ -1860,6 +2135,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 github.com/matoous/go-nanoid v1.5.1
+
+p Source: #[a(href="https://github.com/matoous/go-nanoid/tree/v1.5.1") https://github.com/matoous/go-nanoid/tree/v1.5.1] (unmodified)
 
 p
   -
@@ -1890,6 +2167,8 @@ p
 
 h3 github.com/mattn/go-isatty v0.0.24
 
+p Source: #[a(href="https://github.com/mattn/go-isatty/tree/v0.0.24") https://github.com/mattn/go-isatty/tree/v0.0.24] (unmodified)
+
 p
   -
     var license = `
@@ -1906,6 +2185,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 github.com/minio/highwayhash v1.0.4
+
+p Source: #[a(href="https://github.com/minio/highwayhash/tree/v1.0.4") https://github.com/minio/highwayhash/tree/v1.0.4] (unmodified)
 
 p
   -
@@ -2114,7 +2395,9 @@ p
     `
   code.license= license.slice(1, -1)
 
-h3 github.com/mitchellh/go-mruby v0.0.0-20200315023956-207cedc21542 (vendored fork in ./vendorlib/go-mruby)
+h3 github.com/mitchellh/go-mruby v0.0.0-20200315023956-207cedc21542 (vendored copy in ./vendorlib/go-mruby)
+
+p Source: #[a(href="https://github.com/mitchellh/go-mruby/tree/207cedc21542") https://github.com/mitchellh/go-mruby/tree/207cedc21542]
 
 p
   -
@@ -2144,6 +2427,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 github.com/nats-io/jwt/v2 v2.8.2
+
+p Source: #[a(href="https://github.com/nats-io/jwt/tree/v2.8.2") https://github.com/nats-io/jwt/tree/v2.8.2] (unmodified)
 
 p
   -
@@ -2354,6 +2639,8 @@ p
 
 h3 github.com/nats-io/nats-server/v2 v2.15.1
 
+p Source: #[a(href="https://github.com/nats-io/nats-server/tree/v2.15.1") https://github.com/nats-io/nats-server/tree/v2.15.1] (unmodified)
+
 p
   -
     var license = `
@@ -2561,7 +2848,90 @@ p
     `
   code.license= license.slice(1, -1)
 
+p Notices in source files:
+
+p internal/ldap/dn.go
+
+p
+  -
+    var license = `
+    // Copyright (c) 2011-2015 Michael Mitton (mmitton@gmail.com)
+    // Portions copyright (c) 2015-2016 go-ldap Authors
+    `
+  code.license= license.slice(1, -1)
+
+p server/cron.go
+
+p
+  -
+    var license = `
+    // Based on code from https://github.com/robfig/cron
+    // Copyright (C) 2012 Rob Figueiredo
+    // All Rights Reserved.
+    //
+    // MIT LICENSE
+    //
+    // Permission is hereby granted, free of charge, to any person obtaining a copy of
+    // this software and associated documentation files (the "Software"), to deal in
+    // the Software without restriction, including without limitation the rights to
+    // use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+    // the Software, and to permit persons to whom the Software is furnished to do so,
+    // subject to the following conditions:
+    //
+    // The above copyright notice and this permission notice shall be included in all
+    // copies or substantial portions of the Software.
+    //
+    // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+    // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+    // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+    // IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+    // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+    `
+  code.license= license.slice(1, -1)
+
+p server/util.go
+
+p
+  -
+    var license = `
+    // This function was copied from the github.com/dustin/go-humanize
+    // package (MIT License) and is Copyright Dustin Sallings <dustin@spy.net>
+    `
+  code.license= license.slice(1, -1)
+
+p LICENSE of github.com/dustin/go-humanize at 056ccdc, the license named in server/util.go
+
+p
+  -
+    var license = `
+    Copyright (c) 2005-2008  Dustin Sallings <dustin@spy.net>
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+    <http://www.opensource.org/licenses/mit-license.php>
+    `
+  code.license= license.slice(1, -1)
+
 h3 github.com/nats-io/nats.go v1.55.0
+
+p Source: #[a(href="https://github.com/nats-io/nats.go/tree/v1.55.0") https://github.com/nats-io/nats.go/tree/v1.55.0] (unmodified)
 
 p
   -
@@ -2772,6 +3142,8 @@ p
 
 h3 github.com/nats-io/nkeys v0.4.16
 
+p Source: #[a(href="https://github.com/nats-io/nkeys/tree/v0.4.16") https://github.com/nats-io/nkeys/tree/v0.4.16] (unmodified)
+
 p
   -
     var license = `
@@ -2980,6 +3352,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 github.com/nats-io/nuid v1.0.1
+
+p Source: #[a(href="https://github.com/nats-io/nuid/tree/v1.0.1") https://github.com/nats-io/nuid/tree/v1.0.1] (unmodified)
 
 p
   -
@@ -3190,6 +3564,8 @@ p
 
 h3 github.com/posthog/posthog-go v1.35.0
 
+p Source: #[a(href="https://github.com/posthog/posthog-go/tree/v1.35.0") https://github.com/posthog/posthog-go/tree/v1.35.0] (unmodified)
+
 p
   -
     var license = `
@@ -3220,6 +3596,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 github.com/redis/rueidis v1.0.80
+
+p Source: #[a(href="https://github.com/redis/rueidis/tree/v1.0.80") https://github.com/redis/rueidis/tree/v1.0.80] (unmodified)
 
 p LICENSE
 
@@ -3440,7 +3818,45 @@ p
     `
   code.license= license.slice(1, -1)
 
+p Notices in source files:
+
+p internal/cmds/slot.go
+
+p
+  -
+    var license = `
+     * Copyright 2001-2010 Georges Menie (www.menie.org)
+     * Copyright 2010 Salvatore Sanfilippo (adapted to Redis coding style)
+     * All rights reserved.
+     * Redistribution and use in source and binary forms, with or without
+     * modification, are permitted provided that the following conditions are met:
+     *
+     *     * Redistributions of source code must retain the above copyright
+     *       notice, this list of conditions and the following disclaimer.
+     *     * Redistributions in binary form must reproduce the above copyright
+     *       notice, this list of conditions and the following disclaimer in the
+     *       documentation and/or other materials provided with the distribution.
+     *     * Neither the name of the University of California, Berkeley nor the
+     *       names of its contributors may be used to endorse or promote products
+     *       derived from this software without specific prior written permission.
+     *
+     * THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS \`\`AS IS'' AND ANY
+     * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+     * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+     * DISCLAIMED. IN NO EVENT SHALL THE REGENTS AND CONTRIBUTORS BE LIABLE FOR ANY
+     * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+     * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+     * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+     * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+     * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+     * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+     */
+    `
+  code.license= license.slice(1, -1)
+
 h3 github.com/russross/blackfriday/v2 v2.1.0
+
+p Source: #[a(href="https://github.com/russross/blackfriday/tree/v2.1.0") https://github.com/russross/blackfriday/tree/v2.1.0] (unmodified)
 
 p
   -
@@ -3479,6 +3895,8 @@ p
 
 h3 github.com/smira/go-statsd v1.3.4
 
+p Source: #[a(href="https://github.com/smira/go-statsd/tree/v1.3.4") https://github.com/smira/go-statsd/tree/v1.3.4] (unmodified)
+
 p
   -
     var license = `
@@ -3510,6 +3928,8 @@ p
 
 h3 github.com/sony/gobreaker v1.0.0
 
+p Source: #[a(href="https://github.com/sony/gobreaker/tree/v1.0.0") https://github.com/sony/gobreaker/tree/v1.0.0] (unmodified)
+
 p
   -
     var license = `
@@ -3539,6 +3959,8 @@ p
 
 h3 github.com/urfave/cli/v2 v2.27.7
 
+p Source: #[a(href="https://github.com/urfave/cli/tree/v2.27.7") https://github.com/urfave/cli/tree/v2.27.7] (unmodified)
+
 p
   -
     var license = `
@@ -3566,7 +3988,46 @@ p
     `
   code.license= license.slice(1, -1)
 
+p Notices in source files:
+
+p sliceflag.go
+
+p
+  -
+    var license = `
+    			https://cs.opensource.google/go/go/+/refs/tags/go1.18.3:src/flag/flag.go;drc=2580d0e08d5e9f979b943758d3c49877fb2324cb;l=453
+
+    			Copyright (c) 2009 The Go Authors. All rights reserved.
+    			Redistribution and use in source and binary forms, with or without
+    			modification, are permitted provided that the following conditions are
+    			met:
+    			   * Redistributions of source code must retain the above copyright
+    			notice, this list of conditions and the following disclaimer.
+    			   * Redistributions in binary form must reproduce the above
+    			copyright notice, this list of conditions and the following disclaimer
+    			in the documentation and/or other materials provided with the
+    			distribution.
+    			   * Neither the name of Google Inc. nor the names of its
+    			contributors may be used to endorse or promote products derived from
+    			this software without specific prior written permission.
+    			THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+    			"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    			LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+    			A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+    			OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    			SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+    			LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+    			DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+    			THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+    			(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    			OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    		*/
+    `
+  code.license= license.slice(1, -1)
+
 h3 github.com/vmihailenco/msgpack/v5 v5.4.1
+
+p Source: #[a(href="https://github.com/vmihailenco/msgpack/tree/v5.4.1") https://github.com/vmihailenco/msgpack/tree/v5.4.1] (unmodified)
 
 p
   -
@@ -3601,6 +4062,8 @@ p
 
 h3 github.com/vmihailenco/tagparser/v2 v2.0.0
 
+p Source: #[a(href="https://github.com/vmihailenco/tagparser/tree/v2.0.0") https://github.com/vmihailenco/tagparser/tree/v2.0.0] (unmodified)
+
 p
   -
     var license = `
@@ -3634,6 +4097,8 @@ p
 
 h3 github.com/xrash/smetrics v0.0.0-20261013231157-39c47d93efba
 
+p Source: #[a(href="https://github.com/xrash/smetrics/tree/39c47d93efba") https://github.com/xrash/smetrics/tree/39c47d93efba] (unmodified)
+
 p
   -
     var license = `
@@ -3662,6 +4127,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 Go standard library and runtime go1.27.3
+
+p Source: #[a(href="https://github.com/golang/go/tree/go1.27.3") https://github.com/golang/go/tree/go1.27.3]
 
 p
   -
@@ -3698,6 +4165,8 @@ p
 
 h3 go.uber.org/automaxprocs v1.6.0
 
+p Source: #[a(href="https://github.com/uber-go/automaxprocs/tree/v1.6.0") https://github.com/uber-go/automaxprocs/tree/v1.6.0] (unmodified)
+
 p
   -
     var license = `
@@ -3724,6 +4193,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 golang.org/x/crypto v0.58.0
+
+p Source: #[a(href="https://github.com/golang/crypto/tree/v0.58.0") https://github.com/golang/crypto/tree/v0.58.0] (unmodified)
 
 p
   -
@@ -3760,6 +4231,8 @@ p
 
 h3 golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e
 
+p Source: #[a(href="https://github.com/golang/exp/tree/f0251eb4aa3e") https://github.com/golang/exp/tree/f0251eb4aa3e] (unmodified)
+
 p
   -
     var license = `
@@ -3794,6 +4267,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 golang.org/x/net v0.62.0
+
+p Source: #[a(href="https://github.com/golang/net/tree/v0.62.0") https://github.com/golang/net/tree/v0.62.0] (unmodified)
 
 p
   -
@@ -3830,6 +4305,8 @@ p
 
 h3 golang.org/x/sys v0.50.0
 
+p Source: #[a(href="https://github.com/golang/sys/tree/v0.50.0") https://github.com/golang/sys/tree/v0.50.0] (unmodified)
+
 p
   -
     var license = `
@@ -3864,6 +4341,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 golang.org/x/text v0.44.0
+
+p Source: #[a(href="https://github.com/golang/text/tree/v0.44.0") https://github.com/golang/text/tree/v0.44.0] (unmodified)
 
 p
   -
@@ -3900,6 +4379,8 @@ p
 
 h3 golang.org/x/time v0.16.0
 
+p Source: #[a(href="https://github.com/golang/time/tree/v0.16.0") https://github.com/golang/time/tree/v0.16.0] (unmodified)
+
 p
   -
     var license = `
@@ -3934,6 +4415,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941
+
+p Source: #[a(href="https://github.com/googleapis/go-genproto/tree/4341edf3f941/googleapis/rpc") https://github.com/googleapis/go-genproto/tree/4341edf3f941/googleapis/rpc] (unmodified)
 
 p
   -
@@ -4143,6 +4626,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 google.golang.org/grpc v1.85.0
+
+p Source: #[a(href="https://github.com/grpc/grpc-go/tree/v1.85.0") https://github.com/grpc/grpc-go/tree/v1.85.0] (unmodified)
 
 p LICENSE
 
@@ -4376,6 +4861,8 @@ p
 
 h3 google.golang.org/protobuf v1.36.12
 
+p Source: #[a(href="https://github.com/protocolbuffers/protobuf-go/tree/v1.36.12") https://github.com/protocolbuffers/protobuf-go/tree/v1.36.12] (unmodified)
+
 p
   -
     var license = `
@@ -4409,7 +4896,138 @@ p
     `
   code.license= license.slice(1, -1)
 
+p Notices in source files:
+
+p types/descriptorpb/descriptor.pb.go
+
+p
+  -
+    var license = `
+    // Protocol Buffers - Google's data interchange format
+    // Copyright 2008 Google LLC.  All rights reserved.
+    //
+    // Use of this source code is governed by a BSD-style
+    // license that can be found in the LICENSE file or at
+    // https://developers.google.com/open-source/licenses/bsd
+    `
+  code.license= license.slice(1, -1)
+
+p types/gofeaturespb/go_features.pb.go
+
+p
+  -
+    var license = `
+    // Protocol Buffers - Google's data interchange format
+    // Copyright 2023 Google Inc.  All rights reserved.
+    //
+    // Use of this source code is governed by a BSD-style
+    // license that can be found in the LICENSE file or at
+    // https://developers.google.com/open-source/licenses/bsd
+    `
+  code.license= license.slice(1, -1)
+
+p types/known/anypb/any.pb.go, types/known/durationpb/duration.pb.go, types/known/emptypb/empty.pb.go, types/known/structpb/struct.pb.go, types/known/timestamppb/timestamp.pb.go, types/known/wrapperspb/wrappers.pb.go
+
+p
+  -
+    var license = `
+    // Protocol Buffers - Google's data interchange format
+    // Copyright 2008 Google Inc.  All rights reserved.
+    // https://developers.google.com/protocol-buffers/
+    //
+    // Redistribution and use in source and binary forms, with or without
+    // modification, are permitted provided that the following conditions are
+    // met:
+    //
+    //     * Redistributions of source code must retain the above copyright
+    // notice, this list of conditions and the following disclaimer.
+    //     * Redistributions in binary form must reproduce the above
+    // copyright notice, this list of conditions and the following disclaimer
+    // in the documentation and/or other materials provided with the
+    // distribution.
+    //     * Neither the name of Google Inc. nor the names of its
+    // contributors may be used to endorse or promote products derived from
+    // this software without specific prior written permission.
+    //
+    // THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+    // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+    // A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+    // OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    // SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+    // LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+    // DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+    // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+    // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    `
+  code.license= license.slice(1, -1)
+
+h3 Heroicons v2.1.0 to v2.2.0, 24px outline; icons: book-open, funnel, backspace
+
+p Source: #[a(href="https://github.com/tailwindlabs/heroicons/tree/v2.2.0") https://github.com/tailwindlabs/heroicons/tree/v2.2.0]
+
+p LICENSE at v2.2.0
+
+p
+  -
+    var license = `
+    MIT License
+
+    Copyright (c) Tailwind Labs, Inc.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+    `
+  code.license= license.slice(1, -1)
+
+p LICENSE at v2.1.0
+
+p
+  -
+    var license = `
+    MIT License
+
+    Copyright (c) 2020 Refactoring UI Inc.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+    `
+  code.license= license.slice(1, -1)
+
 h3 lit-element 4.0.4
+
+p Source: #[a(href="https://github.com/lit/lit/tree/b4e3c0ef472b89aee09c1ecf194e2bbb9b1441f7/packages/lit-element") https://github.com/lit/lit/tree/b4e3c0ef472b89aee09c1ecf194e2bbb9b1441f7/packages/lit-element]
 
 p
   -
@@ -4447,6 +5065,8 @@ p
 
 h3 lit-html 3.1.2
 
+p Source: #[a(href="https://github.com/lit/lit/tree/b4e3c0ef472b89aee09c1ecf194e2bbb9b1441f7/packages/lit-html") https://github.com/lit/lit/tree/b4e3c0ef472b89aee09c1ecf194e2bbb9b1441f7/packages/lit-html]
+
 p
   -
     var license = `
@@ -4481,7 +5101,65 @@ p
     `
   code.license= license.slice(1, -1)
 
+h3 Lucide revision f620c85 (April 2023), drawings from Feather; icons: maximize-2, minimize-2
+
+p Source: #[a(href="https://github.com/lucide-icons/lucide/tree/f620c85e3b8ecb7c9089de19df7e7b7ff3863efd") https://github.com/lucide-icons/lucide/tree/f620c85e3b8ecb7c9089de19df7e7b7ff3863efd]
+
+p LICENSE
+
+p
+  -
+    var license = `
+    ISC License
+
+    Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+    Permission to use, copy, modify, and/or distribute this software for any
+    purpose with or without fee is hereby granted, provided that the above
+    copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+    WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+    MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+    ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+    WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+    ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+    OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+    `
+  code.license= license.slice(1, -1)
+
+p Feather v4.29.2 LICENSE
+
+p
+  -
+    var license = `
+    The MIT License (MIT)
+
+    Copyright (c) 2013-2023 Cole Bemis
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+    `
+  code.license= license.slice(1, -1)
+
 h3 minireset.css 0.0.7
+
+p Source: #[a(href="https://registry.npmjs.org/minireset.css/-/minireset.css-0.0.7.tgz") https://registry.npmjs.org/minireset.css/-/minireset.css-0.0.7.tgz]
 
 p
   -
@@ -4512,6 +5190,10 @@ p
 
 h3 mruby 1.2.0
 
+p Source: #[a(href="https://github.com/mruby/mruby/tree/1.2.0") https://github.com/mruby/mruby/tree/1.2.0]
+
+p MITL
+
 p
   -
     var license = `
@@ -4537,7 +5219,80 @@ p
     `
   code.license= license.slice(1, -1)
 
+p Notices in source files:
+
+p include/mruby.h
+
+p
+  -
+    var license = `
+    /*
+    ** mruby - An embeddable Ruby implementation
+    **
+    ** Copyright (c) mruby developers 2010-2015
+    **
+    ** Permission is hereby granted, free of charge, to any person obtaining
+    ** a copy of this software and associated documentation files (the
+    ** "Software"), to deal in the Software without restriction, including
+    ** without limitation the rights to use, copy, modify, merge, publish,
+    ** distribute, sublicense, and/or sell copies of the Software, and to
+    ** permit persons to whom the Software is furnished to do so, subject to
+    ** the following conditions:
+    **
+    ** The above copyright notice and this permission notice shall be
+    ** included in all copies or substantial portions of the Software.
+    **
+    ** THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    ** EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    ** MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+    ** IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+    ** CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+    ** TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+    ** SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+    **
+    ** [ MIT license: http://www.opensource.org/licenses/mit-license.php ]
+    */
+    `
+  code.license= license.slice(1, -1)
+
+p src/fmt_fp.c
+
+p
+  -
+    var license = `
+    Most code in this file originates from musl (src/stdio/vfprintf.c)
+    which, just like mruby itself, is licensed under the MIT license.
+
+    Copyright (c) 2005-2014 Rich Felker, et al.
+
+    Permission is hereby granted, free of charge, to any person obtaining
+    a copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to
+    the following conditions:
+
+    The above copyright notice and this permission notice shall be
+    included in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+    SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+    */
+    `
+  code.license= license.slice(1, -1)
+
 h3 mruby-env iij/mruby-env@056ae32
+
+p Source: #[a(href="https://github.com/iij/mruby-env/tree/056ae324451ef16a50c7887e117f0ea30921b71b") https://github.com/iij/mruby-env/tree/056ae324451ef16a50c7887e117f0ea30921b71b]
+
+p README.md, License section (the gem has no LICENSE file)
 
 p
   -
@@ -4565,6 +5320,8 @@ p
   code.license= license.slice(1, -1)
 
 h3 tailwindcss 3.4.1
+
+p Source: #[a(href="https://github.com/tailwindlabs/tailwindcss/tree/7361468f77500105b0559e879e121f34306e8da2") https://github.com/tailwindlabs/tailwindcss/tree/7361468f77500105b0559e879e121f34306e8da2]
 
 p LICENSE
 

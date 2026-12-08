@@ -99,13 +99,25 @@ $className: 'legal';
   }
 
   // Third-party license texts on /notice are reproduced verbatim, so keep
-  // their line breaks and indentation. On mobile, long runs of spaces, URLs
-  // and module versions (the h3 above each text) still wrap.
+  // their line breaks and indentation. Block display lets the line height
+  // apply to the text itself rather than to the taller line boxes of the
+  // paragraph. At 13px an 80-column line fits the desktop column (Martian
+  // Mono is wide: 80 characters take about 730px).
   code.license {
+    display: block;
     white-space: break-spaces;
+    font-size: 13px;
+    line-height: 1.5;
+
+    @include mediaMax($mobile) {
+      font-size: 12px;
+    }
   }
 
+  // On mobile, long runs of spaces, URLs, module versions (the h3 above each
+  // text) and file paths still wrap.
   h3,
+  p,
   code.license {
     overflow-wrap: anywhere;
   }
