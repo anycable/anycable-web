@@ -175,6 +175,7 @@ https://www.youtube.com/watch?v=J68QOBLEItY
 ## Links
 
 - Website: https://anycable.io
+- Markdown version of any page: the page URL plus index.md, e.g. https://anycable.io/index.md and https://anycable.io/compare/nodejs-websocket/index.md
 - Long-form LLM reference (this file expanded with full benchmark methodology + FAQ): https://anycable.io/llms-full.txt
 - Documentation: https://docs.anycable.io
 - GitHub: https://github.com/anycable/anycable
