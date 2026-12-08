@@ -228,7 +228,7 @@ Yes. Message ordering and durable streams are exactly what token streaming needs
 
 ### What backends can use AnyCable?
 
-Any. Anycable-go is a standalone server with an HTTP broadcast API; your app pushes messages over plain HTTP. Node.js, Laravel, FastAPI, Django, Go, Elixir, anything that can issue an HTTP POST works. There is no language SDK requirement.
+Any. AnyCable-Go is a standalone server with an HTTP broadcast API; your app pushes messages over plain HTTP. Node.js, Laravel, FastAPI, Django, Go, Elixir, anything that can issue an HTTP POST works. There is no language SDK requirement.
 
 ### Can I self-host AnyCable for HIPAA / SOC2 compliance?
 
@@ -236,7 +236,7 @@ Yes. anycable-go runs entirely on your infrastructure: no data flows through thi
 
 ### Is AnyCable open source?
 
-Yes, MIT-licensed since 2017. anycable/anycable on GitHub. A commercial Pro tier adds a Redis-backed broker for cluster-wide history, binary formats, long polling, OCPP, Apollo GraphQL and priority support.
+Yes, MIT-licensed since 2016. anycable/anycable on GitHub. A commercial Pro tier adds a Redis-backed broker for cluster-wide history, binary formats, long polling, OCPP, Apollo GraphQL and priority support.
 
 ### Is there a managed (hosted) AnyCable?
 
