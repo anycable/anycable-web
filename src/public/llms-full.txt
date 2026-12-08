@@ -106,7 +106,7 @@ Ramp to 1M connections at 200/sec, hold 2 minutes. AnyCable Pro is the lightest 
 | AnyCable OSS      | 100%      | 4 ms   | 15 ms  |
 | AnyCable Pro      | 100%      | 4 ms   | 12 ms  |
 
-All five sustain 100% delivery. AnyCable Pro leads p99 (12 ms) ahead of uWS (177 ms) and the Socket.io family (1.4-2.5 s). With 40 concurrent publishers, anycable-go fans work across cores; a single Node event loop serializes. AnyCable Pro's edge is memory + embedded broker, but at this load it also leads on raw msg/sec.
+All five sustain 100% delivery. AnyCable Pro leads p99 (12 ms) ahead of uWS (177 ms) and the Socket.io family (1.4-2.5 s). With 40 concurrent publishers, anycable-go fans work across cores; a single Node event loop serializes. AnyCable Pro's edge is memory and a Redis- or Valkey-backed cluster, but at this load it also leads on raw msg/sec.
 
 ### Whispers (client-to-client without backend hop)
 
