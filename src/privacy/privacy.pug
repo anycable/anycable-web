@@ -24,15 +24,17 @@ p.
 p
   strong Visit statistics through Plausible.
   |  Plausible Analytics counts page views, the referring site, the browser, operating system, device type and country,
-  |  and clicks on some links and buttons. It sets no cookies and stores no IP addresses or identifiers that follow you
-  |  across days. Plausible processes the data on servers in the European Union. See the
+  |  clicks on some links and buttons, how far you scroll and how long a page stays open. It sets no cookies and stores
+  |  no IP addresses or identifiers that follow you across days. Plausible processes the data on servers in the
+  |  European Union. See the
   |  #[a(href="https://plausible.io/data-policy") Plausible data policy].
 
 p
   strong Cursor positions in the homepage demo.
-  |  On a desktop screen, the homepage shows the cursors of other people viewing it at the same time. Your browser sends
-  |  the position of your cursor on the page, a random color and a random identifier created for that page load to a
-  |  demo AnyCable server hosted on Fly.io. The server passes them to the other visitors on the page and keeps nothing.
+  |  On a desktop screen, the homepage shows the cursors of other people viewing it at the same time. On every screen
+  |  size, the homepage connects your browser to a demo AnyCable server hosted on Fly.io, which receives your IP
+  |  address. Your browser sends it the position of your cursor, the page element under it, a random color and a random
+  |  identifier created for that page load, and the server passes them to the other visitors on the page.
 
 p
   strong Requests to GitHub and YouTube.
@@ -64,13 +66,14 @@ p
 p
   strong Billing details.
   |  For a Pro license, we keep the company name and billing email you give us and share them with Stripe. You pay on
-  |  Stripe's checkout page, so your card details go to Stripe and never reach us. See the
+  |  Stripe's checkout page, so your full card number goes only to Stripe. We keep the card brand, last four digits
+  |  and expiry date that Stripe sends back. See the
   |  #[a(href="https://stripe.com/privacy") Stripe privacy policy].
 
 p
   strong License contacts.
   |  A Pro license stores a contact email and the GitHub usernames you list. We invite those GitHub accounts to the
-  |  private repository with Pro releases and remove them after the license expires.
+  |  private repository with Pro releases and remove them two weeks after the license expires.
 
 p
   strong Your servers.
@@ -85,7 +88,8 @@ p
   strong Product analytics.
   |  Plausible counts visits and a few actions, such as signing in, starting a trial or creating a server, without
   |  your email address or account. PostHog records the pages you view and the links and buttons you click, under a
-  |  random identifier kept in a cookie, and receives your IP address. We don't record sessions or what you type.
+  |  random identifier kept in a cookie and in your browser's local storage, and receives your IP address. Session
+  |  recording is turned off.
   |  See the #[a(href="https://posthog.com/privacy") PostHog privacy policy].
 
 p
@@ -97,10 +101,10 @@ h2 Why we use it
 
 p.
   We use your account, billing and license data to provide AnyCable+ and to bill for it. We use analytics to learn
-  which pages people read and where our sites fall short, so that we can improve them. We use email to answer you. We don't sell personal data, share it for advertising, or use
-  it to make automated decisions about you. For visitors in the European Union and the United Kingdom, the legal basis
-  is the contract with you for AnyCable+ data and our legitimate interest in running and improving our sites for the
-  rest.
+  which pages people read and where our sites fall short, so that we can improve them. We use email to answer you.
+  We don't sell personal data, share it for advertising, or use it to make automated decisions about you. For
+  visitors in the European Union and the United Kingdom, the legal basis is the contract with you for AnyCable+ data
+  and our legitimate interest in running and improving our sites for the rest.
 
 h2 Cookies
 
@@ -110,7 +114,7 @@ p.
 
 p.
   AnyCable+ sets a cookie that keeps you signed in until you sign out, a session cookie that lasts until you close
-  the browser, and the PostHog cookie described above. Without the first two, you can't sign in.
+  the browser, and the PostHog identifier described above. Without the first two, you can't sign in.
 
 p.
   You can delete or block cookies in your browser settings.
