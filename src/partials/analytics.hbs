@@ -1,9 +1,20 @@
 {{#if tracking}}
-  <!-- Privacy-friendly analytics by Plausible -->
+  <!-- The only file that names the analytics tool. Pages tag clicks with data-track="Event"
+       data-track-<prop>="value"; scripts call window.track(name, props). -->
   <script async src="https://plausible.io/js/pa-sk7JDKlDe3CHAdBbykSWN.js"></script>
   <script>
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init()
+    window.track = function (name, props) { plausible(name, { props: props || {} }) }
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[data-track]').forEach(function (el) {
+        var classes = ['plausible-event-name=' + el.getAttribute('data-track').replace(/ /g, '+')]
+        Array.prototype.forEach.call(el.attributes, function (attr) {
+          if (attr.name.indexOf('data-track-') !== 0) return
+          classes.push('plausible-event-' + attr.name.slice('data-track-'.length) + '=' + attr.value.replace(/ /g, '+'))
+        })
+        el.classList.add.apply(el.classList, classes)
+      })
+    })
   </script>
-  <!-- End Plausible -->
 {{/if}}
