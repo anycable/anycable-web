@@ -29,7 +29,10 @@
         <p class='plans-slide__price'>Free</p>
         <p class='plans-slide__price-note'>for 2 cables, up to 2,000 connections each, no&nbsp;SLA.</p>
         <a
-          class='button plans-slide__offer-button plausible-event-name=Signup plausible-event-location=pricing-managed plausible-event-plan=managed'
+          class='button plans-slide__offer-button'
+          data-track='Signup'
+          data-track-location='pricing-managed'
+          data-track-plan='managed'
           href='https://plus.anycable.io'
           target='_blank'
         >Start for free</a>
@@ -38,14 +41,18 @@
 
     <section class='plan-hero plans-slide__step' id='pro'>
       <input
-        class='plan-hero__billing-input plausible-event-name=Pricing plausible-event-period=yearly'
+        class='plan-hero__billing-input'
+        data-track='Pricing'
+        data-track-period='yearly'
         type='radio'
         name='pro-billing'
         id='pro-billing-yearly'
         checked
       />
       <input
-        class='plan-hero__billing-input plan-hero__billing-input_period_monthly plausible-event-name=Pricing plausible-event-period=monthly'
+        class='plan-hero__billing-input plan-hero__billing-input_period_monthly'
+        data-track='Pricing'
+        data-track-period='monthly'
         type='radio'
         name='pro-billing'
         id='pro-billing-monthly'
@@ -67,7 +74,7 @@
           Everything in open source, plus stream history and presence shared across a Redis cluster, adaptive
           scaling, slow drain, binary formats, long-polling, Apollo GraphQL, and
           dedicated Slack support.
-          <a class='link plan-hero__compare-link plausible-event-name=Navigation plausible-event-link=pricing-compare-oss' href='#pricing-compare'>Compare with open source</a>
+          <a class='link plan-hero__compare-link' data-track='Navigation' data-track-link='pricing-compare-oss' href='#pricing-compare'>Compare with open source</a>
         </p>
       </div>
 
@@ -93,7 +100,10 @@
             <a
               href='https://plus.anycable.io/pro'
               target='_blank'
-              class='button plan-hero__tier-action plausible-event-name=Signup plausible-event-location=pricing-pro-startup plausible-event-plan=pro'
+              class='button plan-hero__tier-action'
+              data-track='Signup'
+              data-track-location='pricing-pro-startup'
+              data-track-plan='pro'
             >Start free trial</a>
           </li>
           <li class='plan-hero__tier'>
@@ -106,7 +116,10 @@
             <a
               href='https://plus.anycable.io/pro'
               target='_blank'
-              class='button plan-hero__tier-action plausible-event-name=Signup plausible-event-location=pricing-pro-business plausible-event-plan=pro'
+              class='button plan-hero__tier-action'
+              data-track='Signup'
+              data-track-location='pricing-pro-business'
+              data-track-plan='pro'
             >Start free trial</a>
           </li>
           <li class='plan-hero__tier'>
@@ -118,7 +131,10 @@
             <a
               href='https://plus.anycable.io/pro'
               target='_blank'
-              class='button plan-hero__tier-action plausible-event-name=Signup plausible-event-location=pricing-pro-scale plausible-event-plan=pro'
+              class='button plan-hero__tier-action'
+              data-track='Signup'
+              data-track-location='pricing-pro-scale'
+              data-track-plan='pro'
             >Start free trial</a>
           </li>
           <li class='plan-hero__tier'>
@@ -131,11 +147,17 @@
               <a
                 href='https://cal.com/team/evilmartians/exploration?notes=We%27re%20interested%20in%20AnyCable%20Pro%20Enterprise.%20'
                 target='_blank'
-                class='button button_variant_outlined plan-hero__tier-button plausible-event-name=Contact plausible-event-location=pro-enterprise plausible-event-method=call'
+                class='button button_variant_outlined plan-hero__tier-button'
+                data-track='Contact'
+                data-track-location='pro-enterprise'
+                data-track-method='call'
               >Book a call</a>
               <a
                 href='mailto:anycable@evilmartians.com?subject=AnyCable%20Pro%20Enterprise'
-                class='plan-hero__tier-email plausible-event-name=Contact plausible-event-location=pro-enterprise plausible-event-method=email'
+                class='plan-hero__tier-email'
+                data-track='Contact'
+                data-track-location='pro-enterprise'
+                data-track-method='email'
               >or email us</a>
             </span>
           </li>
@@ -156,7 +178,9 @@
         <p class='plans-slide__price plans-slide__price_soon'>Coming soon</p>
         <p class='plans-slide__price-note'>Need more cables today?</p>
         <a
-          class='link plans-slide__offer-link plausible-event-name=Contact plausible-event-location=managed-quota'
+          class='link plans-slide__offer-link'
+          data-track='Contact'
+          data-track-location='managed-quota'
           href='mailto:anycable@evilmartians.com?subject=Managed%20AnyCable%20quota'
         >Ask us for a larger quota</a>
       </div>
@@ -176,12 +200,18 @@
         <p class='plans-slide__price-note'>We build things from voice agents to multiplayer UI, and more.</p>
         <p class='plans-slide__offer-actions'>
           <a
-            class='link plans-slide__offer-link plausible-event-name=Contact plausible-event-location=consulting plausible-event-method=call'
+            class='link plans-slide__offer-link'
+            data-track='Contact'
+            data-track-location='consulting'
+            data-track-method='call'
             href='https://cal.com/team/evilmartians/exploration?notes=We%27re%20interested%20in%20AnyCable%20consulting.%20'
             target='_blank'
           >Book a call</a>
           <a
-            class='plans-slide__offer-email plausible-event-name=Contact plausible-event-location=consulting plausible-event-method=email'
+            class='plans-slide__offer-email'
+            data-track='Contact'
+            data-track-location='consulting'
+            data-track-method='email'
             href='mailto:anycable@evilmartians.com?subject=AnyCable%20consulting'
           >or email us</a>
         </p>
@@ -200,7 +230,9 @@
         <p class='plans-slide__price'>Free</p>
         <p class='plans-slide__price-note'>MIT license</p>
         <a
-          class='link plans-slide__offer-link plausible-event-name=Navigation plausible-event-link=pricing-oss-docs'
+          class='link plans-slide__offer-link'
+          data-track='Navigation'
+          data-track-link='pricing-oss-docs'
           href='https://docs.anycable.io'
           target='_blank'
         >Read the docs</a>
@@ -275,13 +307,13 @@
             <tr>
               <th scope='row'>License</th>
               <td>MIT</td>
-              <td><a class='link plausible-event-name=Navigation plausible-event-link=pricing-eula' href='/eula/'>Commercial EULA</a></td>
+              <td><a class='link' data-track='Navigation' data-track-link='pricing-eula' href='/eula/'>Commercial EULA</a></td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class='plans-slide__compare-note'>
-        Full list in the <a class='link plausible-event-name=Navigation plausible-event-link=pricing-pro-docs' href='https://docs.anycable.io/pro' target='_blank'>Pro docs</a>.
+        Full list in the <a class='link' data-track='Navigation' data-track-link='pricing-pro-docs' href='https://docs.anycable.io/pro' target='_blank'>Pro docs</a>.
       </p>
     </section>
 

@@ -1,9 +1,31 @@
 {{#if tracking}}
-  <!-- Privacy-friendly analytics by Plausible -->
+  <!-- Analytics. This is the only file that names the analytics tool: pages tag
+       clickable elements with data-track="Event" data-track-<prop>="value", and
+       scripts call window.track(name, props). To change tools, change this file. -->
   <script async src="https://plausible.io/js/pa-sk7JDKlDe3CHAdBbykSWN.js"></script>
   <script>
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init()
+
+    window.track = function (name, props) {
+      plausible(name, { props: props || {} })
+    }
+
+    function trackClick(event) {
+      if (event.type === 'auxclick' && event.button !== 1) return
+      var el = event.target.closest && event.target.closest('[data-track]')
+      if (!el) return
+      var props = {}
+      for (var key in el.dataset) {
+        if (key.indexOf('track') === 0 && key !== 'track') {
+          props[key.charAt(5).toLowerCase() + key.slice(6)] = el.dataset[key]
+        }
+      }
+      var link = event.target.closest('a[href]')
+      if (link) props.url = link.href
+      window.track(el.dataset.track, props)
+    }
+    document.addEventListener('click', trackClick)
+    document.addEventListener('auxclick', trackClick)
   </script>
-  <!-- End Plausible -->
 {{/if}}
