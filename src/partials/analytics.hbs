@@ -1,31 +1,20 @@
 {{#if tracking}}
-  <!-- Analytics. This is the only file that names the analytics tool: pages tag
-       clickable elements with data-track="Event" data-track-<prop>="value", and
-       scripts call window.track(name, props). To change tools, change this file. -->
+  <!-- The only file that names the analytics tool. Pages tag clicks with data-track="Event"
+       data-track-<prop>="value"; scripts call window.track(name, props). -->
   <script async src="https://plausible.io/js/pa-sk7JDKlDe3CHAdBbykSWN.js"></script>
   <script>
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init()
-
-    window.track = function (name, props) {
-      plausible(name, { props: props || {} })
-    }
-
-    function trackClick(event) {
-      if (event.type === 'auxclick' && event.button !== 1) return
-      var el = event.target.closest && event.target.closest('[data-track]')
-      if (!el) return
-      var props = {}
-      for (var key in el.dataset) {
-        if (key.indexOf('track') === 0 && key !== 'track') {
-          props[key.charAt(5).toLowerCase() + key.slice(6)] = el.dataset[key]
-        }
-      }
-      var link = event.target.closest('a[href]')
-      if (link) props.url = link.href
-      window.track(el.dataset.track, props)
-    }
-    document.addEventListener('click', trackClick)
-    document.addEventListener('auxclick', trackClick)
+    window.track = function (name, props) { plausible(name, { props: props || {} }) }
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[data-track]').forEach(function (el) {
+        var classes = ['plausible-event-name=' + el.getAttribute('data-track').replace(/ /g, '+')]
+        Array.prototype.forEach.call(el.attributes, function (attr) {
+          if (attr.name.indexOf('data-track-') !== 0) return
+          classes.push('plausible-event-' + attr.name.slice('data-track-'.length) + '=' + attr.value.replace(/ /g, '+'))
+        })
+        el.classList.add.apply(el.classList, classes)
+      })
+    })
   </script>
 {{/if}}
