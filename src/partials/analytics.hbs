@@ -1,9 +1,9 @@
 {{#if tracking}}
-  <!-- Privacy-friendly analytics by Plausible -->
-  <script async src="https://plausible.io/js/pa-sk7JDKlDe3CHAdBbykSWN.js"></script>
+  <!-- Plausible, served through our own domain (netlify.toml) so ad blockers don't drop it -->
+  <script async src="/_t/s.js"></script>
   <script>
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-    plausible.init()
+    plausible.init({endpoint: "/_t/e"})
   </script>
   <!-- End Plausible -->
 {{/if}}
