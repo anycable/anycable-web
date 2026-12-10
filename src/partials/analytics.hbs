@@ -1,10 +1,11 @@
 {{#if tracking}}
   <!-- The only file that names the analytics tool. Pages tag clicks with data-track="Event"
-       data-track-<prop>="value"; scripts call window.track(name, props). -->
-  <script async src="https://plausible.io/js/pa-sk7JDKlDe3CHAdBbykSWN.js"></script>
+       data-track-<prop>="value"; scripts call window.track(name, props). The script and
+       events go through our own domain (netlify.toml), since ad blockers drop plausible.io. -->
+  <script async src="/_t/s.js"></script>
   <script>
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-    plausible.init()
+    plausible.init({ endpoint: "/_t/e" })
     window.track = function (name, props) { plausible(name, { props: props || {} }) }
     document.addEventListener('DOMContentLoaded', function () {
       document.querySelectorAll('[data-track]').forEach(function (el) {
