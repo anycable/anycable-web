@@ -16,7 +16,12 @@ Healthie offers a fully brandable web and mobile platform and an API layer for o
 
 Initially, Healthie used Action Cable for their real-time feature implementation. However, as their userbase started growing, it became increasingly disadvantageous to have the same web service responsible for handling both WebSockets connections, and ActionCable channel logic, as well as HTTP traffic on top of that.
 
-_"AnyCable has been on our radar for several years and has always seemed like an elegant solution. When looking at it again recently when deciding to switch, I was happy to see that it has continued to be maintained and now has a Pro version, with improved features and support."_—**John Bachir, Director of Engineering at Healthie**
+> “AnyCable has been on our radar for several years and has always seemed like an elegant solution. When looking at it again recently when deciding to switch, I was happy to see that it has continued to be maintained and now has a Pro version, with improved features and support.”
+
+<div class="blog--person">
+  <img class="blog--person-photo" src="/images/blog/healthie-john-bachir.jpg" alt="John Bachir" width="64" height="64">
+  <div><strong>John Bachir</strong><br>Director of Engineering, Healthie</div>
+</div>
 
 Healthie plans to make the switch from GraphQL to Apollo and AnyCable Pro's [built-in support][anycable-apollo] for the latter was one of the reasons they chose Pro.
 
@@ -30,7 +35,12 @@ Although the implementation was made a bit easier because the Healthie applicati
 
 In order to do this, Action Cable and AnyCable had to be used in parallel: some clients connected to the legacy Action Cable WebSocket server, while others connected to the new AnyCable one. Together with the Evil Martians team, the Healthie engineers came up with the dual broadcast strategy—which eventually became a part of AnyCable itself ([since v1.3.0](https://github.com/anycable/anycable-rails/releases/tag/v1.3.0)).
 
-_"The hands-on support has been fantastic—the AnyCable team is very helpful. Our implementation was a bit atypical, and I received all the help I needed to get things up and running. And of course, we like to benefit from the improved performance of the AnyCable Pro binary."_—**John Bachir, Director of Engineering at Healthie**
+> “The hands-on support has been fantastic—the AnyCable team is very helpful. Our implementation was a bit atypical, and I received all the help I needed to get things up and running. And of course, we like to benefit from the improved performance of the AnyCable Pro binary.”
+
+<div class="blog--person">
+  <img class="blog--person-photo" src="/images/blog/healthie-john-bachir.jpg" alt="John Bachir" width="64" height="64">
+  <div><strong>John Bachir</strong><br>Director of Engineering, Healthie</div>
+</div>
 
 > Today, AnyCable serves one of Healthie’s critical business features—a chat system that allows 1-1 as well as group chats between healthcare professionals and their clients (e.g., a dietitian and their client). Additionally, chats can be held both on the web or using a mobile app. The team plans to leverage additional features such as Apollo GraphQL compatibility soon.
 

@@ -24,26 +24,6 @@
   status = 301
 
 [[redirects]]
-  from = "/case-studies/polleverywhere/"
-  to = "https://blog.anycable.io/p/anycable-everywhere-real-time-visualization"
-  status = 301
-
-[[redirects]]
-  from = "/case-studies/healthie/"
-  to = "https://blog.anycable.io/p/making-real-time-chat-functionality-healthie-r"
-  status = 301
-
-[[redirects]]
-  from = "/case-studies/vito/"
-  to = "https://blog.anycable.io/p/revitalizing-vito-with-anycable-pro"
-  status = 301
-
-[[redirects]]
-  from = "/case-studies/callbell/"
-  to = "https://blog.anycable.io/p/a-call-for-pro-callbell"
-  status = 301
-
-[[redirects]]
   from = "/anycasts/flying-multi-regionally-with-nats/"
   status = 301
   to = "https://blog.anycable.io/p/flying-multi-regionally-with-nats"
