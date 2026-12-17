@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  {{> dochead pageTitle="[AnyCable case study] Exercism: 3 million coders, a team of three, and one day of WebSocket work in six years"
+  pageDescription="How Exercism streams test results to millions of learners with AnyCable Pro: 130,000 connections a day, three small tasks, and a 45-minute upgrade"
+  pageUrl="https://anycable.io/case-studies/exercism/" pageSocialImage="https://anycable.io/images/blog/exercism-editor.png" }}
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/a11y-light.min.css"
+    integrity="sha512-WDk6RzwygsN9KecRHAfm9HTN87LQjqdygDmkHSJxVkVI7ErCZ8ZWxP6T8RvBujY1n2/E4Ac+bn2ChXnp5rnnHA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <body>
+    {{> blog_nav backLink="/case-studies" backLinkLabel="Case studies" }}
+    <div class="blog--content">
+      <div class="blog--cover"><img src="/images/logos/exercism-wordmark.svg" alt="Exercism" width="266" height="48"></div>
+      {{ md './index.md' }}
+    </div>
+    {{> footer }} {{> popup}}
+    <script type="module" src="/index-blog.ts"></script>
+  </body>
+</html>

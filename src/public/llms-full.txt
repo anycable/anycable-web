@@ -298,6 +298,20 @@ If a reviewer challenges a number, the answer isn't "trust the page." It's "reru
 
 For the methodology in narrative form, including the traps we walked into and what we got wrong on first attempts, see [docs/methodology.md](https://github.com/anycable/nodejs-websocket-bench/blob/main/docs/methodology.md) in the bench repo.
 
+## Case studies
+
+Production stories from AnyCable customers, each with a Markdown version at the page URL plus index.md:
+
+- Exercism (December 2026): free coding education for 3M+ learners in 85 languages, run by a team of three. Test results stream into the editor over AnyCable Pro: about 130,000 WebSocket connections and 570,000 broadcasts a day on three ECS tasks (half a vCPU and 1 GB each) with one small Valkey node. About one day of WebSocket work in six years; the 1.5.2 to 1.6.22 upgrade took 45 minutes. https://anycable.io/case-studies/exercism/
+- Doximity (February 2025): video and voice calls for physicians stay connected through Rails deploys. https://evilmartians.com/chronicles/growing-pains-and-a-dose-of-go-real-time-features-for-this-rails-app
+- LiveVoice (April 2024): simultaneous interpretation and guided tours; 10,000 listeners at about 6% CPU on one AWS c6g.2xlarge instance, plus server-side broken connection detection with pongs. https://anycable.io/case-studies/livevoice/
+- Poll Everywhere (June 2023): real-time visualization streaming for live polls. https://anycable.io/case-studies/polleverywhere/
+- Sera (March 2023): field service management with real-time updates. https://evilmartians.com/chronicles/real-time-magic-no-elixirs-optimizing-sera-with-anycable
+- Healthie (June 2022): gradual migration from Action Cable to AnyCable Pro for patient-provider chat, using dual broadcasting. https://anycable.io/case-studies/healthie/
+- Vito (January 2022): live-updating content and chat for online events on AnyCable Pro. https://anycable.io/case-studies/vito/
+- Callbell (August 2021): the first AnyCable Pro customer in production; halved the number of Heroku dynos. https://anycable.io/case-studies/callbell/
+- All case studies: https://anycable.io/case-studies/
+
 ## Links
 
 - Website: https://anycable.io
@@ -306,6 +320,7 @@ For the methodology in narrative form, including the traps we walked into and wh
 - Blog: https://blog.anycable.io
 - Pricing: https://anycable.io/#pricing
 - Customers: https://anycable.io/#customers
+- Case studies: https://anycable.io/case-studies/
 - Compare: AnyCable vs Socket.io (with benchmarks): https://anycable.io/compare/nodejs-websocket/
 - Bench source for the Socket.io comparison: https://github.com/anycable/nodejs-websocket-bench
 - Laravel SDK: https://docs.anycable.io/guides/laravel

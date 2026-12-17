@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  {{> dochead pageTitle="[AnyCable case study] LiveVoice shares how they use AnyCable"
+  pageDescription="Simultaneous interpretation and guided tours powered by AnyCable Pro: 10,000 listeners at 6% CPU"
+  pageUrl="https://anycable.io/case-studies/livevoice/" pageSocialImage="https://anycable.io/images/blog/livevoice-app.png" }}
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/a11y-light.min.css"
+    integrity="sha512-WDk6RzwygsN9KecRHAfm9HTN87LQjqdygDmkHSJxVkVI7ErCZ8ZWxP6T8RvBujY1n2/E4Ac+bn2ChXnp5rnnHA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <body>
+    {{> blog_nav backLink="/case-studies" backLinkLabel="Case studies" }}
+    <div class="blog--content">
+      <div class="blog--cover"><img src="/images/logos/live-voice.png" alt="LiveVoice" height="64"></div>
+      {{ md './index.md' }}
+    </div>
+    {{> footer }} {{> popup}}
+    <script type="module" src="/index-blog.ts"></script>
+  </body>
+</html>

@@ -7,8 +7,8 @@ import { default as MarkdownItClassy } from 'markdown-it-classy'
 import { default as MarkdownItHighlightJS }  from 'markdown-it-highlightjs'
 import { default as Handlebars } from 'handlebars'
 import "process"
-import { resolve } from "path"
-import { readFileSync  } from "fs"
+import { resolve, dirname } from "path"
+import { readFileSync, writeFileSync, mkdirSync } from "fs"
 import { default as fg } from "fast-glob"
 
 const config = {
@@ -77,6 +77,20 @@ export default defineConfig({
       },
       helpers: handlebarsHelpers
     }),
+    {
+      // Publish case study sources as Markdown next to their pages
+      // (/case-studies/<slug>/index.md), as llms.txt promises AI readers.
+      name: 'case-study-markdown',
+      apply: 'build',
+      closeBundle() {
+        for (const src of fg.sync(resolve(root, 'case-studies/*/index.md'))) {
+          const dest = resolve(__dirname, 'dist', src.slice(root.length + 1))
+          mkdirSync(dirname(dest), { recursive: true })
+          const md = readFileSync(src, 'utf8').replace(/^\{(date|intro)\}\n/gm, '')
+          writeFileSync(dest, md)
+        }
+      }
+    },
     {
       name: 'rewrite-middleware',
       configureServer(serve) {

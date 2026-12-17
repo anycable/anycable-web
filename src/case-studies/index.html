@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  {{> dochead pageTitle="AnyCable case studies: real-time features in production"
+  pageDescription="How Exercism, Doximity, LiveVoice, Poll Everywhere, Sera, Healthie, Vito and Callbell run real-time features with AnyCable"
+  pageUrl="https://anycable.io/case-studies/" }}
+  <body>
+    {{> blog_nav backLink="/" backLinkLabel="AnyCable" }}
+    <main class='content content_type_blog'>
+      <section class='blog'>
+        <h1 class='blog__title'>Case studies</h1>
+        <div class='blog__content'>
+          <div class='blog__section'>
+            <ul class='case-studies'>
+              {{> use_case background-color='rgba(226, 232, 240, 1)' text-color='rgb(15, 23, 42)' date-color='rgb(71, 85, 105)'
+                  url='/case-studies/exercism' img-src='/images/logos/exercism-mark.svg' img-alt='Exercism logo'
+                  date='December 16, 2026' title='Exercism: 3 million coders, a team of three, and one day of WebSocket work in six years' }}
+              {{> use_case background-color='rgba(15, 23, 42, 1)'
+                  url='https://evilmartians.com/chronicles/growing-pains-and-a-dose-of-go-real-time-features-for-this-rails-app'
+                  img-src='/images/logos/doximity.svg' img-alt='Doximity logo'
+                  date='February 25, 2025' title='How Doximity brought real-time Go power to their Rails app' }}
+              {{> use_case background-color='rgba(226, 232, 240, 1)' text-color='rgb(15, 23, 42)' date-color='rgb(71, 85, 105)'
+                  url='/case-studies/livevoice' img-src='/images/logos/live-voice.png' img-alt='LiveVoice logo'
+                  date='April 11, 2024' title='LiveVoice shares how they use AnyCable' }}
+              {{> use_case background-color='rgba(226, 232, 240, 1)' text-color='rgb(15, 23, 42)' date-color='rgb(71, 85, 105)'
+                  url='/case-studies/polleverywhere' img-src='/images/polleverywhere.svg' img-alt='Poll Everywhere logo'
+                  date='June 9, 2023' title='AnyCable everywhere: real-time visualization streaming for Poll Everywhere' }}
+              {{> use_case background-color='rgba(50, 87, 223, 1)'
+                  url='https://evilmartians.com/chronicles/real-time-magic-no-elixirs-optimizing-sera-with-anycable'
+                  img-src='/images/sera-logo.png' img-alt='Sera logo'
+                  date='March 1, 2023' title='Real-time magic, no elixirs: optimizing Sera with AnyCable' }}
+              {{> use_case background-color='rgba(223, 233, 250, 1)' text-color='rgba(98, 70, 237, 1)' date-color='rgba(14, 23, 43, 1)'
+                  url='/case-studies/healthie' img-src='/images/healthie-r-logo.svg' img-alt='Healthie-r logo'
+                  date='June 29, 2022' title='Making a chat’s real-time functionality Healthie-r with AnyCable&nbsp;Pro' }}
+              {{> use_case background-color='rgba(39, 47, 62, 1)' text-color='rgba(244, 180, 180, 1)'
+                  url='/case-studies/vito' img-src='/images/revitalizing-vito-logo.svg' img-alt='Revitalizing Vito logo'
+                  date='January 25, 2022' title='Revitalizing Vito with AnyCable&nbsp;Pro' }}
+              {{> use_case background-color='rgba(105, 191, 168, 1)'
+                  url='/case-studies/callbell' img-src='/images/a-call-for-pro-logo.svg' img-alt='A call for Pro logo'
+                  date='August 3, 2021' title='A call for Pro: Callbell' }}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    {{> footer }} {{> popup}}
+    <script type="module" src="/index-blog.ts"></script>
+  </body>
+</html>
