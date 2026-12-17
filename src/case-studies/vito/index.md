@@ -46,7 +46,7 @@ Once this was implemented, the event went off smoothly without a hitch.
 
 AnyCable Pro now powers Vito’s notifications and live-updating features: every piece of content on Vito updates live without requiring a refresh, with updates happening over WebSockets. Vito also includes a WebSocket-powered live chat feature which is backed by AnyCable.
 
-In the past months, several high-profile events have been held on the Vito platform: [ReactJS Girls](https://twitter.com/ReactJSgirls), [Beyond Tellerrand](https://beyondtellerrand.com), [Buildkite’s developer conference Unblock Conf](https://unblockconf.dev/21), and [Halfstack Online Series 1](https://halfstackconf.com).
+In the past months, several high-profile events have been held on the Vito platform: [ReactJS Girls](https://twitter.com/ReactJSgirls), [Beyond Tellerrand](https://beyondtellerrand.com), [Buildkite’s developer conference Unblock Conf](https://web.archive.org/web/20211029063419/https://unblockconf.dev/21), and [Halfstack Online Series 1](https://halfstackconf.com).
 
 And here's something cool: Vito is giving away 10 free passes for their [Halfstack Series](https://halfstackconf.com/). For your chance to win, share your favourite developer story from the last year and a half; just send a tweet to [@vitocommunity](https://twitter.com/vitocommunity).
 

@@ -16,7 +16,12 @@ And this is when AnyCable caught their eyes. The project was doing exactly what 
 
 They've moved to the open source version of AnyCable and have been using it for almost two years for the most critical part of the product—their chat inbox. Callbell is a product that is entirely focused on real-time messaging integrations/APIs, so they have a strong requirement to use WebSockets inside their UI.
 
-_"My number one reason is that everything about AnyCable is very well explained, from the architecture to the WebSocket servers. Everything clicked immediately from day 1. This has a huge advantage compared to choosing a proprietary, closed-source SaaS as we feel more in control and have a better understanding of what's going on."_—**Gianluca Bargelli, Co-founder & CTO at Callbell**
+> “My number one reason is that everything about AnyCable is very well explained, from the architecture to the WebSocket servers. Everything clicked immediately from day 1. This has a huge advantage compared to choosing a proprietary, closed-source SaaS as we feel more in control and have a better understanding of what's going on.”
+
+<div class="blog--person">
+  <img class="blog--person-photo" src="/images/blog/callbell-gianluca-bargelli.png" alt="Gianluca Bargelli" width="64" height="64">
+  <div><strong>Gianluca Bargelli</strong><br>Co-founder and CTO, Callbell</div>
+</div>
 
 When Callbell got a Pro version, they integrated it directly to their Heroku-based production environment since AnyCable Pro [Heroku buildpack][buildpack] supports downloading Pro binaries without any additional hassle. Testing AnyCable Pro took roughly a day of work with exactly zero issues. The migration from AnyCable to AnyCable Pro went fast and smoothly: it was a matter of changing a couple of config variables.
 

@@ -12,6 +12,10 @@ In early 2024, the co-founder of [LiveVoice.io](https://livevoice.io/en), Sebast
 
 > LiveVoice is completely running on AnyCable - and it really rocks ;) I have to say, seeing the CPUs on an AWS c6g.2xlarge instance at only 6% utilization for 10K listeners is pretty crazy (in a very positive way) ^^ Aside from performance, using AnyCable fixed every issue we ever had with ActionCable (broken connection detection, race conditions, ...).
 
+<div class="blog--person">
+  <div><strong>Sebastian Poell</strong><br>Co-founder and CTO, LiveVoice</div>
+</div>
+
 We got excited and asked Sebastian for a few more details about the use case. But could we have imagined that Sebastian would write not just some sentences, but a full story of LiveVoice and the role of AnyCable in it?!
 
 Without further ado, Sebastian’s story:
